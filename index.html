@@ -2425,7 +2425,23 @@ function bDraw(){
 }
 let bChatT = [];
 function bBot(text, after){ const b = S.b; b.chat.push(['typing','']); bDraw(); bChatT.push(later(900, () => { const i = b.chat.findIndex(m => m[0]==='typing'); if (i >= 0) b.chat.splice(i,1); b.chat.push(['bot',text]); if (after) after(); bDraw(); })); }
-function bSay(v){ v = (v||'').trim(); if (!v) return; const b = S.b; b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); }
+/* 채팅 대답: 미리 적어 둔 말 중에서 들어온 말에 맞는 걸 고름(실제 AI 연결 아님) */
+let bRot = 0;
+function bReply(v, asked){
+  const has = re => re.test(v), b = S.b;
+  if (asked || has(/분\s*뒤|시간\s*뒤|끝나고|끝내고|이따|나중에|좀\s*있다/)) return ['알겠어. 그때 다시 물어볼게.'];
+  if (has(/힘들|피곤|지쳤|지친|졸려|졸리|눈\s*아|어깨|허리|목\s*아/)) return ['많이 지쳤구나.\n잠깐 쉬고 올까?', 'ask'];
+  if (has(/쉬고|쉴래|쉬자|쉬어|쉬고\s*싶|쉴까/)) return ['좋아. 지금 쉴까?', 'ask'];
+  if (has(/얼마나|몇\s*분|몇\s*시간|언제부터/)) return ['지금 52분째 일하는 중이야.\n마지막으로 쉰 건 36분 전이고.'];
+  if (has(/할\s*일|뭐\s*해|뭐부터|다음/)){ const t = S.todo.find(x => x.st !== 'done' && x.t); return [t ? `다음은 ‘${t.t}’ 차례야.` : '오늘 할 일은 다 끝났어.']; }
+  if (has(/바빠|바쁘|마감|급해|급한/)) return ['알겠어. 급한 것부터 끝내자.\n끝나면 말해 줘.'];
+  if (has(/고마|땡큐|감사/)) return ['나도 고마워.'];
+  if (has(/^(안녕|하이|ㅎㅇ|헬로|hi|hello)/i)) return ['안녕! 오늘 일은 좀 어때?'];
+  if (has(/^(응|ㅇㅇ|어|웅|알겠|알았|알써|오케|ㅇㅋ|ok|넵|네)/i)) return ['응. 옆에 있을게.'];
+  if (has(/싫|안\s*쉬|괜찮/)) return ['알겠어. 하다가 힘들면 말해 줘.'];
+  return [['그렇구나. 조금 더 얘기해 줄래?', '응, 듣고 있어.', '그랬구나. 하다가 힘들면 말해 줘.'][bRot++ % 3]];
+}
+function bSay(v){ v = (v||'').trim(); if (!v) return; const b = S.b, asked = b.chips === true; b.chat.push(['me',v]); b.chips = false; const [t, chips] = bReply(v, asked); bBot(t, chips ? () => { b.chips = chips; } : null); }
 
 /* ───────── 짧은 쉼: 오른쪽 아래로 작은 나가 나와 같이 함. 더블 클릭하면 끔 ───────── */
 function bShort(kind){
