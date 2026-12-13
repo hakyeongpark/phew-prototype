@@ -1282,8 +1282,16 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bmain.mechat{display:flex;flex-direction:column;overflow:hidden}
 .bmain.mechat .bhd.bcph{height:40px;padding:0;margin-bottom:8px}
 .bmain.mechat .bchat{padding:0 4px 8px}
-.mb .bmb{position:static;margin-right:6px;animation:none}
-.mb .bmb[hidden]{display:none}
+/* 채팅 말풍선은 새로 붙을 때만 떠오름 */
+.bchat p{animation:none}
+.bw.chatnew .bchat p:last-of-type{animation:bpop .2s}
+/* 1단계 위젯: 평소엔 유리판 없이 캐릭터만, 올리면 유리판이 나타남 */
+.bwg.s1.normal .glass{background:rgba(255,255,255,0);-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .2s}
+.bwg.s1.normal .glass::after{opacity:.55;transition:opacity .2s}
+.bwg.s1.normal:hover .glass,body.brzing .bwg.s1.normal .glass{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.bwg.s1.normal:hover .glass::after{opacity:1}
+/* 3단계: 아래가 잘리지 않게 횟수 목록을 위로 엶 */
+.bwg.s3 .b3opts .bmenu{top:auto;bottom:calc(100% + 6px)}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -1705,6 +1713,7 @@ const $mb = document.getElementById('mb'), $mbSlot = document.getElementById('mb
 /* 힘든 때 = 업무 화면에 쉼 제안(말풍선 · 제안 카드 · 대화)이 떠 있거나 놓친 제안(빨간 점)이 남아 있을 때 */
 const REST_SCREENS = ['eye','water','stretch','rest','sleep'];
 function syncHard(){ const wk = q('.work');
+  if (q('.bw') && S.b){ const tired = S.b.mood === 'tired'; $mbSlot.classList.toggle('hard', tired); $mbSlot.classList.remove('resting'); $mbSlot.dataset.pose = tired ? 'lie' : 'walk'; return; }   // B안 업무 화면: 위젯의 상태를 그대로 따름
   const hard = !!wk && !!(q('.work .bubble:not(#bb)') || q('.work .pcard') || (q('.work .chat2:not([data-manual])') && !(UT.on && UT.longNo)) || $mb.classList.contains('hasdot') || (UT.on && UT.forceHard && current==='utWork'));
   const resting = !hard && REST_SCREENS.includes(current);
   $mbSlot.classList.toggle('hard', hard); $mbSlot.classList.toggle('resting', resting);
@@ -1720,8 +1729,7 @@ let leadNow = '';
 function syncMenubar(){
   const wk = q('.work');
   const lead = (wk || q('.bw')) ? 'ai' : 'phew'; if (lead !== leadNow){ document.getElementById('mbLead').innerHTML = LEAD[lead]; leadNow = lead; }
-  $mbSlot.hidden = !wk; $mb.classList.remove('hasdot');
-  { const bm = document.getElementById('bMb'); if (bm) bm.hidden = !q('.bw'); }   // B안 업무 화면에서만 메뉴 막대에 작은 나 아이콘
+  $mbSlot.hidden = !(wk || q('.bw')); $mb.classList.remove('hasdot');
   if (!wk) return;
   $mbSlot.classList.toggle('on', !wk.classList.contains('wclosed'));
   syncHard();
@@ -2320,6 +2328,23 @@ const bRz = st => `<i class="brz r${st}" title="끌어서 크기 바꾸기"></i>
 let BRZ = null;
 /* 한 칸씩: 평소엔 1 ↔ 2 ↔ 3단계. 작은 나가 말을 걸었을 땐 1단계 안에서 말풍선 ↔ 제안 카드 ↔ 채팅으로 먼저 바뀌고, 그다음이 2단계(작은 나 탭) ↔ 3단계 */
 const BSUG = '잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.';
+/* 크기가 바뀔 때: 이전 모양이 새 모양 자리로 늘어나며 사라지고, 새 모양이 이전 자리에서부터 커지며 나타남 */
+let BMT = 0;
+const bMain = () => q('#bOv .bcp') || q('#bWg .bwg');
+function bMorph(step){
+  const old = bMain(), r0 = old && old.getBoundingClientRect(), ghost = old && old.cloneNode(true);
+  if (!step()) return false;
+  const el = bMain(); if (!el || !ghost || matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+  el.style.animation = 'none'; const r1 = el.getBoundingClientRect(), k = r1.width / el.offsetWidth || 1;
+  const tf = (a, b) => `translate(${(b.left-a.left)/k}px,${(b.top-a.top)/k}px) scale(${b.width/a.width},${b.height/a.height})`;
+  const opt = {duration:300, easing:'cubic-bezier(.3,.7,.2,1)'};
+  ghost.removeAttribute('id'); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); ghost.querySelectorAll('*').forEach(n => n.style.animation = 'none');
+  ghost.style.cssText += ';animation:none;pointer-events:none;transform-origin:0 0;z-index:8'; q('.bw').appendChild(ghost);
+  ghost.animate([{transform:'none', opacity:1}, {transform:tf(r0, r1), opacity:0}], opt).onfinish = () => ghost.remove();
+  el.style.transformOrigin = '0 0';
+  el.animate([{transform:tf(r1, r0), opacity:0}, {opacity:1, offset:.6}, {transform:'none', opacity:1}], opt);
+  BMT = Date.now() + 240; return true;
+}
 function bStep(up){ const b = S.b; b.dd = null;
   if (b.stage === 1){
     if (b.ov === 'typing'){ if (!up) return false; b.ov = 'card'; }
@@ -2335,7 +2360,7 @@ function bStep(up){ const b = S.b; b.dd = null;
   bDraw(); return true; }
 document.addEventListener('pointerdown', e => { const h = e.target.closest && e.target.closest('.brz'); if (!h) return; e.preventDefault(); BRZ = {x:e.clientX, y:e.clientY, moved:false}; document.body.classList.add('brzing'); });
 document.addEventListener('pointermove', e => { if (!BRZ) return; const d = ((BRZ.x - e.clientX) + (e.clientY - BRZ.y)) / 2;
-  if (Math.abs(d) < 34) return; if (bStep(d > 0)) BRZ.moved = true; BRZ.x = e.clientX; BRZ.y = e.clientY; });
+  if (Math.abs(d) < 34 || Date.now() < BMT) return; if (bMorph(() => bStep(d > 0))) BRZ.moved = true; BRZ.x = e.clientX; BRZ.y = e.clientY; });
 const brzEnd = () => { if (!BRZ) return; BRZ = null; document.body.classList.remove('brzing'); };
 document.addEventListener('pointerup', brzEnd); document.addEventListener('pointercancel', brzEnd);
 function bWidgetHTML(){
@@ -2390,9 +2415,9 @@ function bDraw(){
   wg.classList.toggle('still', wg.dataset.k === key); wg.dataset.k = key;
   ov.classList.toggle('still', ov.dataset.k === okey); ov.dataset.k = okey;
   wg.innerHTML = bWidgetHTML(); ov.innerHTML = bOvHTML();
-  { let t = document.getElementById('bMb');   // 메뉴 막대의 작은 나 아이콘은 늘 떠 있음(와이파이 왼쪽). 누르면 위젯을 숨기고 다시 엶
-    if (!t){ t = document.createElement('button'); t.id = 'bMb'; t.className = 'bmb'; t.dataset.act = 'bwShow'; t.innerHTML = BIC.cloud; $mbSlot.before(t); }
-    t.hidden = false; t.setAttribute('aria-label', b.hidden ? '작은 나 위젯 다시 열기' : '작은 나 위젯 숨기기'); }
+  $mbSlot.hidden = false; $mbSlot.classList.remove('resting');   // 메뉴 막대의 작은 나: 평소엔 달리고, 지치면 빨갛게 누움(원래 아이콘). 누르면 위젯을 숨기고 다시 엶
+  $mbSlot.classList.toggle('hard', b.mood === 'tired'); $mbSlot.dataset.pose = b.mood === 'tired' ? 'lie' : 'walk'; $mbSlot.classList.toggle('on', !b.hidden);
+  q('.bw').classList.toggle('chatnew', b.chat.length !== b.chatN); b.chatN = b.chat.length;   // 새 말이 붙을 때만 말풍선이 떠오름
   const c = q('#bChat'); if (c) c.scrollTop = c.scrollHeight;
   const inp = q('#bIn'); if (inp){ inp.addEventListener('input', () => q('#bField').classList.toggle('has', !!inp.value.trim())); inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) bSay(inp.value); }); }
   const mn = q('#bMin'); if (mn) mn.addEventListener('input', () => { b.mins = +mn.value; mn.style.setProperty('--p', (b.mins-1)/29*100+'%'); q('#bMinL').textContent = b.mins+'분'; q('#bMinB').textContent = b.mins+'분 쉬자'; });
@@ -2456,7 +2481,7 @@ function renderBRest(opts={}){
     <button class="opt" data-act="bHideTg"><b>쉬는 동안 시간 숨기기${bTg(b.hideTime,'bHideTg')}</b><small>쉬는 시간이 끝나면 워치로 알려드려요.</small></button>
     <button class="gob" data-act="bWorkGo">일하러 가기</button></div>`);
   const t0 = Date.now();
-  const tick = () => { const el = Math.min(total, (Date.now()-t0)/1000*speed), left = Math.ceil(total - el); const tm = q('#bTm'); if (!tm) return; tm.textContent = Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); q('#bBar').style.width = (el/total*100)+'%'; if (el >= total) show('bBack'); };
+  const tick = () => { const el = Math.min(total, (Date.now()-t0)/1000*speed), up = Math.floor(el); const tm = q('#bTm'); if (!tm) return; tm.textContent = Math.floor(up/60)+':'+String(up%60).padStart(2,'0');   /* 쉰 시간이 0:00부터 늘어남 */ q('#bBar').style.width = (el/total*100)+'%'; if (el >= total) show('bBack'); };
   tick(); every(200, tick);
 }
 
@@ -2670,7 +2695,8 @@ document.addEventListener('click', e=>{
     case 'why': { const b=q('#whyBox'); b.innerHTML = b.innerHTML ? '' : `<div class="whybox">워치에서 ${sitMin()}분 동안 일어선 기록이 없고, 방금 파일을 저장해서 손이 멈춘 순간이라 지금 알려드렸어요.</div>`; break; }
     case 'dismiss': q('#layer').innerHTML=''; markDot(); break;
     case 'wclose': wCloseAll(); break;
-    case 'wopen': { const w = q('.work'); if (utPendOpen() || utRedOpen('메뉴 막대')){}
+    case 'wopen': { if (q('.bw')){ const b = S.b; b.hidden = !b.hidden; if (b.hidden) b.ov = null; bDraw(); break; }
+      const w = q('.work'); if (utPendOpen() || utRedOpen('메뉴 막대')){}
       else if (UT.on && UT.pendingKind && q('#layer .bubble')){ utLog('bubble_open', UT.pendingKind + ' · 메뉴 막대'); utCard(UT.pendingKind); }
       else if (UT.on && w && !w.classList.contains('wclosed')) wCloseAll();   // 펼쳐져 있으면 메뉴 막대를 눌러 접는다
       else setWidget(true); break; }   // 슬롯은 펼치기만, 접기는 위젯의 '−'로만
