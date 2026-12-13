@@ -231,9 +231,9 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .char-stage{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center}
 .char{position:relative;width:280px;height:358px}
 .char img{position:absolute}
-.char2{position:relative;width:292px;height:418px}
-.char2 img{position:absolute;left:0;top:0;width:292px;height:418px}
-.obchar{position:absolute;left:101px;top:185px}
+.char2{position:relative;width:288px;height:420px}
+.char2 img{position:absolute;left:0;top:0;width:288px;height:420px}
+.obchar{position:absolute;left:96px;top:174px}
 .hfoot .avatar{width:72px;height:72px;border-radius:36px;background:#FFE3CF;overflow:hidden;position:relative;flex:none}
 .tiles{display:grid;grid-template-columns:repeat(4,160px);gap:8px}
 .tile{height:124px;border-radius:16px;background:#fff;border:1.5px solid transparent;display:flex;align-items:center;justify-content:center;transition:border-color .15s,background .15s}
@@ -1238,6 +1238,33 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .brest .opt b{display:flex;justify-content:space-between;align-items:center;font-size:18px;line-height:28px;font-weight:500;color:#CDD2D9}
 .brest .opt small{display:block;margin-top:8px;font-size:16px;line-height:24px;color:#646D79}
 .brest .gob{position:absolute;left:660px;top:705px;width:122px;height:48px;border-radius:12px;background:#F9FAFB;color:#222831;font-size:16px;font-weight:700}
+
+/* ───── 온보딩 B안 (팀 파일 최신본 4152:12965 ~ 14216) ───── */
+.sp2 .spbg{position:absolute;left:0;top:0;width:640px;height:300px;background:radial-gradient(ellipse 300px 250px at 80% -8%,#FFE5CE,rgba(255,229,206,0) 100%),radial-gradient(ellipse 400px 320px at 36% -10%,#FFFBD2,rgba(255,251,210,0) 100%)}
+.sp2 .spg{position:absolute;left:0;width:640px}
+.ost2 .tabs{display:flex;gap:24px}
+.ost2 .tabs span{box-sizing:border-box;height:31px;padding:0 4px;font-size:18px;font-weight:700;line-height:27px;color:#646D79;border-bottom:2px solid #CDD2D9;white-space:nowrap}
+.ost2 .tabs span.on{color:#FF640A;border-color:#FF8B24}
+.ost2 .tabs span.next{opacity:.4}
+.ost2 .osub{margin-top:10px;display:flex;gap:16px}
+.ost2 .osub span{padding:4px 2px;font-size:14px;font-weight:700;line-height:21px;color:#8A929D;white-space:nowrap}
+.ost2 .osub span.on{color:#222831}
+.obp .ost2{position:absolute;left:48px;top:24px}
+.obp .t32.at{top:142px}
+.obp .t32.gen{top:344px}
+.obp .opts{top:293px}
+.obp .oin{top:253px;border-color:#CDD2D9}
+.oseg{position:absolute;left:48px;top:225px;box-sizing:border-box;width:304px;height:48px;padding:4px;border-radius:14px;background:#EEF0F3;display:flex;gap:4px}
+.oseg button{flex:1;border:0;border-radius:10px;background:none;font-size:16px;font-weight:700;color:#646D79;transition:background .15s,color .15s}
+.oseg button.on{background:#fff;color:#FF640A;box-shadow:0 1px 2px rgba(34,40,49,.06)}
+.opt .th img{mix-blend-mode:normal;max-width:70px;max-height:70px}
+.opt.on .ol{color:#646D79}
+.obreset{position:absolute;right:26px;top:24px;height:39px;padding:0 14px 0 12px;border-radius:999px;border:1px solid #E5E8EC;background:#fff;color:#4C5561;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.obreset:hover{border-color:#CDD2D9}
+.scards{top:305px}
+.ncards{top:276px}
+.ncard{height:360px}
+.ncard img{left:0;top:102px;width:auto;height:258px}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -1289,7 +1316,7 @@ const HOME_TASKS = {
 let S;
 function fresh(){
   S = { name:'', t:[true,true,true,false],
-    home: Object.fromEntries(Object.entries(HOME_TASKS).map(([k,arr])=>[k,{avail:420, tasks:arr.map(([t,m],i)=>({id:k+i,t,m}))}])), nextId:1, splash:1, ob:{hair:6, eye:0, glass:0, tab:'hair'}, notify:{desk:true, phone:false, watch:false},
+    home: Object.fromEntries(Object.entries(HOME_TASKS).map(([k,arr])=>[k,{avail:420, tasks:arr.map(([t,m],i)=>({id:k+i,t,m}))}])), nextId:1, splash:1, ob:{hair:7, eye:0, glass:0, tab:'hair'}, notify:{desk:true, phone:false, watch:false},
     chatStep:null, mode:'normal', count:52 };
 }
 fresh();
@@ -1381,11 +1408,11 @@ function hint(msg, ms=2600){ $hint.textContent = msg; $hint.classList.add('on');
 function toast(msg, where){ const t = document.createElement('div'); t.className='toast'; t.textContent = msg; (where||$screen).appendChild(t); setTimeout(()=>t.remove(), 2200); }
 
 /* ───────── 작은 나 캐릭터: 온보딩에서 고른 파츠로 조립 (팀 파일 w13 '커스터마이징 옵션' 3104:50480 · 기본 캐릭터 3121:12968) ─────────
-   assets/me/*.png는 모두 같은 크기(292×418, 피그마 584×835의 절반)·같은 기준점이라 겹치기만 하면 됨. 썸네일은 assets/me/t*.png */
-const ME = n => 'assets/me/' + n + '.png';
+   assets/me2/*.png는 모두 같은 크기(576×840, 피그마 조합 프레임 288×420의 두 배)·같은 기준점이라 겹치기만 하면 됨. 썸네일은 assets/me/t*.png */
+const ME = n => 'assets/me2/' + n + '.png';
 function charHTML(scale=1, extraStyle=''){
   const h = PARTS.hair.items[S.ob.hair], e = PARTS.eye.items[S.ob.eye], g = PARTS.glass.items[S.ob.glass];
-  const L = [ME('base')]; if (h) L.push(ME(h[1])); if (e) L.push(ME(e[1])); if (g) L.push(ME(g[1]));
+  const L = [ME('base')]; if (e) L.push(ME(e[1])); if (g) L.push(ME(g[1])); if (h) L.push(ME(h[1]));
   return `<div class="char2" role="img" aria-label="작은 나 캐릭터" style="transform:scale(${scale});transform-origin:0 0;${extraStyle}">${L.map(src=>`<img src="${src}" alt="">`).join('')}</div>`;
 }
 /* 얼굴을 크게 당겨 동그라미에 담은 프로필(예전 홈 프로필과 같은 비율: 눈이 아래쪽 70%쯤) */
@@ -1398,7 +1425,8 @@ function homeAvatar(size, profile=false){
 /* ───────── splash (팀 파일 w13 · Ready for dev) ───────── */
 const OB = n => 'assets/ob/' + n + '.png';
 /* 처음 넘길 때 빈 화면이 잠깐 보이지 않도록 미리 받아 둠 */
-['sp1','sp2','sp3','sp4','gen_left'].forEach(n => { const im = new Image(); im.src = OB(n); }); ['base','h_up','e_f','g_round'].forEach(n => { const im = new Image(); im.src = 'assets/me/'+n+'.png'; });
+const OB2 = n => 'assets/ob2/' + n + '.png';
+['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); }); ['base','h_wavy','e_calm','g_round'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.png'; });
 const SPLASH = {
   1:'우리 모두는 내면에<br>솔직한 나를 데리고 있어요.',
   2:'힘든 업무로 지치고 힘들었던 나의 내면을<br>작은 나를 통해서 직접 만나보세요.',
@@ -1410,7 +1438,7 @@ function renderSplash(n){
     : n<4 ? `<button class="db l quat" data-act="splash" data-n="${n-1}">이전</button><button class="db l sec" data-act="splash" data-n="${n+1}">다음으로</button>`
     : `<button class="db l point" style="width:320px" data-act="go" data-to="obPhoto">시작하기</button>`;
   html(`<div class="sp2">
-    <img class="bg fadein" src="${OB('sp'+n)}" alt="">
+    <div class="spbg"></div><img class="spg fadein" style="top:${{1:44,2:44,3:42,4:46}[n]}px" src="${OB2('sp'+n)}" alt="">
     ${n<4?`<div class="pg">${[1,2,3].map(i=>`<i class="${i===n?'on':''}" data-act="splash" data-n="${i}" role="button" aria-label="${i}번째 화면"></i>`).join('')}</div>`:''}
     <h2 class="sp-t" style="top:${n<4?404:366}px">${SPLASH[n]}</h2>
     <div class="sp-b">${btns}</div></div>`);
@@ -1418,10 +1446,10 @@ function renderSplash(n){
 
 /* ───────── onboarding ───────── */
 /* 작은 나 만들기 (팀 파일 w13 · Ready for dev): 사진 올리기 → 만드는 중 → 결과 고치기 → 이름 짓기 */
-function obStepper(k=1){
-  const s1 = k>1 ? `<div class="s done"><i>${ic('check',14,2.4)}</i>작은 나 만들기</div>` : `<div class="s on"><i>1</i>작은 나 만들기</div>`;
-  const inner = s1 + `<div class="s ${k===2?'on':''}"><i>2</i>휴식 제안 설정</div>`;
-  return k>1 ? inner : `<div class="ostep">${inner}</div>`;
+function obStepper(k=1, sub=0){
+  const subs = k===1 ? ['캐릭터 만들기','이름 짓기'] : ['휴식 데이터','알림 받을 곳'];
+  return `<div class="ost2"><div class="tabs"><span class="${k===1?'on':''}">작은 나 만들기</span><span class="${k===2?'on':'next'}">휴식 제안 설정</span></div>
+    <div class="osub">${subs.map((t,i)=>`<span class="${i===sub?'on':''}">${t}</span>`).join('')}</div></div>`;
 }
 function renderObPhoto(){
   html(`<div class="obw"><div class="obw-card"></div>
@@ -1431,15 +1459,16 @@ function renderObPhoto(){
   </div>`);
 }
 function renderObGen(){
-  html(`<div class="obw"><div class="obl pulse"><img src="${OB('gen_left')}" alt="작은 나가 만들어지는 중"></div>
-    <div class="obp">${obStepper()}<h1 class="t32 gen">작은 나가<br>만들어지고 있어요<span class="ell"><i>.</i><i>.</i><i>.</i></span></h1></div></div>`);
+  html(`<div class="obw"><div class="obl pulse"><img src="${OB2('gen')}" alt="작은 나가 만들어지는 중"></div>
+    <div class="obp">${obStepper(1,0)}<h1 class="t32 gen">작은 나가<br>만들어지고 있어요<span class="ell"><i>.</i><i>.</i><i>.</i></span></h1></div></div>`);
   later(2800, ()=> show('customize'));
 }
 const PARTS = {
-  hair:{label:'머리', none:true, photo:6, items:[['긴 생머리','h_01'],['앞머리 단발','h_02'],['일자 앞머리 단발','h_04'],['뻗침 머리','h_414'],['가르마 펌','h_415'],['숏컷','h_416'],['쓸어 올린 머리','h_417'],['올린 머리','h_up'],['짧은 머리','h_short']]},
-  eye:{label:'눈', none:false, photo:0, items:[['반달 눈','e_f'],['또렷한 눈','e_a'],['속눈썹 눈','e_b'],['찡그린 눈','e_c'],['콩 눈','e_d'],['졸린 눈','e_e'],['감은 눈','e_g'],['동그란 눈','e_h']]},
+  hair:{label:'머리', none:true, photo:7, items:[['긴 생머리','h_long'],['긴 웨이브','h_waves'],['프렌치 단발','h_bob'],['반묶음','h_halfup'],['높은 포니테일','h_pony'],['양갈래 땋은 머리','h_braids'],['가운데 가르마','h_center'],['웨이브 숏컷','h_wavy'],['사이드 픽시','h_pixie']]},
+  eye:{label:'눈', none:false, photo:0, items:[['반쯤 뜬 눈','e_calm'],['감은 눈','e_closed']]},
   glass:{label:'안경', none:true, photo:0, items:[['동그란 안경','g_round']]},
 };
+const OB_RESET = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg>';
 const NONE_ICO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M4.5 19.5 19.5 4.5"/></svg>';
 function optCard(k, i, name){
   const P = PARTS[k], on = S.ob[k]===i;
@@ -1450,20 +1479,21 @@ function optCard(k, i, name){
 function renderCustomize(){
   const k = S.ob.tab, P = PARTS[k];
   const cards = P.items.map(([nm],i)=>optCard(k,i,nm)).join('') + (P.none?optCard(k,-1,'없음'):'');
-  html(`<div class="obw"><div class="obl"><div class="obchar">${charHTML(0.952)}</div></div>
-    <div class="obp">${obStepper()}
-      <h1 class="t32 at">짠! 닮지 않은 부분은 직접 수정해주세요.</h1>
-      <div class="ochips">${Object.entries(PARTS).map(([kk,pp])=>`<button class="ochip ${kk===k?'on':''}" data-act="obTab" data-k="${kk}">${pp.label}</button>`).join('')}</div>
+  html(`<div class="obw"><div class="obl"><div class="obchar">${charHTML(1)}</div>
+      <button class="obreset" data-act="obReset">${OB_RESET}${S.obManual?'처음부터 다시':'처음 모습으로'}</button></div>
+    <div class="obp">${obStepper(1,0)}
+      <h1 class="t32 at">${S.obManual?'나를 닮은 모습으로 직접 만들어 보세요.':'짠! 닮지 않은 부분은 직접 수정해주세요.'}</h1>
+      <div class="oseg">${Object.entries(PARTS).map(([kk,pp])=>`<button class="${kk===k?'on':''}" data-act="obTab" data-k="${kk}">${pp.label}</button>`).join('')}</div>
       <div class="opts">${cards}</div>
-      <div class="ofoot" style="top:680px"><button class="db m quat flat" data-act="go" data-to="obPhoto">다른 사진으로 하기</button><button class="db m pri" data-act="go" data-to="name">이대로 하기</button></div>
+      <div class="ofoot" style="top:680px"><button class="db m quat flat" data-act="go" data-to="obPhoto">${S.obManual?'사진으로 만들기':'다른 사진으로 하기'}</button><button class="db m pri" data-act="go" data-to="name">이대로 하기</button></div>
     </div></div>`);
 }
 function renderName(){
-  html(`<div class="obw"><div class="obl"><div class="obchar">${charHTML(0.952)}</div></div>
-    <div class="obp">${obStepper()}
+  html(`<div class="obw"><div class="obl"><div class="obchar">${charHTML(1)}</div></div>
+    <div class="obp">${obStepper(1,1)}
       <h1 class="t32 at">앞으로 뭐라고 부를까요?</h1>
       <label class="oin"><span style="position:absolute;width:1px;height:1px;overflow:hidden">작은 나의 이름</span><input id="nameInput" maxlength="10" placeholder="이름을 입력해주세요" value="${esc(S.name)}"></label>
-      <div class="ofoot" style="top:672px"><button class="db l quat flat" style="width:160px" data-act="obClearName">초기화</button><button class="db l pri" style="width:160px" data-act="go" data-to="settings">다음</button></div>
+      <div class="ofoot" style="top:672px"><button class="db l quat flat" style="width:160px" data-act="go" data-to="customize">이전</button><button class="db l pri" style="width:160px" data-act="go" data-to="settings">다음</button></div>
     </div></div>`);
   const inp = q('#nameInput');
   inp.addEventListener('input', ()=>{ S.name = inp.value; });
@@ -1495,20 +1525,20 @@ const NOTIFY = [['desk','지금 사용중인 화면','기기 연결 없이 데�
 function nCard(i){
   const [k,t,d,img] = NOTIFY[i], on = S.notify[k];
   return `<div class="ncard ${on?'on':''}" data-act="nToggle" data-i="${i}"><div class="nt"><div class="t">${t}</div><div class="d">${d}</div></div>
-    <button class="tg ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${t}"><i></i></button><img src="${OB(img)}" alt=""></div>`;
+    <button class="tg ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${t}"><i></i></button><img src="${OB2(img)}" alt="" style="left:${i===2?13:0}px"></div>`;
 }
 function renderNotify(){
   html(`<div class="obw">
-    <div class="ostep" style="left:64px;top:40px">${obStepper(2)}</div>
-    <h1 class="t32 abs" style="left:64px;top:128px">휴식이 끝나면 어떻게 알려드릴까요?</h1>
+    <div class="abs" style="left:64px;top:40px">${obStepper(2,1)}</div>
+    <h1 class="t32 abs" style="left:64px;top:158px">자리를 비우고 쉴 때,<br>돌아올 시간은 어디로 알려드릴까요?</h1>
     <div class="ncards">${NOTIFY.map((_,i)=>nCard(i)).join('')}</div>
     <div class="abs" style="left:884px;top:696px;display:flex;gap:12px"><button class="db m sec" data-act="go" data-to="settings">이전</button><button class="db m pri" data-act="go" data-to="home">다음</button></div>
   </div>`);
 }
 function renderSettings(){
   html(`<div class="obw">
-    <div class="ostep" style="left:64px;top:40px">${obStepper(2)}</div>
-    <div class="abs" style="left:64px;top:128px;width:1152px"><h1 class="t32">어떤 데이터로 휴식을 제안할까요?</h1>
+    <div class="abs" style="left:64px;top:40px">${obStepper(2,0)}</div>
+    <div class="abs" style="left:64px;top:158px;width:1152px"><h1 class="t32">어떤 데이터로 휴식을 제안할까요?</h1>
       <p class="d16" style="margin-top:16px;color:#4C5561">데이터를 찾지 못하면 일부 휴식 제안을 드릴 수 없어요.<br>처음에는 모든 데이터를 허용하는 것을 추천해요.</p></div>
     <div class="scards" id="scards">${SETTINGS.map((_,i)=>setCard(i)).join('')}</div>
     <div class="abs" style="left:1056px;top:696px"><button class="db m pri" data-act="go" data-to="notify">다음</button></div>
@@ -3614,6 +3644,7 @@ document.addEventListener('click', e=>{
       else show(to); break; }
     case 'splash': show('splash'+el.dataset.n); break;
     case 'obTab': S.ob.tab = el.dataset.k; renderCustomize(); break;
+    case 'obReset': S.ob = {hair:PARTS.hair.photo, eye:PARTS.eye.photo, glass:PARTS.glass.photo, tab:S.ob.tab}; renderCustomize(); break;
     case 'obPick': S.ob[el.dataset.k] = +el.dataset.v; renderCustomize(); break;
     case 'obClearName': S.name=''; renderName(); break;
     case 'toggle': { const i=+el.dataset.i; S.t[i]=!S.t[i]; el.outerHTML = setCard(i); break; }
