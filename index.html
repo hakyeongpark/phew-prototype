@@ -1268,6 +1268,9 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .ncards{top:276px}
 .ncard{height:360px}
 .ncard img{left:0;top:102px;width:auto;height:258px}
+.hb .sumt{padding-right:16px;font-size:16px;font-weight:500;line-height:24px;color:#717171;white-space:nowrap}
+.hb .sumt i{font-style:normal;margin:0 10px}
+.hb.still,.hb.still *{animation:none!important}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -1417,7 +1420,7 @@ function toast(msg, where){ const t = document.createElement('div'); t.className
 const ME = n => 'assets/me2/' + n + '.png';
 function charHTML(scale=1, extraStyle=''){
   // 아래에서 위로 쌓는 순서: 몸 → 신발 → 하의 → 상의 → 겉옷 → 눈 → 안경 → 머리 → 소품
-  const L = [ME('base')];
+  const L = ['assets/me2/base.svg'];   // 몸은 바탕이 비치도록 벡터 그림을 씀
   for (const k of ['shoes','pants','top','jacket','eye','glass','hair','acc']) { const it = PARTS[k].items[S.ob[k]]; if (it) L.push(ME(it[1])); }
   return `<div class="char2" role="img" aria-label="작은 나 캐릭터" style="transform:scale(${scale});transform-origin:0 0;${extraStyle}">${L.map(src=>`<img src="${src}" alt="">`).join('')}</div>`;
 }
@@ -1432,7 +1435,7 @@ function homeAvatar(size, profile=false){
 const OB = n => 'assets/ob/' + n + '.png';
 /* 처음 넘길 때 빈 화면이 잠깐 보이지 않도록 미리 받아 둠 */
 const OB2 = n => 'assets/ob2/' + n + '.png';
-['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); }); ['base','h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.png'; });
+['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); }); ['h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.png'; });
 const SPLASH = {
   1:'우리 모두는 내면에<br>솔직한 나를 데리고 있어요.',
   2:'힘든 업무로 지치고 힘들었던 나의 내면을<br>작은 나를 통해서 직접 만나보세요.',
@@ -2250,19 +2253,19 @@ const bName = () => esc(S.name || '재영키즈');
 const bTg = (on, act, sm) => `<span class="btg ${sm?'sm':''} ${on?'on':''}" role="switch" aria-checked="${on}" tabindex="0" data-act="${act}"><i></i></span>`;
 
 /* ───────── 홈 ───────── */
-function renderHomeB(){
+function renderHomeB(still){   // still: 펼친 채로 값만 바꿀 때 — 다시 열리는 움직임 없이 그대로 둠
   const b = bInit(), d = b.day == null ? null : BDAYS[b.day];
   const fqTxt = b.freq === '필요할 때마다' ? '필요할 때마다 권해요' : `1시간에 ${b.freq} 권해요`;
-  html(`<div class="hm3 hb ${d?'picked':''}"><img class="win" src="${A('h2/window')}" alt="">
+  html(`<div class="hm3 hb ${d?'picked':''} ${still?'still':''}"><img class="win" src="${A('h2/window')}" alt="">
     <div class="dt">${homeDate()}</div>
-    <img class="me" src="${BI('pray')}" alt="">
+    <div class="me">${charHTML(230/420)}</div>
     <div class="nm">${bName()}</div>
     <div class="say">${d && d.say ? d.say : '좋아! 오늘도 잘 쉬고, 열심히 일하자!'}</div>
     <h1>오늘은 어떤 하루가 될 것 같나요?</h1><p class="sub">휴식을 권하는 횟수를 조정할게요</p>
     <div class="days" role="radiogroup" aria-label="오늘은 어떤 하루">${BDAYS.map((x,i) => `<button class="day ${b.day===i?'on':''}" role="radio" aria-checked="${b.day===i}" data-act="bDay" data-v="${i}"><img src="${BI(x.img)}" alt=""><span>${x.n}</span></button>`).join('')}</div>
     <div class="rail">${BDAYS.map((x,i) => `<i class="${b.day===i?'on':''}" style="left:${72.5 + i*161}px"></i>`).join('')}</div>
     ${!d ? `<div class="strip hintb">하루를 고르면 휴식을 얼마나 권할지 여기에 보여요</div>`
-      : `<button class="strip sum" data-act="bSet" aria-expanded="false"><span class="stt">세부 설정${BIC.down}</span><span class="pills"><span>${fqTxt}</span><span>${b.long ? '10분 이상의 휴식을 제안해요' : '긴 휴식은 제안하지 않아요'}</span></span></button>`}
+      : `<button class="strip sum" data-act="bSet" aria-expanded="false"><span class="stt">세부 설정${BIC.down}</span><span class="sumt">${fqTxt}<i>·</i>${b.long ? '10분 이상의 휴식을 제안해요' : '긴 휴식은 제안하지 않아요'}</span></button>`}
     ${d && b.open ? `<div class="panel">
         <button class="stt" data-act="bSet" aria-expanded="true">세부 설정${BIC.down}</button>
         <div class="prow" style="top:26px"><div><b>1시간에 권하는 횟수</b><small>‘${d.n}’는 ${d.freq}이 기본이에요</small></div>
@@ -2419,10 +2422,10 @@ function bAct(a, el){
   if (a[0] !== 'b') return false;
   const b = S.b || bInit(), v = el.dataset.v;
   switch (a){
-    case 'bDay': { const i = +v; b.day = i; b.freq = BDAYS[i].freq; b.long = BDAYS[i].long; renderHomeB(); break; }
+    case 'bDay': { const i = +v; b.day = i; b.freq = BDAYS[i].freq; b.long = BDAYS[i].long; renderHomeB(b.open); break; }
     case 'bSet': b.open = !b.open; renderHomeB(); break;
-    case 'bFreq': b.freq = v; renderHomeB(); break;
-    case 'bLongTg': b.long = !b.long; renderHomeB(); break;
+    case 'bFreq': b.freq = v; renderHomeB(true); break;
+    case 'bLongTg': b.long = !b.long; renderHomeB(true); break;
     case 'bStart': if (b.day != null) show('bWork'); break;
     case 'bwOpen': if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); break; } if (b.ov) break; b.stage = 2; bDraw(); break;
     case 'bwGrow': b.ov = null; b.stage = b.stage === 1 ? 2 : 3; if (b.stage === 3) bSeedChat(); bDraw(); break;
