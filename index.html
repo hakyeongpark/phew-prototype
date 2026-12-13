@@ -1948,7 +1948,6 @@ const TABS = [
   {label:'2. 업무 시작하기', start:'home', screens:['home'], subs:[]},
   {label:'3. 짧은 쉼', start:'work', screens:['work','workIdle','eye','water','stretch'], subs:[['work','제안부터'],['eye','눈 감기'],['water','물 마시기'],['stretch','기지개 켜기']]},
   {label:'4. 긴 쉼', start:'long', screens:['long','restDrag','rest','sleep','resume','workIdle'], subs:[]},
-  {label:'5. 마감모드 쉼', start:'homeRush', screens:['homeRush','breath1'], subs:[]},
 ];
 let activeTab = 0;
 document.getElementById('tabs').insertAdjacentHTML('afterbegin', TABS.map((t,i)=>`<button class="tab" data-tab="${i}">${t.label}</button>`).join(''));
