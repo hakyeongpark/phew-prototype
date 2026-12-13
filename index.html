@@ -204,7 +204,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .opt .th{position:absolute;left:24px;top:13px;width:74px;height:74px;display:flex;align-items:center;justify-content:center}
 .opt .th img{max-width:74px;max-height:74px;mix-blend-mode:multiply}
 .opt .th.none{color:#A7ADB8}
-.opt .ol{position:absolute;left:0;right:0;top:99px;font-size:12px;font-weight:600;line-height:17px;color:#646D79;text-align:center}
+.opt .ol{position:absolute;left:0;right:0;top:102px;font-size:12px;font-weight:600;line-height:17px;color:#646D79;text-align:center}
 .opt.on .ol{color:#F8760C}
 .opt .pb{position:absolute;left:7px;top:7px;height:22px;padding:0 8px;border-radius:11px;background:#FFF6EC;color:#F8760C;font-size:11px;font-weight:700;display:flex;align-items:center}
 .opt .ck{position:absolute;right:7px;top:7px;width:20px;height:20px;border-radius:10px;background:#F8760C;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -1321,6 +1321,16 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bacc{position:relative}
 .bacc .tl{margin-top:-13px}
 .bacc .tl .btask{height:41px;margin:0;padding:0;border-radius:0;box-shadow:none;background:none}
+/* ── 피그마 수치 대조(제안 카드 · 2단계 할 일) ── */
+.bcard .tx{padding-bottom:20px}
+.bcard .tx label{margin-top:16px}
+.bcard .tx label + p{margin-top:4px;font-weight:500}
+.bcard .sl{padding:54px 0 25px}
+.bcard .sl output{top:23px;font-size:12px}
+.bchat{padding-bottom:12px}
+.bmain .btask{margin-bottom:6px}
+.bmain .bhd + .btask{margin-top:-5px}
+.bsr.eyes .top,.bsr.stretch .top{top:10px}   /* 피그마: 눈 감기·기지개는 남은 시간이 10 아래 */
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
