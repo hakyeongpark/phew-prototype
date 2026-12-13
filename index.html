@@ -1279,9 +1279,10 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bwg.s1{cursor:default}
 .brz.rc{right:273px;top:300px}.brz.in{left:-10px;bottom:-10px}
 #bOv:hover .brz{opacity:1}
-.bmain.mechat{display:flex;flex-direction:column;overflow:hidden}
-.bmain.mechat .bhd.bcph{height:40px;padding:0;margin-bottom:8px}
-.bmain.mechat .bchat{padding:0 4px 8px}
+.bmain.mechat{display:flex;flex-direction:column;overflow:hidden;padding:0}   /* 피그마 2단계: 채팅 칸 328, 입력칸 304×36(좌우 12), 글씨 12 */
+.bmain.mechat .bhd.bcph{height:40px;padding:0;margin:12px 16px 8px;flex:none}
+.bmain.mechat .bchat{padding:0 20px 8px}
+.bmain.mechat .bfield input{font-size:12px;line-height:18px}
 /* 채팅 말풍선은 새로 붙을 때만 떠오름 */
 .bchat p{animation:none}
 .bw.chatnew .bchat p:last-of-type{animation:bpop .2s}
