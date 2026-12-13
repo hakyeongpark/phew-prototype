@@ -1254,7 +1254,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .obp .t32.gen{top:344px}
 .obp .opts{top:293px}
 .obp .oin{top:253px;border-color:#CDD2D9}
-.oseg{position:absolute;left:48px;top:225px;box-sizing:border-box;width:304px;height:48px;padding:4px;border-radius:14px;background:#EEF0F3;display:flex;gap:4px}
+.oseg{position:absolute;left:48px;top:225px;box-sizing:border-box;width:672px;height:48px;padding:4px;border-radius:14px;background:#EEF0F3;display:flex;gap:4px}
 .oseg button{flex:1;border:0;border-radius:10px;background:none;font-size:16px;font-weight:700;color:#646D79;transition:background .15s,color .15s}
 .oseg button.on{background:#fff;color:#FF640A;box-shadow:0 1px 2px rgba(34,40,49,.06)}
 .opt .th img{mix-blend-mode:normal;max-width:70px;max-height:70px}
@@ -1308,6 +1308,8 @@ const I = {
 const ic = (n, s=20, sw=1.8, extra='') => `<svg class="ico" style="width:${s}px;height:${s}px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${I[n]}</svg>`;
 
 /* ───────── state ───────── */
+/* 사진으로 만든 첫 모습: 가운데 가르마 · 반쯤 뜬 눈 · 동그란 안경 · 크림 티셔츠 · 오트 치노 · 크림 스니커즈 */
+const OB_DEF = {hair:6, eye:0, glass:0, top:0, jacket:-1, pants:0, shoes:0, acc:-1};
 /* 홈 할 일(프리랜서 하루). 이름이 빈 칸('')은 '업무 NN'으로 보임 */
 const HOME_TASKS = {
   calm:[['카페 브랜드 로고 시안 2차 수정',120],['클라이언트 화상 미팅',60],['',90],['견적서·계약서 정리',60]],
@@ -1316,7 +1318,7 @@ const HOME_TASKS = {
 let S;
 function fresh(){
   S = { name:'', t:[true,true,true,false],
-    home: Object.fromEntries(Object.entries(HOME_TASKS).map(([k,arr])=>[k,{avail:420, tasks:arr.map(([t,m],i)=>({id:k+i,t,m}))}])), nextId:1, splash:1, ob:{hair:7, eye:0, glass:0, tab:'hair'}, notify:{desk:true, phone:false, watch:false},
+    home: Object.fromEntries(Object.entries(HOME_TASKS).map(([k,arr])=>[k,{avail:420, tasks:arr.map(([t,m],i)=>({id:k+i,t,m}))}])), nextId:1, splash:1, ob:{...OB_DEF, tab:'hair'}, notify:{desk:true, phone:false, watch:false},
     chatStep:null, mode:'normal', count:52 };
 }
 fresh();
@@ -1411,8 +1413,9 @@ function toast(msg, where){ const t = document.createElement('div'); t.className
    assets/me2/*.png는 모두 같은 크기(576×840, 피그마 조합 프레임 288×420의 두 배)·같은 기준점이라 겹치기만 하면 됨. 썸네일은 assets/me/t*.png */
 const ME = n => 'assets/me2/' + n + '.png';
 function charHTML(scale=1, extraStyle=''){
-  const h = PARTS.hair.items[S.ob.hair], e = PARTS.eye.items[S.ob.eye], g = PARTS.glass.items[S.ob.glass];
-  const L = [ME('base')]; if (e) L.push(ME(e[1])); if (g) L.push(ME(g[1])); if (h) L.push(ME(h[1]));
+  // 아래에서 위로 쌓는 순서: 몸 → 신발 → 하의 → 상의 → 겉옷 → 눈 → 안경 → 머리 → 소품
+  const L = [ME('base')];
+  for (const k of ['shoes','pants','top','jacket','eye','glass','hair','acc']) { const it = PARTS[k].items[S.ob[k]]; if (it) L.push(ME(it[1])); }
   return `<div class="char2" role="img" aria-label="작은 나 캐릭터" style="transform:scale(${scale});transform-origin:0 0;${extraStyle}">${L.map(src=>`<img src="${src}" alt="">`).join('')}</div>`;
 }
 /* 얼굴을 크게 당겨 동그라미에 담은 프로필(예전 홈 프로필과 같은 비율: 눈이 아래쪽 70%쯤) */
@@ -1426,7 +1429,7 @@ function homeAvatar(size, profile=false){
 const OB = n => 'assets/ob/' + n + '.png';
 /* 처음 넘길 때 빈 화면이 잠깐 보이지 않도록 미리 받아 둠 */
 const OB2 = n => 'assets/ob2/' + n + '.png';
-['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); }); ['base','h_wavy','e_calm','g_round'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.png'; });
+['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); }); ['base','h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.png'; });
 const SPLASH = {
   1:'우리 모두는 내면에<br>솔직한 나를 데리고 있어요.',
   2:'힘든 업무로 지치고 힘들었던 나의 내면을<br>작은 나를 통해서 직접 만나보세요.',
@@ -1464,9 +1467,14 @@ function renderObGen(){
   later(2800, ()=> show('customize'));
 }
 const PARTS = {
-  hair:{label:'머리', none:true, photo:7, items:[['긴 생머리','h_long'],['긴 웨이브','h_waves'],['프렌치 단발','h_bob'],['반묶음','h_halfup'],['높은 포니테일','h_pony'],['양갈래 땋은 머리','h_braids'],['가운데 가르마','h_center'],['웨이브 숏컷','h_wavy'],['사이드 픽시','h_pixie']]},
+  hair:{label:'머리', none:true, photo:6, items:[['긴 생머리','h_long'],['긴 웨이브','h_waves'],['프렌치 단발','h_bob'],['반묶음','h_halfup'],['높은 포니테일','h_pony'],['양갈래 땋은 머리','h_braids'],['가운데 가르마','h_center'],['웨이브 숏컷','h_wavy'],['사이드 픽시','h_pixie']]},
   eye:{label:'눈', none:false, photo:0, items:[['반쯤 뜬 눈','e_calm'],['감은 눈','e_closed']]},
   glass:{label:'안경', none:true, photo:0, items:[['동그란 안경','g_round']]},
+  top:{label:'상의', none:false, photo:0, items:[['크림 티셔츠','t_tee'],['블루 맨투맨','t_sweat'],['래글런 티셔츠','t_raglan'],['세이지 셔츠','t_collar'],['라벤더 후드','t_hoodie'],['캐러멜 조끼','t_vest']]},
+  jacket:{label:'겉옷', none:true, photo:-2, items:[['네이비 셔츠 재킷','j_shacket'],['모브 가디건','j_cardigan'],['올리브 숏 코트','j_shortcoat'],['오트 롱 코트','j_longcoat'],['세이지 바람막이','j_rain'],['라일락 점퍼','j_bomber']]},
+  pants:{label:'하의', none:false, photo:0, items:[['오트 치노','p_chinos'],['청바지','p_denim'],['올리브 바지','p_olive'],['조거 팬츠','p_joggers'],['로즈 반바지','p_shorts'],['아이보리 와이드','p_wide']]},
+  shoes:{label:'신발', none:false, photo:0, items:[['크림 스니커즈','s_sneakers'],['네이비 캔버스','s_canvas'],['로즈 스트랩','s_strap'],['월넛 로퍼','s_loafer'],['허니 첼시 부츠','s_chelsea'],['세이지 러닝화','s_runner']]},
+  acc:{label:'소품', none:true, photo:-2, items:[['라일락 머리띠','a_band'],['로즈 리본','a_bow'],['블루 비니','a_beanie'],['세이지 버킷햇','a_bucket'],['캐러멜 캡','a_cap'],['크로스백','a_bag']]},
 };
 const OB_RESET = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg>';
 const NONE_ICO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M4.5 19.5 19.5 4.5"/></svg>';
@@ -3644,7 +3652,7 @@ document.addEventListener('click', e=>{
       else show(to); break; }
     case 'splash': show('splash'+el.dataset.n); break;
     case 'obTab': S.ob.tab = el.dataset.k; renderCustomize(); break;
-    case 'obReset': S.ob = {hair:PARTS.hair.photo, eye:PARTS.eye.photo, glass:PARTS.glass.photo, tab:S.ob.tab}; renderCustomize(); break;
+    case 'obReset': S.ob = {...OB_DEF, tab:S.ob.tab}; renderCustomize(); break;
     case 'obPick': S.ob[el.dataset.k] = +el.dataset.v; renderCustomize(); break;
     case 'obClearName': S.name=''; renderName(); break;
     case 'toggle': { const i=+el.dataset.i; S.t[i]=!S.t[i]; el.outerHTML = setCard(i); break; }
