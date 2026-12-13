@@ -1242,13 +1242,16 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 /* ───── 온보딩 B안 (팀 파일 최신본 4152:12965 ~ 14216) ───── */
 .sp2 .spbg{position:absolute;left:0;top:0;width:640px;height:300px;background:radial-gradient(ellipse 300px 250px at 80% -8%,#FFE5CE,rgba(255,229,206,0) 100%),radial-gradient(ellipse 400px 320px at 36% -10%,#FFFBD2,rgba(255,251,210,0) 100%)}
 .sp2 .spg{position:absolute;left:0;width:640px}
-.ost2 .tabs{display:flex;gap:24px}
-.ost2 .tabs span{box-sizing:border-box;height:31px;padding:0 4px;font-size:18px;font-weight:700;line-height:27px;color:#646D79;border-bottom:2px solid #CDD2D9;white-space:nowrap}
-.ost2 .tabs span.on{color:#FF640A;border-color:#FF8B24}
-.ost2 .tabs span.next{opacity:.4}
+.ost2 .otabs{display:flex;align-items:flex-start;gap:24px}
+.ost2 button{margin:0;border:0;border-radius:0;background:none;font-family:inherit;white-space:nowrap;cursor:pointer}
+.ost2 .otabs button{box-sizing:border-box;height:31px;padding:0 4px;font-size:18px;font-weight:700;line-height:27px;color:#646D79;border-bottom:2px solid #CDD2D9}
+.ost2 .otabs button.cur{color:#FF640A;border-bottom-color:#FF8B24}
+.ost2 .otabs button.dim{opacity:.4}
+.ost2 .otabs button.dim:hover{opacity:.7}
 .ost2 .osub{margin-top:10px;display:flex;gap:16px}
-.ost2 .osub span{padding:4px 2px;font-size:14px;font-weight:700;line-height:21px;color:#8A929D;white-space:nowrap}
-.ost2 .osub span.on{color:#222831}
+.ost2 .osub button{padding:4px 2px;font-size:14px;font-weight:700;line-height:21px;color:#8A929D}
+.ost2 .osub button:hover{color:#4C5561}
+.ost2 .osub button.cur{color:#222831}
 .obp .ost2{position:absolute;left:48px;top:24px}
 .obp .t32.at{top:142px}
 .obp .t32.gen{top:344px}
@@ -1450,9 +1453,10 @@ function renderSplash(n){
 /* ───────── onboarding ───────── */
 /* 작은 나 만들기 (팀 파일 w13 · Ready for dev): 사진 올리기 → 만드는 중 → 결과 고치기 → 이름 짓기 */
 function obStepper(k=1, sub=0){
-  const subs = k===1 ? ['캐릭터 만들기','이름 짓기'] : ['휴식 데이터','알림 받을 곳'];
-  return `<div class="ost2"><div class="tabs"><span class="${k===1?'on':''}">작은 나 만들기</span><span class="${k===2?'on':'next'}">휴식 제안 설정</span></div>
-    <div class="osub">${subs.map((t,i)=>`<span class="${i===sub?'on':''}">${t}</span>`).join('')}</div></div>`;
+  // 위 탭과 세부 단계는 눌러서 그 화면으로 바로 갈 수 있다
+  const subs = k===1 ? [['캐릭터 만들기','customize'],['이름 짓기','name']] : [['휴식 데이터','settings'],['알림 받을 곳','notify']];
+  return `<div class="ost2"><div class="otabs"><button class="${k===1?'cur':''}" data-act="go" data-to="customize">작은 나 만들기</button><button class="${k===2?'cur':'dim'}" data-act="go" data-to="settings">휴식 제안 설정</button></div>
+    <div class="osub">${subs.map(([t,to],i)=>`<button class="${i===sub?'cur':''}" data-act="go" data-to="${to}">${t}</button>`).join('')}</div></div>`;
 }
 function renderObPhoto(){
   html(`<div class="obw"><div class="obw-card"></div>
