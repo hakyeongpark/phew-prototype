@@ -985,6 +985,259 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .slump{z-index:30;background:radial-gradient(ellipse at center,rgba(0,0,0,.46) 0%,rgba(0,0,0,.34) 38%,rgba(0,0,0,.5) 100%)}
 .chat2 .qchips.lq.rno{justify-content:flex-end}.chat2 .qchips.lq.rno .qchip{background:#FFE9D6;border-color:transparent;color:#222831;font-weight:500;font-size:13px;height:32px;padding:0 14px;border-radius:14px}
 .utstart .uttray{margin-top:6px;font-size:12px;color:#E5484D;text-decoration:underline;cursor:pointer;background:none}
+/* ═════════ B안 (팀 피그마 'UI(최신만 여기 둘것)' · 최신본) ═════════ */
+/* 홈: 하루 고르기 3상태 */
+.hb{position:relative;width:1280px;height:800px;overflow:hidden;background:linear-gradient(#F5EBE5 0,#F5EBE5 252px,#E8DCD4 284px,#E8DCD4 100%);color:#222831}
+.hb .win{position:absolute;left:0;top:0;width:315px;height:313px;pointer-events:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 62% 62% at 30% 36%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 62% at 30% 36%,#000 52%,transparent 100%)}
+.hb .dt{position:absolute;left:40px;top:40px;font-size:20px;line-height:30px;font-weight:600}
+.hb .me{position:absolute;left:316px;top:72px;width:157px;height:230px;object-fit:contain;pointer-events:none}
+.hb .nm{position:absolute;left:505px;top:139px;font-size:16px;line-height:20px;font-weight:600;color:#FF640A}
+.hb .say{position:absolute;left:497px;top:167px;width:200px;min-height:68px;border-radius:16px;background:rgba(255,255,255,.4);border:1px solid #F1F3F5;padding:12px 24px;font-size:14px;line-height:21px;display:flex;align-items:center}
+.hb h1{position:absolute;left:40px;top:344px;margin:0;font-size:24px;line-height:34px;font-weight:600}
+.hb .sub{position:absolute;left:40px;top:382px;margin:0;padding:0;height:auto;border:0;background:none;font-size:16px;line-height:24px;font-weight:400;color:#4C5561}
+.hb .days{position:absolute;left:40px;top:434px;height:136px;display:flex;gap:16px;align-items:center}
+.hb .day{width:145px;height:124px;border-radius:20px;background:#fff;box-shadow:0 2px 12px rgba(33,41,48,.04);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:8px;transition:height .18s,filter .18s,box-shadow .18s}
+.hb .day img{height:72px;width:auto;transition:filter .18s}
+.hb .day span{font-size:14px;line-height:20px;font-weight:600;color:#4C5561}
+.hb .day:hover{box-shadow:0 4px 16px rgba(33,41,48,.1)}
+.hb .day.on{height:136px;padding-top:18px;background:linear-gradient(#fff 55%,#FFF3E6)}
+.hb.picked .day:not(.on) img{filter:grayscale(1);opacity:.75}
+.hb .rail{position:absolute;left:40px;top:587px;width:789px;height:18px}
+.hb .rail::before{content:"";position:absolute;left:0;right:0;top:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.5)}
+.hb .rail i{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transform:translateX(-50%)}
+.hb .rail i.on{top:0;width:18px;height:18px;background:#FF8B24;box-shadow:inset 0 0 0 5px #FF8B24,inset 0 0 0 9px #fff}
+.hb .strip{position:absolute;left:40px;top:617px;width:789px;height:59px;border-radius:20px;display:flex;align-items:center;padding:0 8px 0 20px}
+.hb .strip.hintb{background:rgba(255,255,255,.25);font-size:14px;line-height:21px;color:#646D79;justify-content:center;padding:0}
+.hb .strip.sum{background:rgba(255,255,255,.45);justify-content:space-between;cursor:pointer;width:789px;text-align:left}
+.hb .stt{display:flex;align-items:center;gap:6px;font-size:20px;line-height:30px;font-weight:600;color:#212930}
+.hb .stt svg{width:24px;height:24px}
+.hb .pills{display:flex;gap:8px}
+.hb .pills span{height:40px;border-radius:999px;background:#fff;padding:0 16px;display:flex;align-items:center;font-size:16px;font-weight:500;color:#717171}
+.hb .panel{position:absolute;left:40px;top:488px;width:789px;height:188px;border-radius:20px;background:#F7F2ED;box-shadow:0 2px 12px rgba(33,41,48,.12);animation:bpop .2s ease-out}
+.hb .panel .stt{position:absolute;left:20px;top:20px}
+.hb .panel .stt svg{transform:rotate(180deg)}
+.hb .prow{position:absolute;left:206px;width:559px;height:46px;display:flex;align-items:center;justify-content:space-between}
+.hb .prow b{display:block;font-size:16px;line-height:24px;font-weight:500;color:#212930}
+.hb .prow small{display:block;font-size:13px;line-height:20px;color:#636E78;margin-top:2px}
+.hb .pline{position:absolute;left:206px;top:92px;width:563px;height:1px;background:#CDD2D9}
+.hb .fq{display:flex;gap:6px}
+.hb .fq button{height:34px;border-radius:999px;background:#fff;padding:0 14px;font-size:14px;color:#636E78}
+.hb .fq button.on{background:#FF8C24;color:#fff;font-weight:700}
+.hb .startb{position:absolute;left:40px;top:704px;width:789px;height:56px;border-radius:16px;background:#FF8B24;color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.hb .startb svg{position:static;width:20px;height:20px}.hb .day,.hb .day:hover,.hb .day.on{border-color:transparent}.hb .startb:hover{background:#F47C12}
+.hb .startb[disabled]{background:#F3C7A0;cursor:default}
+.btg{position:relative;width:48px;height:28px;border-radius:14px;background:#CDD2D9;transition:background .2s;flex:none}
+.btg i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.btg.on{background:#FF8B24}.btg.on i{transform:translateX(20px)}
+.btg.sm{width:36px;height:21px;border-radius:11px}.btg.sm i{left:2px;top:2px;width:17px;height:17px}.btg.sm.on i{transform:translateX(15px)}
+@keyframes bpop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes bfade{from{opacity:0}to{opacity:1}}
+
+/* 업무 화면 + 위젯 */
+.bw{position:relative;width:1440px;height:900px;background:#535353 url('assets/work_bg.png') 0 0/1450px 864px no-repeat;overflow:hidden;color:#222831;font-size:14px}
+.bw button{font:inherit}
+.bwg{position:absolute;z-index:6}
+.bwg.s1{right:25px;top:12px;width:200px;height:200px;border-radius:24px;cursor:pointer;animation:bfade .25s}
+.bwg.s1 .glass{position:absolute;inset:0;border-radius:24px;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);overflow:hidden;transition:background .2s}
+.bwg.s1 .glass::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 90% 105%,rgba(255,150,60,.55),transparent 62%)}
+.bwg.s1:hover .glass{background:rgba(255,255,255,.2)}
+.bwg.s1 .ch{position:absolute;left:37px;top:0;width:126px;height:201px;object-fit:contain;pointer-events:none;animation:bbob 3.2s ease-in-out infinite}
+.bwg.s1.tired .glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bwg.s1.tired .glass::after{background:radial-gradient(70% 60% at 80% 80%,rgba(255,150,60,.5),transparent 70%)}
+.bwg.s1.tired .ch{left:9px;top:3px;width:174px;height:192px;animation-duration:4.6s}
+@keyframes bbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.bwg.s1 .x{position:absolute;right:8px;top:8px;opacity:0;transition:opacity .15s}
+.bwg.s1:hover .x{opacity:1}
+.bwg.s1 .hd{position:absolute;left:-10px;bottom:-10px;width:32px;height:32px;border-left:7px solid #fff;border-bottom:7px solid #fff;border-bottom-left-radius:26px;opacity:0;transition:opacity .15s;cursor:nesw-resize}
+.bwg.s1:hover .hd{opacity:1}
+.bx{width:40px;height:40px;border-radius:999px;background:rgba(241,243,245,.5);display:flex;align-items:center;justify-content:center;color:#4C5561;box-shadow:0 0 4px rgba(0,0,0,.06);flex:none}
+.bx svg{width:20px;height:20px}.bx:hover{background:rgba(229,232,236,.9)}
+.bwg.s1 .x{background:rgba(255,255,255,.5)}
+.bwg.s1 .tdots{position:absolute;right:0;bottom:6px;width:72px;height:56px;border-radius:16px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:center;gap:5px;animation:bpop .2s}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#222831;opacity:.3;animation:btyp 1.1s infinite}
+.tdots i:nth-child(2){animation-delay:.18s}.tdots i:nth-child(3){animation-delay:.36s}
+@keyframes btyp{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.bmb{position:absolute;right:392px;top:6px;z-index:7;height:22px;padding:0 9px;border-radius:7px;background:#F04A3E;display:flex;align-items:center;animation:bfade .2s}
+.bmb svg{width:22px;height:14px;fill:#fff}
+/* 2단계 */
+.bwg.s2{right:25px;top:12px;width:400px;height:600px;border-radius:16px;background:#fff;display:flex;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.28);animation:bpop .2s ease-out}
+.bside{width:72px;flex:none;border-right:1px solid #E5E8EC;padding:16px 12px;display:flex;flex-direction:column;gap:20px}
+.bside button{width:48px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:20px;color:#4C5561}
+.bside button span{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.bside button svg{width:20px;height:20px}
+.bside button.on{color:#FF640A}.bside button.on span{background:#FFEDD8}
+.bside button:hover span{background:#F3F4F6}.bside button.on:hover span{background:#FFEDD8}
+.bside .end{margin-top:auto}
+.bmain{position:relative;flex:1;min-width:0;padding:12px 16px 16px;overflow:auto;scrollbar-width:thin}
+.bhd{height:40px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.bhd h3{margin:0;font-size:18px;line-height:27px;font-weight:600}
+.bset{display:flex;align-items:center;justify-content:space-between;height:41px;margin-bottom:16px}
+.bset b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.bset small{display:block;font-size:12px;line-height:18px;color:#646D79;margin-top:3px}
+.bdd{position:relative}
+.bdd>button{height:25px;border-radius:6px;padding:0 4px 0 8px;display:flex;align-items:center;gap:2px;font-size:12px;font-weight:600;color:#4C5561}
+.bdd>button:hover,.bdd.open>button{background:#F1F3F5}
+.bdd>button svg{width:16px;height:16px}
+.bdd.or>button{color:#FF640A}
+.bmenu{position:absolute;right:0;top:29px;min-width:130px;border-radius:12px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:6px;z-index:9;animation:bpop .14s}
+.bmenu button{width:100%;height:34px;border-radius:8px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#222831;white-space:nowrap;gap:12px}
+.bmenu button:hover{background:#F6F7F8}
+.bmenu button.on{color:#FF640A;font-weight:600}.bmenu button svg{width:16px;height:16px}
+.bhr{height:1px;background:#E5E8EC;margin:0 0 16px}
+.bmain h4{margin:0 0 16px;font-size:18px;line-height:27px;font-weight:600}
+.brc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.brc button{position:relative;height:88px;border-radius:12px;background:#F9FAFB;padding:12px;text-align:left;overflow:hidden;display:block}
+.brc button:hover{background:#F1F3F5}
+.brc b{display:block;font-size:14px;line-height:21px;font-weight:700}
+.brc small{display:block;font-size:12px;line-height:18px;color:#646D79}
+.brc img{position:absolute;right:10px;top:34px;width:63px;height:84px;object-fit:contain;object-position:top}
+.brc em{position:absolute;left:102px;top:14px;height:16px;padding:0 6px;border-radius:999px;background:#FFEDD8;color:#FF640A;font-size:10px;line-height:16px;font-style:normal;font-weight:600}
+.btl{display:flex;justify-content:space-between;font-size:13px;line-height:16px;font-weight:600;margin-bottom:8px}
+.btl span{color:#FF640A}
+.brg{-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:0;background:none;cursor:pointer;display:block}
+.brg::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,#FF8B24 var(--p,30%),#E5E8EC var(--p,30%))}
+.brg::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #E5E8EC;box-shadow:0 1px 3px rgba(0,0,0,.15);margin-top:-7px}
+.brl{display:flex;justify-content:space-between;font-size:11px;line-height:14px;color:#A7ADB8;margin-bottom:16px}
+.bgo{width:100%;height:40px;border-radius:10px;background:#FFEDD8;color:#FF640A;font-size:14px;font-weight:700}
+.bgo:hover{background:#FFE2C2}
+.btask{height:41px;border-radius:12px;background:#fff;box-shadow:0 1px 6px rgba(33,41,48,.06);display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 12px;margin-bottom:8px;font-size:13px}
+.btask.done>span{color:#A7ADB8}
+.btask>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badd{position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:#FFEDD8;color:#FF8B24;display:flex;align-items:center;justify-content:center}
+.badd svg{width:20px;height:20px}
+.bsumc{position:relative;height:104px;border-radius:16px;background:#fff;box-shadow:0 1px 6px rgba(33,41,48,.06);overflow:hidden;margin-bottom:24px}
+.bsumc::before{content:"";position:absolute;left:-30px;top:-30px;width:170px;height:170px;background:radial-gradient(closest-side,rgba(255,170,100,.5),transparent)}
+.bsumc img{position:absolute;left:30px;top:14px;width:50px;height:80px;object-fit:contain}
+.bsumc b{position:absolute;left:104px;top:16px;font-size:16px;line-height:24px;font-weight:600}
+.bsumc dl{position:absolute;left:104px;top:50px;margin:0;display:flex;gap:26px}
+.bsumc dt{font-size:11px;line-height:16px;color:#646D79}.bsumc dd{margin:0;font-size:14px;line-height:21px}
+.bflh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;font-weight:600}
+.bflh span{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:400;color:#4C5561}.bflh svg{width:14px;height:14px}
+.bfl{height:56px;border-radius:12px;background:#fff;box-shadow:0 1px 6px rgba(33,41,48,.06);display:flex;align-items:center;gap:10px;padding:0 12px;margin-bottom:8px}
+.bfl svg{width:20px;height:20px;color:#4C5561;flex:none}
+.bfl div{flex:1}.bfl b{display:block;font-size:14px;line-height:20px;font-weight:600}.bfl small{display:block;font-size:12px;line-height:18px;color:#646D79}
+.bfl em{font-style:normal;font-size:13px;font-weight:600;color:#FF640A;text-align:right;line-height:17px}
+/* 3단계 */
+.bwg.s3{left:270px;top:113px;width:900px;height:603px;border-radius:24px;background:#F9FAFB;padding:16px;display:flex;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:bpop .22s ease-out;overflow:hidden}
+.b3l{width:560px;flex:none;display:flex;flex-direction:column;gap:8px}
+.b3sum{position:relative;height:160px;flex:none}
+.b3sum::before{content:"";position:absolute;left:-40px;top:-40px;width:300px;height:230px;background:radial-gradient(closest-side,rgba(255,170,100,.55),transparent)}
+.b3sum img{position:absolute;left:38px;top:24px;width:75px;height:120px;object-fit:contain}
+.b3sum b{position:absolute;left:160px;top:34px;font-size:24px;line-height:34px;font-weight:600}
+.b3sum dl{position:absolute;left:160px;top:84px;margin:0;display:flex;gap:16px}
+.b3sum dt{font-size:13px;line-height:20px;color:#646D79}.b3sum dd{margin:0;font-size:18px;line-height:27px}
+.b3c{border-radius:16px;background:#fff;padding:24px;position:relative}
+.b3c .ch3{display:flex;justify-content:space-between;align-items:center;height:27px;margin-bottom:24px}
+.b3c .ch3 h3{margin:0;font-size:18px;font-weight:600}
+.b3c .ch3 .more{display:flex;align-items:center;gap:2px;font-size:13px;color:#4C5561}.b3c .ch3 .more svg{width:16px;height:16px}
+.b3fl{display:grid;grid-template-columns:repeat(3,1fr)}
+.b3fl>div{padding-left:24px;border-left:1px solid #E5E8EC}.b3fl>div:first-child{padding-left:0;border-left:0}
+.b3fl svg{width:20px;height:20px;color:#4C5561}
+.b3fl b{display:block;margin-top:6px;font-size:14px;line-height:21px;font-weight:600}
+.b3fl small{display:block;font-size:12px;line-height:18px;color:#646D79}
+.b3fl em{display:block;margin-top:10px;font-style:normal;font-size:18px;line-height:24px;color:#FF640A}
+.b3opts{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.b3opts .gap{width:16px}
+.b3rc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.b3rc button{position:relative;height:100px;border-radius:12px;background:#F9FAFB;padding:12px;text-align:left;overflow:hidden;display:block}
+.b3rc button:hover{background:#F1F3F5}
+.b3rc b{display:block;font-size:14px;line-height:21px;font-weight:700}.b3rc small{display:block;font-size:12px;line-height:18px;color:#646D79}
+.b3rc img{position:absolute;right:8px;top:40px;width:59px;height:75px;object-fit:contain;object-position:top}
+.b3rc em{position:absolute;right:10px;top:14px;height:16px;padding:0 6px;border-radius:999px;background:#FFEDD8;color:#FF640A;font-size:10px;line-height:16px;font-style:normal;font-weight:600}
+.b3r{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.bacc{border-radius:16px;background:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.bacc.open{flex:1}
+.bacch{height:75px;flex:none;padding:0 24px;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}
+.bacch h3{margin:0;font-size:18px;font-weight:600}.bacch svg{width:20px;height:20px;color:#4C5561}
+.bacch small{display:block;font-size:12px;color:#646D79;margin-top:2px;font-weight:400}
+.bacc .body{flex:1;min-height:0;display:flex;flex-direction:column}
+.bacc .tl{padding:0 24px 16px;overflow:auto}
+/* 채팅 */
+.bchat{flex:1;min-height:0;overflow:auto;padding:0 20px 8px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.bchat::before{content:"";margin-top:auto}
+.bchat p{margin:0;font-size:14px;line-height:21px;white-space:pre-line;animation:bpop .2s}
+.bchat p.me{align-self:flex-end;background:#F9FAFB;border-radius:16px 16px 4px 16px;padding:8px 12px;box-shadow:0 1px 4px rgba(33,41,48,.08)}
+.bchat .tdots{align-self:flex-start;display:flex;gap:5px;padding:6px 0}
+.bin{flex:none;padding:12px}
+.bchips{display:flex;justify-content:flex-end;gap:6px;margin-bottom:6px;min-height:32px}
+.bchips button{height:32px;border-radius:999px;background:#F9FAFB;padding:0 12px;font-size:13px;color:#222831;box-shadow:0 1px 4px rgba(33,41,48,.08)}
+.bchips button:hover{background:#fff}
+.bfield{height:36px;border-radius:9999px;background:#F9FAFB;display:flex;align-items:center;padding:0 4px 0 16px}
+.bfield input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:13px;color:#222831}
+.bfield button{width:28px;height:28px;border-radius:50%;background:#CDD2D9;color:#fff;display:flex;align-items:center;justify-content:center}
+.bfield button svg{width:16px;height:16px}.bfield.has button{background:#FF8B24}
+/* 위젯 아래 카드 · 채팅 패널 */
+.bcard{position:absolute;right:25px;top:152px;width:270px;border-radius:16px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);z-index:7;animation:bpop .22s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.bcard .tx{padding:20px 20px 16px}
+.bcard .tx p{margin:0;font-size:14px;line-height:21px;white-space:pre-line}
+.bcard .tx h5{margin:0 0 8px;font-size:20px;line-height:30px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.bcard .tx h5 button{width:20px;height:20px;color:#4C5561;display:flex}.bcard .tx h5 svg{width:20px;height:20px}
+.bcard .tx label{display:block;margin-top:8px;font-size:12px;line-height:17px;font-weight:600;color:#646D79}
+.bcard .bt{display:flex;gap:8px;padding:0 16px 16px}
+.bcard .bt button{flex:1;height:40px;border-radius:10px;background:#F9FAFB;font-size:14px;font-weight:700;color:#222831;white-space:nowrap}
+.bcard .bt button.p{background:linear-gradient(#FF9A3D,#FF8B24);color:#fff;box-shadow:inset 0 0 12px rgba(255,255,255,.25),inset 0 -2px 6px rgba(200,90,0,.25)}
+.bcard .bt button.sh{flex:none;padding:0 16px}
+.bcard .sl{position:relative;padding:34px 0 6px}
+.bcard .sl output{position:absolute;top:0;transform:translateX(-50%);height:26px;padding:0 8px;border-radius:8px;background:#222831;color:#fff;font-size:13px;line-height:26px;font-weight:600;white-space:nowrap}
+.bcp{position:absolute;right:25px;top:12px;width:270px;height:310px;border-radius:16px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:7;display:flex;flex-direction:column;animation:bpop .22s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden}
+.bcph{height:64px;flex:none;padding:0 12px;display:flex;align-items:center;gap:8px}
+.bcph .who{height:36px;border-radius:999px;background:rgba(241,243,245,.5);padding:0 12px 0 6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;box-shadow:0 0 4px rgba(0,0,0,.06)}
+.bcph .who img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#FFE3C7}
+.bcph .bx:last-child{margin-left:auto}
+/* 짧은 쉼 */
+.bvig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(118,214,190,.38);opacity:0;transition:opacity .6s;z-index:3}
+.bvig.on{opacity:1}
+.bsr{position:absolute;right:24px;bottom:24px;width:240px;height:259px;z-index:5;cursor:pointer;user-select:none;animation:bsrin .5s cubic-bezier(.2,.9,.3,1.2)}
+.bsr.out{transition:transform .4s ease-in,opacity .4s;transform:translateY(40px);opacity:0}
+@keyframes bsrin{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.bsr .top{position:absolute;left:56px;top:0;width:128px;height:20px;display:flex;align-items:center;justify-content:center;gap:10px}
+.bsr .dots{display:flex;gap:8px}.bsr .dots i{width:8px;height:8px;border-radius:50%;background:#A7ADB8;transition:background .3s}.bsr .dots i.on{background:#FF8B24}
+.bsr .left{font-size:14px;line-height:20px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35);min-width:30px}
+.bsr .ring{position:absolute;left:47px;top:31px;width:147px;height:146px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,214,.95) 40%,rgba(255,200,150,.55) 75%,rgba(255,200,150,0))}
+.bsr.breath .ring{animation:bbreath 8s ease-in-out infinite}
+@keyframes bbreath{0%,100%{transform:scale(.78);opacity:.7}50%{transform:scale(1.18);opacity:1}}
+.bsr .clip{position:absolute;left:40px;top:24px;width:160px;height:157px;overflow:hidden}
+.bsr .clip img{position:absolute;left:8px;top:33px;width:144px;height:192px;object-fit:contain;object-position:top}
+.bsr.eyes .clip img{left:14px;top:26px;width:132px;height:144px}
+.bsr.stretch .clip{overflow:visible}.bsr.stretch .clip img{left:22px;top:6px;width:116px;height:147px;animation:bstr 3s ease-in-out infinite}
+@keyframes bstr{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-5px) scaleY(1.03)}}
+.bsr .say{position:absolute;left:0;bottom:0;width:240px;height:78px;border-radius:9999px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(40px);backdrop-filter:blur(40px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.bsr .say b{font-size:16px;line-height:23px;font-weight:600}.bsr .say small{font-size:14px;line-height:21px;opacity:.8;margin-top:2px}
+/* 문 모달 */
+.bdim{position:absolute;inset:0;background:rgba(0,0,0,.25);z-index:8;animation:bfade .2s}
+.bdoor{position:absolute;left:320px;top:100px;width:800px;height:667px;border-radius:48px;background:linear-gradient(#FFF1E2 0,#F9FAFB 46%);box-shadow:inset 0 0 64px rgba(255,255,255,.8),0 24px 70px rgba(0,0,0,.35);z-index:9;animation:bpop .25s ease-out}
+.bdoor .cx{position:absolute;right:68px;top:50px;width:32px;height:32px;color:#4C5561}.bdoor .cx svg{width:32px;height:32px}
+.bdoor .circ{position:absolute;left:68px;top:86px;width:240px;height:240px;border-radius:50%;background:rgba(255,139,36,.08);touch-action:none;cursor:grab;z-index:2}
+.bdoor .circ::before{content:"";position:absolute;left:39px;top:39px;width:162px;height:162px;border-radius:50%;background:rgba(255,139,36,.2)}
+.bdoor .circ img{position:absolute;left:10px;top:8px;width:220px;height:224px;object-fit:contain;pointer-events:none}
+.bdoor .circ.drag{cursor:grabbing;transition:none}.bdoor .circ.drag::before,.bdoor .circ.drag{background:none}
+.bdoor .circ.snap{transition:transform .3s}
+.bdoor .circ.in{transition:transform .45s ease-in,opacity .45s;opacity:0}
+.bdoor .chip{position:absolute;left:338px;top:170px;height:56px;border-radius:999px;background:#FFEDD8;padding:8px 24px;font-size:14px;line-height:20px;font-weight:600;color:#FF640A;text-align:center}
+.bdoor .arr{position:absolute;left:310px;top:240px;width:180px;height:16px}
+.bdoor .dr{position:absolute;left:544px;top:86px;width:136px;height:240px;transition:transform .2s;transform-origin:50% 100%}
+.bdoor .dr img{width:100%;height:100%;object-fit:contain}
+.bdoor .dr.over{transform:scale(1.07)}
+.bdoor .task{position:absolute;left:68px;top:374px;width:664px;height:56px;border-radius:12px;background:#fff;border:0;outline:0;padding:0 20px;font:inherit;font-size:16px;color:#222831}
+.bdoor .task::placeholder{color:#646D79}
+.bdoor h6{position:absolute;left:68px;top:454px;margin:0;font-size:16px;line-height:23px;font-weight:500;color:#323A44}
+.bdoor .recs{position:absolute;left:68px;top:493px;display:flex;gap:12px}
+.bdoor .recs button{width:123px;height:124px;border-radius:20px;background:rgba(255,255,255,.5);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:8px;font-size:14px;font-weight:600;color:#4C5561;border:1px solid transparent}
+.bdoor .recs img{height:72px;width:auto}
+.bdoor .recs button:hover{background:#fff}.bdoor .recs button.on{background:#FFF3E6;border-color:#FF8B24}
+/* 쉬는 중 */
+.brest{position:relative;width:1440px;height:900px;background:#12171D;color:#fff;animation:bfade .5s}
+.brest .me{position:absolute;left:646px;top:168px;width:149px;height:207px;object-fit:contain}
+.brest .lb{position:absolute;left:0;right:0;top:383px;text-align:center;font-size:18px;line-height:27px;font-weight:600;color:#A7ADB8}
+.brest .tm{position:absolute;left:0;right:0;top:418px;text-align:center;font-size:48px;line-height:65px;font-weight:700;font-variant-numeric:tabular-nums;transition:opacity .25s}
+.brest.hide .tm{opacity:0}
+.brest .snd{position:absolute;left:708px;top:503px;width:24px;height:24px;color:#fff}
+.brest .bar{position:absolute;left:470px;top:547px;width:501px;height:9px;border-radius:4px;background:#FFEDD8;overflow:hidden}
+.brest .bar i{display:block;height:100%;border-radius:4px;background:#FF8B24;width:0}
+.brest .opt{position:absolute;left:470px;top:598px;width:501px;height:84px;border-radius:12px;background:#222831;padding:12px 24px;text-align:left;display:block}
+.brest .opt b{display:flex;justify-content:space-between;align-items:center;font-size:18px;line-height:28px;font-weight:500;color:#CDD2D9}
+.brest .opt small{display:block;margin-top:8px;font-size:16px;line-height:24px;color:#646D79}
+.brest .gob{position:absolute;left:660px;top:705px;width:122px;height:48px;border-radius:12px;background:#F9FAFB;color:#222831;font-size:16px;font-weight:700}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -1401,14 +1654,14 @@ function syncHard(){ const wk = q('.work');
 new MutationObserver(syncHard).observe($screen, {childList:true, subtree:true});
 /* 메뉴 막대의 작은 나 슬롯: 업무 화면(.work)에서만 보임 */
 const LEAD = {
-  phew:'<b>&#63743;</b><b>phew</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>',
+  phew:'<b>&#63743;</b><b>phew</b><span>휴식</span><span>할 일</span><span>트래킹</span><span>작은 나</span><span>윈도우</span><span>도움말</span>',
   ai:'<b>&#63743;</b><b>Illustrator</b><span>File</span><span>Edit</span><span>Object</span><span>Type</span><span>Select</span><span>Effect</span><span>View</span><span>Window</span><span>Help</span>'
 };
 let leadNow = '';
 /* 앞에 떠 있는 앱 이름: 우리 앱 화면이면 Phew, 업무 화면(일러스트레이터 위)이면 Illustrator */
 function syncMenubar(){
   const wk = q('.work');
-  const lead = wk ? 'ai' : 'phew'; if (lead !== leadNow){ document.getElementById('mbLead').innerHTML = LEAD[lead]; leadNow = lead; }
+  const lead = (wk || q('.bw')) ? 'ai' : 'phew'; if (lead !== leadNow){ document.getElementById('mbLead').innerHTML = LEAD[lead]; leadNow = lead; }
   $mbSlot.hidden = !wk; $mb.classList.remove('hasdot');
   if (!wk) return;
   $mbSlot.classList.toggle('on', !wk.classList.contains('wclosed'));
@@ -1910,6 +2163,261 @@ function renderBreath2(){
 }
 
 /* ───────── screens registry ───────── */
+/* ═════════ B안 (팀 피그마 'UI(최신만 여기 둘것)' · 최신본 4152:12763) ═════════
+   홈(하루 고르기 3상태) · 업무 화면의 위젯(1 · 2 · 3단계) · 짧은 쉼 · 긴 쉼(제안 → 문 → 쉬는 중 → 복귀).
+   위젯은 업무 화면 어디서나 같은 것이 떠 있어서, 짧은 쉼 · 긴 쉼 흐름 중에도 눌러서 펼쳐 볼 수 있다. */
+const BI = n => 'assets/b/' + n + '.png';
+const bsvg = (d, w=1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BIC = {
+  x: bsvg('<path d="M6 6l12 12M18 6L6 18"/>'), down: bsvg('<path d="M6 9l6 6 6-6"/>'), up: bsvg('<path d="M6 15l6-6 6 6"/>'), right: bsvg('<path d="M9 6l6 6-6 6"/>'),
+  check: bsvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2), plus: bsvg('<path d="M5 12h14M12 5v14"/>'), arrow: bsvg('<path d="M5 12h14M13 6l6 6-6 6"/>', 2.2),
+  user: bsvg('<circle cx="12" cy="8" r="4"/><path d="M4.5 20c.6-3.6 3.6-5.5 7.5-5.5s6.9 1.9 7.5 5.5"/>'),
+  bars: bsvg('<path d="M4 4v16h16M9 16v-5M13 16V7M17 16v-3"/>'),
+  cup: bsvg('<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9ZM16 10h1.500a2.5 2.5 0 0 1 0 5H16M8 3v2.500M11 3v2.500M14 3v2.5"/>'),
+  list: bsvg('<path d="M4 7l2 2 3-4M4 15l2 2 3-4M12.5 7.500H20M12.5 15.500H20"/>'),
+  power: bsvg('<path d="M12 3v9M6.3 6.300a8 8 0 1 0 11.4 0"/>'),
+  heart: bsvg('<path d="M12 20s-7.5-4.6-7.5-10.200A4.2 4.2 0 0 1 12 7.300a4.2 4.2 0 0 1 7.5 2.500C19.5 15.4 12 20 12 20Z"/><path d="M8 12h2l1.2-2 1.8 4 1.2-2H16"/>'),
+  clock: bsvg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>'),
+  send: bsvg('<path d="M12 18V7M7 11.500l5-5 5 5"/>', 2.2),
+  side: bsvg('<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9.5 5v14"/>'),
+  sound: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9.500h3l4.5-4v13l-4.5-4H4z"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.500a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  cloud: '<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M5 13a4 4 0 0 1-.600-7.950A5.5 5.5 0 0 1 15 4.500a4.250 4.250 0 0 1 2.5 8.500Z"/></svg>',
+};
+/* 하루별 기본값. 피그마에 값이 있는 것은 '바쁘게 걷는 하루'(1번)뿐이고, 나머지는 같은 규칙으로 채운 것 */
+const BDAYS = [
+  {n:'전력질주하는 하루', img:'sprint', freq:'1번', long:false},
+  {n:'뛰어다니는 하루', img:'walk', freq:'1번', long:false},
+  {n:'바쁘게 걷는 하루', img:'stroll', freq:'1번', long:false, say:'적당히 바쁜 날이네. 틈 날 때마다 잠깐씩 쉬어 가자.'},
+  {n:'천천히 걷는 하루', img:'slow', freq:'2번', long:true},
+  {n:'여유로운 하루', img:'sitclosed', freq:'3번', long:true},
+];
+const BFREQ = ['1번','2번','3번','5번','필요할 때마다'];
+const BSHORT = {
+  breath:{name:'심호흡하기', secs:30, img:'pray', say:'화면을 따라서 심호흡해봐!'},
+  eyes:{name:'눈 감기', secs:20, img:'sitclosed', say:'같이 눈 감아보자!'},
+  stretch:{name:'기지개', secs:30, img:'stretch', say:'쭉~ 같이 기지개 피자!', rec:true},
+};
+const BRECS = [['산책하기','slow'],['스트레칭하기','stretch'],['누워 있기','sit'],['일기 쓰기','diary'],['명상하기','meditate']];
+const BST = {todo:'시작 전', doing:'진행 중', done:'완료'};
+function bInit(){
+  todoInit();
+  if (!S.b) S.b = { day:null, open:false, freq:'2번', long:false, stage:1, tab:'rest', mood:'normal', hidden:false, dd:null, acc:'chat', ov:null, chat:[], chips:false, mins:10, more:5, rec:null, short:null, mode:null };
+  return S.b;
+}
+const bName = () => esc(S.name || '재영키즈');
+const bTg = (on, act, sm) => `<span class="btg ${sm?'sm':''} ${on?'on':''}" role="switch" aria-checked="${on}" tabindex="0" data-act="${act}"><i></i></span>`;
+
+/* ───────── 홈 ───────── */
+function renderHomeB(){
+  const b = bInit(), d = b.day == null ? null : BDAYS[b.day];
+  const fqTxt = b.freq === '필요할 때마다' ? '필요할 때마다 권해요' : `1시간에 ${b.freq} 권해요`;
+  html(`<div class="hm3 hb ${d?'picked':''}"><img class="win" src="${A('h2/window')}" alt="">
+    <div class="dt">${homeDate()}</div>
+    <img class="me" src="${BI('pray')}" alt="">
+    <div class="nm">${bName()}</div>
+    <div class="say">${d && d.say ? d.say : '좋아! 오늘도 잘 쉬고, 열심히 일하자!'}</div>
+    <h1>오늘은 어떤 하루가 될 것 같나요?</h1><p class="sub">휴식을 권하는 횟수를 조정할게요</p>
+    <div class="days" role="radiogroup" aria-label="오늘은 어떤 하루">${BDAYS.map((x,i) => `<button class="day ${b.day===i?'on':''}" role="radio" aria-checked="${b.day===i}" data-act="bDay" data-v="${i}"><img src="${BI(x.img)}" alt=""><span>${x.n}</span></button>`).join('')}</div>
+    <div class="rail">${BDAYS.map((x,i) => `<i class="${b.day===i?'on':''}" style="left:${72.5 + i*161}px"></i>`).join('')}</div>
+    ${!d ? `<div class="strip hintb">하루를 고르면 휴식을 얼마나 권할지 여기에 보여요</div>`
+      : `<button class="strip sum" data-act="bSet" aria-expanded="false"><span class="stt">세부 설정${BIC.down}</span><span class="pills"><span>${fqTxt}</span><span>${b.long ? '10분 이상의 휴식을 제안해요' : '긴 휴식은 제안하지 않아요'}</span></span></button>`}
+    ${d && b.open ? `<div class="panel">
+        <button class="stt" data-act="bSet" aria-expanded="true">세부 설정${BIC.down}</button>
+        <div class="prow" style="top:26px"><div><b>1시간에 권하는 횟수</b><small>‘${d.n}’는 ${d.freq}이 기본이에요</small></div>
+          <div class="fq">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bFreq" data-v="${f}">${f}</button>`).join('')}</div></div>
+        <i class="pline"></i>
+        <div class="prow" style="top:112px"><div><b>10분 이상의 긴 휴식 제안</b><small>${d.long ? '10분 이상의 긴 휴식을 제안해요' : '오늘은 바쁜 날이니 꺼두는 걸 추천해요'}</small></div>${bTg(b.long,'bLongTg')}</div>
+      </div>` : ''}
+    <button class="startb" data-act="bStart" ${d?'':'disabled'}><span>할 일 시작하기</span>${BIC.arrow}</button>
+    <aside class="todo"><h2>오늘 할 일</h2><div class="tlist" id="tdList"></div><button class="tadd" data-act="tdAdd" aria-label="할 일 추가">${HI.plus}</button></aside>
+  </div>`);
+  todoDraw();
+}
+
+/* ───────── 업무 화면 + 위젯 ───────── */
+function renderBW(mode, opts={}){
+  const b = bInit(); b.mode = mode; b.ov = null; b.short = null; b.dd = null; b.chips = false;
+  if (!opts.keep){ b.stage = mode === 'w2' ? 2 : mode === 'w3' ? 3 : 1; b.mood = 'normal'; b.hidden = false; }
+  if (b.stage === 3) bSeedChat();
+  html(`<div class="bw"><div class="bvig" id="bVig"></div><div id="bSr"></div><div id="bWg"></div><div id="bOv"></div><div id="bTop"></div></div>`);
+  bDraw();
+  if (mode === 'breath' || mode === 'eyes' || mode === 'stretch') later(1400, () => bShort(mode));
+  else if (mode === 'long'){ later(1500, () => { b.mood = 'tired'; bDraw(); }); later(3200, () => { if (b.stage === 1 && !b.ov){ b.ov = 'typing'; bDraw(); } }); later(5200, () => { if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } }); }
+  else if (mode === 'door') bDoor(10);
+  else if (mode === 'sleep'){ b.ov = 'sleep'; bDraw(); }
+  else if (mode === 'back'){ b.ov = 'back'; bDraw(); }
+  else if (mode === 'w1') hint('위젯을 누르면 펼쳐지고, 왼쪽 아래 모서리를 누르면 더 크게 열려요', 4200);
+}
+function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
+const bFreqDD = id => { const b = S.b; return `<div class="bdd ${b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}" aria-haspopup="listbox">${b.freq}${BIC.down}</button>${b.dd===id ? `<div class="bmenu" role="listbox">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bwFreq" data-v="${f}">${f}${b.freq===f?BIC.check:''}</button>`).join('')}</div>` : ''}</div>`; };
+const bRestCards = () => Object.entries(BSHORT).map(([k,v]) => `<button data-act="bRestGo" data-v="${k}"><b>${v.name}</b><small>${v.secs}초</small>${v.rec?'<em>추천</em>':''}<img src="${BI(k==='breath'?'meditate':v.img)}" alt=""></button>`).join('') + `<button data-act="bRestGo" data-v="long"><b>10분 쉬기</b><small>10분</small><img src="${BI('leave')}" alt=""></button>`;
+const bTasks = (pre) => S.todo.map((t,i) => { const id = pre+i; return `<div class="btask ${t.st==='done'?'done':''}"><span>${esc(t.t) || '할 일'}</span><div class="bdd ${t.st==='doing'?'or':''} ${S.b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}">${BST[t.st]}${S.b.dd===id?BIC.up:BIC.down}</button>${S.b.dd===id ? `<div class="bmenu">${Object.entries(BST).map(([k,l]) => `<button class="${t.st===k?'on':''}" data-act="bwSt" data-i="${i}" data-v="${k}">${l}${t.st===k?BIC.check:''}</button>`).join('')}</div>` : ''}</div></div>`; }).join('');
+const bFlow = () => [[BIC.bars,'작업 속도','20분 전보다 느려졌어요','−18%'],[BIC.heart,'몸 신호','심박 변이가 평소보다 낮아요','낮음'],[BIC.clock,'연속 작업','평소보다 길게 이어지는 중','1시간<br>52분']];
+function bChatHTML(){ const b = S.b; return `<div class="bchat" id="bChat">${b.chat.map(([w,t]) => w==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : `<p class="${w}">${esc(t)}</p>`).join('')}</div>
+  <div class="bin"><div class="bchips">${b.chips ? ['이거만 끝나고','30분 뒤에'].map(c => `<button data-act="bChip" data-v="${c}">${c}</button>`).join('') : ''}</div>
+  <div class="bfield" id="bField"><input id="bIn" placeholder="작은 나에게 말하기" maxlength="60" aria-label="작은 나에게 말하기"><button data-act="bSend" aria-label="보내기">${BIC.send}</button></div></div>`; }
+function bWidgetHTML(){
+  const b = S.b;
+  if (b.hidden || b.ov === 'chat') return '';
+  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}" id="bwg" data-act="bwOpen" role="button" tabindex="0" aria-label="작은 나 위젯 펼치기"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk')}" alt="">
+      ${b.ov==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : ''}
+      <button class="bx x" data-act="bwHide" aria-label="위젯 숨기기">${BIC.x}</button><i class="hd" data-act="bwGrow" title="더 크게"></i></div>`;
+  if (b.stage === 2){
+    const tabs = [['me','작은 나',BIC.user],['track','트래킹',BIC.bars],['rest','휴식',BIC.cup],['todo','할 일',BIC.list]];
+    let main = '';
+    if (b.tab === 'rest') main = `<div class="bhd"><h3>휴식</h3><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>
+      <div class="bset"><div><b>시간당 제안 횟수</b><small>1시간동안 권하는 횟수에요</small></div>${bFreqDD('f2')}</div>
+      <div class="bset"><div><b>긴 휴식 제안</b><small>10분 이상의 긴 휴식을 제안해요</small></div>${bTg(b.long,'bwLong',true)}</div>
+      <div class="bhr"></div><h4>우리 어떻게 쉴까?</h4><div class="brc">${bRestCards()}</div><div class="bhr"></div>
+      <div class="btl">시간 정해서 쉬기<span id="bMinL">${b.mins}분</span></div>
+      <input class="brg" id="bMin" type="range" min="1" max="30" value="${b.mins}" style="--p:${(b.mins-1)/29*100}%" aria-label="쉴 시간(분)">
+      <div class="brl"><span>1분</span><span>30분</span></div>
+      <button class="bgo" data-act="bRestGo" data-v="custom" id="bMinB">${b.mins}분 쉬자</button>`;
+    else if (b.tab === 'todo') main = `<div class="bhd"><h3>오늘의 할 일</h3><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>${bTasks('t2')}<button class="badd" data-act="bwAdd" aria-label="할 일 추가">${BIC.plus}</button>`;
+    else main = `<div class="bhd"><h3>오늘의 트래킹</h3><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>
+      <div class="bsumc"><img src="${BI('walk')}" alt=""><b>건강한 달리기</b><dl><div><dt>작업중</dt><dd>52분째</dd></div><div><dt>마지막 쉼</dt><dd>36분 전</dd></div></dl></div>
+      <div class="bflh">최근 흐름<span>더보기${BIC.right}</span></div>${bFlow().map(([ic,t,s,v]) => `<div class="bfl">${ic}<div><b>${t}</b><small>${s}</small></div><em>${v}</em></div>`).join('')}`;
+    return `<div class="bwg s2" id="bwg"><nav class="bside" aria-label="위젯 메뉴">${tabs.map(([k,l,ic]) => `<button class="${b.tab===k?'on':''}" data-act="bwTab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}<button class="end" data-act="bwEnd"><span>${BIC.power}</span>일과 끝</button></nav><div class="bmain">${main}</div></div>`;
+  }
+  const last = b.chat.length ? b.chat[b.chat.length-1][1] : '';
+  return `<div class="bwg s3" id="bwg"><div class="b3l">
+      <div class="b3sum"><img src="${BI('walk')}" alt=""><b>건강한 달리기</b><dl><div><dt>작업중</dt><dd>52분째</dd></div><div><dt>마지막 쉼</dt><dd>36분 전</dd></div></dl></div>
+      <div class="b3c"><div class="ch3"><h3>최근 흐름</h3><span class="more">더보기${BIC.right}</span></div><div class="b3fl">${[[BIC.bars,'작업 속도','20분 전보다 느려요','−18%'],[BIC.heart,'몸 신호','심박수가 낮아요','낮음'],[BIC.clock,'연속 작업','평소보다 길어요','1시간 52분']].map(([ic,t,s,v]) => `<div>${ic}<b>${t}</b><small>${s}</small><em>${v}</em></div>`).join('')}</div></div>
+      <div class="b3c" style="flex:1"><div class="ch3"><h3>오늘의 휴식</h3><div class="b3opts">시간당 제안 횟수${bFreqDD('f3')}<i class="gap"></i>긴 휴식 제안${bTg(b.long,'bwLong',true)}</div></div><div class="b3rc">${bRestCards()}</div></div>
+    </div><div class="b3r">
+      <section class="bacc ${b.acc==='chat'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="chat" aria-expanded="${b.acc==='chat'}"><div><h3>작은 나와 채팅</h3>${b.acc!=='chat' && last ? `<small>${esc(last.split('\n')[0])} · 방금</small>` : ''}</div>${b.acc==='chat'?BIC.down:BIC.up}</button>${b.acc==='chat' ? `<div class="body">${bChatHTML()}</div>` : ''}</section>
+      <section class="bacc ${b.acc==='todo'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="todo" aria-expanded="${b.acc==='todo'}"><h3>오늘의 할 일</h3>${b.acc==='todo'?BIC.down:BIC.up}</button>${b.acc==='todo' ? `<div class="body"><div class="tl">${bTasks('t3')}</div></div>` : ''}</section>
+    </div><i class="hd3" data-act="bwClose"></i></div>`;
+}
+function bOvHTML(){
+  const b = S.b; if (b.stage !== 1 && b.ov !== 'chat') return '';
+  const hx = `<button data-act="bCardX" aria-label="닫기">${BIC.x}</button>`;
+  switch (b.ov){
+    case 'card': return `<div class="bcard"><div class="tx"><p>잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.</p></div><div class="bt"><button class="sh" data-act="bLater">나중에 쉴게</button><button class="p" data-act="bTen">10분 쉬자</button></div></div>`;
+    case 'sleep': return `<div class="bcard"><div class="tx"><h5>화면도 같이 재울까?${hx}</h5><p>쉬는 동안 화면을 어둡게 가려요.</p></div><div class="bt"><button class="p" data-act="bSleep">재워 줘</button></div></div>`;
+    case 'back': return `<div class="bcard"><div class="tx"><h5>${b.restMin||10}분이 다 됐어!${hx}</h5><label>다음 할일</label><p>${esc(S.nextTask || '상세페이지 시안 정리')}</p></div><div class="bt"><button data-act="bMore">조금 더 쉬기</button><button class="p" data-act="bBackGo">시작하기</button></div></div>`;
+    case 'more': return `<div class="bcard"><div class="tx"><h5>얼마나 더 쉴 거야?${hx}</h5><div class="sl"><output id="bMoreO" style="left:calc(9px + (100% - 18px) * ${(b.more-1)/29})">${b.more}분</output><input class="brg" id="bMoreR" type="range" min="1" max="30" value="${b.more}" style="--p:${(b.more-1)/29*100}%" aria-label="더 쉴 시간(분)"></div></div><div class="bt"><button data-act="bMoreBack">뒤로 가기</button><button class="p" data-act="bMoreGo" id="bMoreB">${b.more}분 쉬기</button></div></div>`;
+    case 'chat': return `<div class="bcp"><div class="bcph"><button class="bx" data-act="bChatBig" aria-label="크게 열기">${BIC.side}</button><span class="who"><img src="${BI('pray')}" alt="">${bName()}</span><button class="bx" data-act="bChatX" aria-label="닫기">${BIC.x}</button></div>${bChatHTML()}</div>`;
+  }
+  return '';
+}
+function bDraw(){
+  const wg = q('#bWg'); if (!wg) return; const b = S.b;
+  wg.innerHTML = bWidgetHTML(); q('#bOv').innerHTML = bOvHTML();
+  q('#bTop').innerHTML = b.hidden ? `<button class="bmb" data-act="bwShow" aria-label="작은 나 위젯 다시 열기">${BIC.cloud}</button>` : '';
+  const c = q('#bChat'); if (c) c.scrollTop = c.scrollHeight;
+  const inp = q('#bIn'); if (inp){ inp.addEventListener('input', () => q('#bField').classList.toggle('has', !!inp.value.trim())); inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) bSay(inp.value); }); }
+  const mn = q('#bMin'); if (mn) mn.addEventListener('input', () => { b.mins = +mn.value; mn.style.setProperty('--p', (b.mins-1)/29*100+'%'); q('#bMinL').textContent = b.mins+'분'; q('#bMinB').textContent = b.mins+'분 쉬자'; });
+  const mr = q('#bMoreR'); if (mr) mr.addEventListener('input', () => { b.more = +mr.value; mr.style.setProperty('--p', (b.more-1)/29*100+'%'); const o = q('#bMoreO'); o.textContent = b.more+'분'; o.style.left = `calc(9px + (100% - 18px) * ${(b.more-1)/29})`; q('#bMoreB').textContent = b.more+'분 쉬기'; });
+}
+let bChatT = [];
+function bBot(text, after){ const b = S.b; b.chat.push(['typing','']); bDraw(); bChatT.push(later(900, () => { const i = b.chat.findIndex(m => m[0]==='typing'); if (i >= 0) b.chat.splice(i,1); b.chat.push(['bot',text]); if (after) after(); bDraw(); })); }
+function bSay(v){ v = (v||'').trim(); if (!v) return; const b = S.b; b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); }
+
+/* ───────── 짧은 쉼: 오른쪽 아래로 작은 나가 나와 같이 함. 더블 클릭하면 끔 ───────── */
+function bShort(kind){
+  const b = S.b, k = BSHORT[kind], host = q('#bSr'); if (!host || !k) return;
+  b.short = kind; b.stage = 1; b.ov = null; b.dd = null; bDraw();
+  host.innerHTML = `<div class="bsr ${kind}" id="bsr" title="더블 클릭해서 끄기"><div class="top"><span class="dots">${'<i></i>'.repeat(5)}</span><span class="left" id="bLeft">${k.secs}초</span></div>
+    <div class="ring"></div><div class="clip"><img src="${BI(k.img)}" alt=""></div><div class="say"><b>${k.say}</b><small>더블 클릭해서 끄기</small></div></div>`;
+  q('#bVig').classList.add('on');
+  const t0 = Date.now(), dots = host.querySelectorAll('.dots i');
+  const tick = () => { const el = (Date.now()-t0)/1000, left = Math.max(0, Math.ceil(k.secs - el)); const l = q('#bLeft'); if (!l) return; l.textContent = left+'초'; dots.forEach((d,i) => d.classList.toggle('on', i <= Math.min(4, Math.floor(el/k.secs*5)))); if (el >= k.secs) bShortEnd(true); };
+  tick(); b.shortT = every(250, tick);
+  q('#bsr').addEventListener('dblclick', () => bShortEnd(false));
+}
+function bShortEnd(done){
+  const b = S.b, el = q('#bsr'); if (!el) return; clearInterval(b.shortT); b.short = null;
+  el.classList.add('out'); q('#bVig').classList.remove('on'); setTimeout(() => { if (el.parentNode) el.remove(); }, 420);
+  if (done) hint('휴식이 끝났어요', 1800);
+}
+
+/* ───────── 긴 쉼: 문 모달(작은 나를 문으로 끌어다 놓으면 쉬기 시작) ───────── */
+function bDoor(mins){
+  const b = S.b; b.restMin = mins || 10; b.ov = null; b.stage = 1; b.dd = null; b.rec = null; bDraw();
+  const top = q('#bTop');
+  top.insertAdjacentHTML('beforeend', `<div class="bdim" id="bDim"></div><div class="bdoor" id="bDoor" role="dialog" aria-label="휴식 시작하기">
+    <button class="cx" data-act="bDoorX" aria-label="닫기">${BIC.x}</button>
+    <div class="circ" id="bCirc" role="button" tabindex="0" aria-label="작은 나를 문으로 끌어다 놓기"><img id="bCircI" src="${BI('diary')}" alt=""></div>
+    <div class="chip">끌어다 놓고<br>휴식 시작하기</div>
+    <svg class="arr" viewBox="0 0 180 16" fill="none" stroke="#FF8B24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h168" stroke-dasharray="6 6"/><path d="M166 2l8 6-8 6"/></svg>
+    <div class="dr" id="bDr"><img src="${BI('door')}" alt="문"></div>
+    <input class="task" id="bTask" placeholder="하고 있던 업무를 알려주세요 (선택)" maxlength="40" aria-label="하고 있던 업무">
+    <h6>이런 휴식을 추천해요.</h6>
+    <div class="recs">${BRECS.map(([l,im],i) => `<button data-act="bRec" data-i="${i}"><img src="${BI(im)}" alt="">${l}</button>`).join('')}</div></div>`);
+  const c = q('#bCirc'), dr = q('#bDr'), box = q('#bDoor');
+  const go = () => { const v = q('#bTask').value.trim(); if (v) S.nextTask = v; c.classList.remove('drag'); c.classList.add('in'); const cr = c.getBoundingClientRect(), d = dr.getBoundingClientRect(), sc = box.getBoundingClientRect().width / 800; const cur = c.dataset.xy ? c.dataset.xy.split(',').map(Number) : [0,0]; c.style.transform = `translate(${cur[0] + (d.left + d.width/2 - cr.left - cr.width/2)/sc}px, ${cur[1] + (d.top + d.height/2 - cr.top - cr.height/2)/sc}px) scale(.3)`; later(520, () => show('bSleep')); };
+  c.addEventListener('pointerdown', e => {
+    e.preventDefault(); c.setPointerCapture(e.pointerId); c.classList.add('drag'); c.classList.remove('snap');
+    const sc = box.getBoundingClientRect().width / 800, x0 = e.clientX, y0 = e.clientY; let over = false;
+    const mv = ev => { const dx = (ev.clientX-x0)/sc, dy = (ev.clientY-y0)/sc; c.style.transform = `translate(${dx}px, ${dy}px)`; c.dataset.xy = dx+','+dy; const d = dr.getBoundingClientRect(); over = ev.clientX > d.left - 40 && ev.clientX < d.right + 40 && ev.clientY > d.top - 30 && ev.clientY < d.bottom + 30; dr.classList.toggle('over', over); };
+    const up = () => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); dr.classList.remove('over'); if (over) go(); else { c.classList.remove('drag'); c.classList.add('snap'); c.style.transform = ''; c.dataset.xy = ''; } };
+    c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  });
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  dr.addEventListener('click', go);
+}
+function bDoorClose(){ ['#bDim','#bDoor'].forEach(s => { const n = q(s); if (n) n.remove(); }); }
+
+/* ───────── 쉬는 중(화면을 재운 상태). 시연에서는 10분을 15초쯤으로 줄여 보여 줌 ───────── */
+function renderBRest(opts={}){
+  const b = bInit(); const mins = opts.mins || b.restMin || 10; b.restMin = mins; if (b.hideTime == null) b.hideTime = false;
+  const total = mins*60, speed = total/15;
+  html(`<div class="brest ${b.hideTime?'hide':''}" id="bRest"><img class="me" src="${BI('meditate')}" alt=""><div class="lb">쉬는 중</div><div class="tm" id="bTm"></div><span class="snd">${BIC.sound}</span>
+    <div class="bar"><i id="bBar"></i></div>
+    <button class="opt" data-act="bHideTg"><b>쉬는 동안 시간 숨기기${bTg(b.hideTime,'bHideTg')}</b><small>쉬는 시간이 끝나면 워치로 알려드려요.</small></button>
+    <button class="gob" data-act="bWorkGo">일하러 가기</button></div>`);
+  const t0 = Date.now();
+  const tick = () => { const el = Math.min(total, (Date.now()-t0)/1000*speed), left = Math.ceil(total - el); const tm = q('#bTm'); if (!tm) return; tm.textContent = Math.floor(left/60)+':'+String(left%60).padStart(2,'0'); q('#bBar').style.width = (el/total*100)+'%'; if (el >= total) show('bBack'); };
+  tick(); every(200, tick);
+}
+
+/* ───────── 누름 동작 ───────── */
+function bAct(a, el){
+  if (a[0] !== 'b') return false;
+  const b = S.b || bInit(), v = el.dataset.v;
+  switch (a){
+    case 'bDay': { const i = +v; b.day = i; b.freq = BDAYS[i].freq; b.long = BDAYS[i].long; renderHomeB(); break; }
+    case 'bSet': b.open = !b.open; renderHomeB(); break;
+    case 'bFreq': b.freq = v; renderHomeB(); break;
+    case 'bLongTg': b.long = !b.long; renderHomeB(); break;
+    case 'bStart': if (b.day != null) show('bWork'); break;
+    case 'bwOpen': if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); break; } if (b.ov) break; b.stage = 2; bDraw(); break;
+    case 'bwGrow': b.ov = null; b.stage = b.stage === 1 ? 2 : 3; if (b.stage === 3) bSeedChat(); bDraw(); break;
+    case 'bwClose': b.stage = 1; b.dd = null; bDraw(); break;
+    case 'bwHide': b.hidden = true; b.ov = null; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;
+    case 'bwShow': b.hidden = false; bDraw(); break;
+    case 'bwTab': if (v === 'me'){ hint('‘작은 나’ 탭은 아직 준비 중이에요', 1800); break; } b.tab = v; b.dd = null; bDraw(); break;
+    case 'bwBig': b.stage = 3; bSeedChat(); bDraw(); break;
+    case 'bwDD': b.dd = b.dd === v ? null : v; bDraw(); break;
+    case 'bwFreq': b.freq = v; b.dd = null; bDraw(); break;
+    case 'bwLong': b.long = !b.long; bDraw(); break;
+    case 'bwAcc': b.acc = v; b.dd = null; bDraw(); break;
+    case 'bwSt': S.todo[+el.dataset.i].st = v; b.dd = null; bDraw(); break;
+    case 'bwAdd': S.todo.push({t:'새 할 일', st:'todo'}); bDraw(); break;
+    case 'bwEnd': show('home'); break;
+    case 'bRestGo': if (v === 'long' || v === 'custom'){ bDoor(v === 'custom' ? b.mins : 10); } else { if (b.short) bShortEnd(false); later(b.short ? 450 : 0, () => bShort(v)); b.stage = 1; bDraw(); } break;
+    case 'bLater': b.chat.push(['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['me','나중에 쉴게']); b.ov = 'chat'; b.mood = 'normal'; bBot('언제 쉴까?', () => { b.chips = true; }); break;
+    case 'bTen': bDoor(10); break;
+    case 'bChip': b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); break;
+    case 'bSend': { const i = q('#bIn'); if (i) bSay(i.value); break; }
+    case 'bChatX': b.ov = null; b.mood = 'normal'; bDraw(); break;
+    case 'bChatBig': b.ov = null; b.stage = 3; b.acc = 'chat'; bDraw(); break;
+    case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); later(4000, () => { if (current === 'bSleep' && !b.ov && b.stage === 1){ b.ov = 'back'; bDraw(); } }); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;
+    case 'bDoorX': bDoorClose(); b.mood = 'normal'; bDraw(); break;
+    case 'bRec': { const i = +el.dataset.i; b.rec = i; el.parentNode.querySelectorAll('button').forEach((n,j) => n.classList.toggle('on', j === i)); q('#bCircI').src = BI(BRECS[i][1]); break; }
+    case 'bSleep': show('bRest'); break;
+    case 'bHideTg': b.hideTime = !b.hideTime; q('#bRest').classList.toggle('hide', b.hideTime); q('#bRest .btg').classList.toggle('on', b.hideTime); break;
+    case 'bWorkGo': show('bWork'); break;
+    case 'bMore': b.ov = 'more'; bDraw(); break;
+    case 'bMoreBack': b.ov = 'back'; bDraw(); break;
+    case 'bMoreGo': show('bRest', {mins: b.more}); break;
+    case 'bBackGo': b.ov = null; b.mood = 'normal'; bDraw(); hint('다시 일하러 왔어요', 1600); break;
+    default: return false;
+  }
+  return true;
+}
+
 const SCREENS = {
   splash1:{size:[640,640], radius:48, render:()=>renderSplash(1)},
   splash2:{size:[640,640], radius:48, render:()=>renderSplash(2)},
@@ -1921,7 +2429,19 @@ const SCREENS = {
   name:{size:[1280,800], radius:48, render:renderName},
   settings:{size:[1280,800], radius:48, render:renderSettings},
   notify:{size:[1280,800], radius:48, render:renderNotify},
-  home:{size:[1280,800], radius:48, render:()=>renderHome('calm')},
+  home:{size:[1280,800], radius:48, render:renderHomeB},
+  bWork:{size:[1440,900], render:()=>renderBW('work')},
+  bBreath:{size:[1440,900], render:()=>renderBW('breath')},
+  bEyes:{size:[1440,900], render:()=>renderBW('eyes')},
+  bStretch:{size:[1440,900], render:()=>renderBW('stretch')},
+  bLong:{size:[1440,900], render:()=>renderBW('long')},
+  bDoor:{size:[1440,900], render:()=>renderBW('door')},
+  bSleep:{size:[1440,900], render:()=>renderBW('sleep')},
+  bRest:{size:[1440,900], render:renderBRest},
+  bBack:{size:[1440,900], render:()=>renderBW('back')},
+  bW1:{size:[1440,900], render:()=>renderBW('w1')},
+  bW2:{size:[1440,900], render:()=>renderBW('w2')},
+  bW3:{size:[1440,900], render:()=>renderBW('w3')},
   homeRush:{size:[1280,900], radius:48, render:()=>renderHome('rush')},
   work:{size:[1440,900], render:renderWork},
   workIdle:{size:[1440,900], render:()=>renderWork({idle:true})},
@@ -1945,9 +2465,10 @@ const WATCH_BACK = () => watchAlert({title:'돌아갈 시간이야', sub:`${esc(
 /* ───────── 탭 (노트북 위) ───────── */
 const TABS = [
   {label:'1. 온보딩', start:'splash1', screens:['splash1','splash2','splash3','splash4','obPhoto','obGen','customize','name','settings','notify'], subs:[]},
-  {label:'2. 업무 시작하기', start:'home', screens:['home'], subs:[]},
-  {label:'3. 짧은 쉼', start:'work', screens:['work','workIdle','eye','water','stretch'], subs:[['work','제안부터'],['eye','눈 감기'],['water','물 마시기'],['stretch','기지개 켜기']]},
-  {label:'4. 긴 쉼', start:'long', screens:['long','restDrag','rest','sleep','resume','workIdle'], subs:[]},
+  {label:'2. 업무 시작하기', start:'home', screens:['home','bWork'], subs:[]},
+  {label:'3. 짧은 쉼', start:'bBreath', screens:['bBreath','bEyes','bStretch'], subs:[['bBreath','심호흡'],['bEyes','눈 감기'],['bStretch','기지개 켜기']]},
+  {label:'4. 긴 쉼', start:'bLong', screens:['bLong','bDoor','bSleep','bRest','bBack'], subs:[['bLong','제안'],['bDoor','문으로 보내기'],['bRest','쉬는 중'],['bBack','돌아오기']]},
+  {label:'5. 위젯', start:'bW1', screens:['bW1','bW2','bW3'], subs:[['bW1','1단계'],['bW2','2단계'],['bW3','3단계']]},
 ];
 let activeTab = 0;
 document.getElementById('tabs').insertAdjacentHTML('afterbegin', TABS.map((t,i)=>`<button class="tab" data-tab="${i}">${t.label}</button>`).join(''));
@@ -3060,6 +3581,7 @@ document.addEventListener('click', e=>{
   const el = e.target.closest('[data-act]'); if (!el) return;
   const a = el.dataset.act;
   if (UT.on) utClick(a, el);
+  if (bAct(a, el)) return;
   switch(a){
     case 'utOpen': utLog('bubble_open', UT.pendingKind || UT.kind); utCard(UT.pendingKind || UT.kind); break;
     case 'utWidget': if (utPendOpen()){}
