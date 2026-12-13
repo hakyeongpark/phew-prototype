@@ -2340,7 +2340,7 @@ function bMorph(step){
   const opt = {duration:300, easing:'cubic-bezier(.3,.7,.2,1)'};
   ghost.removeAttribute('id'); ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); ghost.querySelectorAll('*').forEach(n => n.style.animation = 'none');
   ghost.style.cssText += ';animation:none;pointer-events:none;transform-origin:0 0;z-index:8'; q('.bw').appendChild(ghost);
-  ghost.animate([{transform:'none', opacity:1}, {transform:tf(r0, r1), opacity:0}], opt).onfinish = () => ghost.remove();
+  ghost.classList.add('bghost'); ghost.animate([{transform:'none', opacity:1}, {transform:tf(r0, r1), opacity:0}], {...opt, fill:'forwards'}); setTimeout(() => ghost.remove(), 320);   // 움직임이 멈춰도(가려진 탭 등) 반드시 지움
   el.style.transformOrigin = '0 0';
   el.animate([{transform:tf(r1, r0), opacity:0}, {opacity:1, offset:.6}, {transform:'none', opacity:1}], opt);
   BMT = Date.now() + 240; return true;
@@ -2348,10 +2348,10 @@ function bMorph(step){
 function bStep(up){ const b = S.b; b.dd = null;
   if (b.stage === 1){
     if (b.ov === 'typing'){ if (!up) return false; b.ov = 'card'; }
-    else if (b.ov === 'card'){ if (up){ if (!b.chat.length){ b.chat = [['bot',BSUG]]; b.chips = 'ask'; } b.ov = 'chat'; } else b.ov = 'typing'; }
-    else if (b.ov === 'chat'){ if (up){ b.ov = null; b.stage = 2; b.tab = 'me'; } else if (b.chips === 'ask'){ b.ov = 'card'; b.chat = []; b.chips = false; } else return false; }
+    else if (b.ov === 'card'){ if (up){ if (!b.chat.length){ b.chat = [['bot',BSUG]]; b.chips = 'ask'; } b.ov = 'chat'; b.sug = true; } else b.ov = 'typing'; }
+    else if (b.ov === 'chat'){ if (up){ b.ov = null; b.stage = 2; b.tab = 'me'; } else if (b.chips === 'ask'){ b.ov = 'card'; b.chat = []; b.chips = false; } else b.ov = null; }   // 대화가 오간 뒤엔 캐릭터만 남게 줄어듦
     else if (b.ov) return false;
-    else { if (!up) return false; b.stage = 2; }
+    else { if (!up) return false; if (b.sug && b.chat.length) b.ov = 'chat'; else b.stage = 2; }   // 나눈 대화가 있으면 채팅부터 다시 열림
   } else if (b.stage === 2){
     if (up){ b.stage = 3; if (b.tab === 'me') b.acc = 'chat'; bSeedChat(); }
     else if (b.tab === 'me' && b.chat.length){ b.stage = 1; b.ov = 'chat'; }
@@ -2395,7 +2395,7 @@ function bWidgetHTML(){
     </div><div class="b3r">
       <section class="bacc ${b.acc==='chat'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="chat" aria-expanded="${b.acc==='chat'}"><div><h3>작은 나와 채팅</h3>${b.acc!=='chat' && last ? `<small>${esc(last.split('\n')[0])} · 방금</small>` : ''}</div>${b.acc==='chat'?BIC.down:BIC.up}</button>${b.acc==='chat' ? `<div class="body">${bChatHTML()}</div>` : ''}</section>
       <section class="bacc ${b.acc==='todo'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="todo" aria-expanded="${b.acc==='todo'}"><h3>오늘의 할 일</h3>${b.acc==='todo'?BIC.down:BIC.up}</button>${b.acc==='todo' ? `<div class="body"><div class="tl">${bTasks('t3')}</div></div>` : ''}</section>
-    </div><i class="hd3" data-act="bwClose"></i></div>${bRz(3)}`;
+    </div></div>${bRz(3)}`;
 }
 function bOvHTML(){
   const b = S.b; if (b.stage !== 1 && b.ov !== 'chat') return '';
@@ -2496,7 +2496,7 @@ function bAct(a, el){
     case 'bLongTg': b.long = !b.long; renderHomeB(true); break;
     case 'bStart': if (b.day != null) show('bWork'); break;
     case 'bwOpen': if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } break;   // 크기는 모서리를 끌어서만 바뀜. 말을 거는 중일 때만 눌러서 제안을 연다
-        case 'bwClose': b.stage = 1; b.dd = null; bDraw(); break;
+        case 'bwClose': case 'bChatX': b.hidden = true; b.stage = 1; b.ov = null; b.dd = null; b.sug = false; b.mood = 'normal'; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;   // X는 어디서나 위젯을 없앰
     case 'bwHide': b.hidden = true; b.ov = null; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;
     case 'bwShow': b.hidden = !b.hidden; if (b.hidden) b.ov = null; bDraw(); break;   // 누를 때마다 위젯을 숨기고 다시 엶
     case 'bwTab': b.tab = v; b.dd = null; bDraw(); break;
@@ -2509,13 +2509,12 @@ function bAct(a, el){
     case 'bwAdd': S.todo.push({t:'새 할 일', st:'todo'}); bDraw(); break;
     case 'bwEnd': show('home'); break;
     case 'bRestGo': if (v === 'long' || v === 'custom'){ bDoor(v === 'custom' ? b.mins : 10); } else { if (b.short) bShortEnd(false); later(b.short ? 450 : 0, () => bShort(v)); b.stage = 1; bDraw(); } break;
-    case 'bLater': b.chat.push(['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['me','나중에 쉴게']); b.ov = 'chat'; b.mood = 'normal'; bBot('언제 쉴까?', () => { b.chips = true; }); break;
+    case 'bLater': b.chat.push(['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['me','나중에 쉴게']); b.ov = 'chat'; b.sug = true; b.mood = 'normal'; bBot('언제 쉴까?', () => { b.chips = true; }); break;
     case 'bTen': bDoor(10); break;
     case 'bAskLater': b.chat.push(['me','나중에 쉴게']); b.chips = false; bBot('언제 쉴까?', () => { b.chips = true; }); break;
     case 'bChip': b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); break;
     case 'bSend': { const i = q('#bIn'); if (i) bSay(i.value); break; }
-    case 'bChatX': b.ov = null; b.mood = 'normal'; bDraw(); break;
-    case 'bChatBig': b.ov = null; b.stage = 3; b.acc = 'chat'; bDraw(); break;
+    case 'bChatBig': bMorph(() => { b.ov = null; b.stage = 2; b.tab = 'me'; b.dd = null; bDraw(); return true; }); break;   // 옆 칸 아이콘: 2단계 '작은 나' 탭으로
     case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); later(4000, () => { if (current === 'bSleep' && !b.ov && b.stage === 1){ b.ov = 'back'; bDraw(); } }); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;
     case 'bDoorX': bDoorClose(); b.mood = 'normal'; bDraw(); break;
     case 'bRec': { const i = +el.dataset.i; b.rec = i; el.parentNode.querySelectorAll('button').forEach((n,j) => n.classList.toggle('on', j === i)); q('#bCircI').src = BI(BRECS[i][1]); break; }
