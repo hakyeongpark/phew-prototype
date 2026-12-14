@@ -1363,6 +1363,14 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bcard .pr button:hover,.bcard .tx h5 button:hover{color:#222831}
 .bw button:focus-visible,.bw [role=button]:focus-visible,.brest button:focus-visible,.bdoor button:focus-visible{outline:3px solid #FF8B24;outline-offset:2px}
 .bwg.s1.again{cursor:pointer}
+/* 나머지 화면의 눌림 반응(하루 카드 · 횟수 · 할 일 시작하기 · 위젯 탭 · 닫기 · 추천 휴식 · 문) */
+.hb .day,.hb .fq button,.hb .startb,.bside button span,.bx,.bdoor .recs button,.bacch,.brest .opt,.badd{transition:background-color .12s,transform .08s,filter .12s,height .18s,box-shadow .18s}
+.hb .day:active,.hb .fq button:active,.bdoor .recs button:active,.badd:active,.bx:active{transform:scale(.96)}
+.hb .startb:not(:disabled):hover{filter:brightness(1.04)}.hb .startb:not(:disabled):active{transform:scale(.985);filter:brightness(.96)}
+.bside button:active span{transform:scale(.92)}
+.hb .fq button:not(.on):hover{background:#F9FAFB}
+.brest .opt:hover{background:#2B323C}.bacch:hover h3{color:#FF640A}
+.hb button:focus-visible,.hb [role=button]:focus-visible{outline:3px solid #FF8B24;outline-offset:2px}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -1592,7 +1600,7 @@ function renderCustomize(){
       <h1 class="t32 at">${S.obManual?'나를 닮은 모습으로 직접 만들어 보세요.':'짠! 닮지 않은 부분은 직접 수정해주세요.'}</h1>
       <div class="oseg">${Object.entries(PARTS).map(([kk,pp])=>`<button class="${kk===k?'on':''}" data-act="obTab" data-k="${kk}">${pp.label}</button>`).join('')}</div>
       <div class="opts">${cards}</div>
-      <div class="ofoot" style="top:680px"><button class="db m quat flat" data-act="go" data-to="obPhoto">${S.obManual?'사진으로 만들기':'다른 사진으로 하기'}</button><button class="db m pri" data-act="go" data-to="name">이대로 하기</button></div>
+      <div class="ofoot" style="top:680px"><button class="db m quat flat" data-act="go" data-to="obPhoto">${S.obManual?'사진으로 하기':'다른 사진으로 하기'}</button><button class="db m pri" data-act="go" data-to="name">${S.obManual?'다 만들었어요':'이대로 하기'}</button></div>
     </div></div>`);
 }
 function renderName(){
@@ -2328,7 +2336,7 @@ const BIC = {
 const BDAYS = [
   {n:'전력질주하는 하루', img:'sprint', freq:'1번', long:false},
   {n:'뛰어다니는 하루', img:'walk', freq:'1번', long:false},
-  {n:'바쁘게 걷는 하루', img:'stroll', freq:'1번', long:false, say:'적당히 바쁜 날이네. 틈 날 때마다 잠깐씩 쉬어 가자.'},
+  {n:'바쁘게 걷는 하루', img:'stroll', freq:'1번', long:true, say:'적당히 바쁜 날이네. 틈 날 때마다 잠깐씩 쉬어 가자.'},
   {n:'천천히 걷는 하루', img:'slow', freq:'2번', long:true},
   {n:'여유로운 하루', img:'sitclosed', freq:'3번', long:true},
 ];
@@ -2367,7 +2375,7 @@ function renderHomeB(still){   // still: 펼친 채로 값만 바꿀 때 — 다
         <div class="prow" style="top:26px"><div><b>1시간에 권하는 횟수</b><small>‘${d.n}’는 ${d.freq}이 기본이에요</small></div>
           <div class="fq">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bFreq" data-v="${f}">${f}</button>`).join('')}</div></div>
         <i class="pline"></i>
-        <div class="prow" style="top:112px"><div><b>10분 이상의 긴 휴식 제안</b><small>${d.long ? '10분 이상의 긴 휴식을 제안해요' : '오늘은 바쁜 날이니 꺼두는 걸 추천해요'}</small></div>${bTg(b.long,'bLongTg')}</div>
+        <div class="prow" style="top:112px"><div><b>10분 이상의 긴 휴식 제안</b><small>${BDAYS.indexOf(d) > 2 ? '10분 이상의 긴 휴식을 제안해요' : '오늘은 바쁜 날이니 꺼두는 걸 추천해요'}</small></div>${bTg(b.long,'bLongTg')}</div>
       </div>` : ''}
     <button class="startb" data-act="bStart" ${d?'':'disabled'}><span>할 일 시작하기</span>${BIC.arrow}</button>
     <aside class="todo"><h2>오늘 할 일</h2><div class="tlist" id="tdList"></div><button class="tadd" data-act="tdAdd" aria-label="할 일 추가">${HI.plus}</button></aside>
@@ -2509,9 +2517,10 @@ function bBot(text, after){ const b = S.b; b.chat.push(['typing','']); bDraw(); 
 let bRot = 0;
 function bReply(v, asked){
   const has = re => re.test(v), b = S.b;
-  if (asked || has(/분\s*뒤|시간\s*뒤|끝나고|끝내고|이따|나중에|좀\s*있다/)) return ['알겠어. 그때 다시 물어볼게.'];
+  if (has(/분\s*뒤|시간\s*뒤|끝나고|끝내고|이따|나중에|좀\s*있다/)) return ['알겠어. 그때 다시 물어볼게.'];
   if (has(/힘들|피곤|지쳤|지친|졸려|졸리|눈\s*아|어깨|허리|목\s*아/)) return ['많이 지쳤구나.\n잠깐 쉬고 올까?', 'ask'];
-  if (has(/쉬고|쉴래|쉬자|쉬어|쉬고\s*싶|쉴까/)) return ['좋아. 지금 쉴까?', 'ask'];
+  if (has(/쉬고|쉴래|쉬자|쉬어|쉬고\s*싶|쉴까|지금/)) return ['좋아. 지금 쉴까?', 'ask'];
+  if (asked) return ['알겠어. 그때 다시 물어볼게.'];   /* '언제 쉴까?'에 대한 대답. 지쳤다거나 지금 쉬겠다는 말은 위에서 먼저 받는다 */
   if (has(/얼마나|몇\s*분|몇\s*시간|언제부터/)) return ['지금 52분째 일하는 중이야.\n마지막으로 쉰 건 36분 전이고.'];
   if (has(/할\s*일|뭐\s*해|뭐부터|다음/)){ const t = S.todo.find(x => x.st !== 'done' && x.t); return [t ? `다음은 ‘${t.t}’ 차례야.` : '오늘 할 일은 다 끝났어.']; }
   if (has(/바빠|바쁘|마감|급해|급한/)) return ['알겠어. 급한 것부터 끝내자.\n끝나면 말해 줘.'];
