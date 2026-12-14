@@ -1351,6 +1351,18 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bcard.brst .pr{margin-top:8px;height:21px;display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px;letter-spacing:-.02em;color:#323A44;font-variant-numeric:tabular-nums}
 .bcard.brst .pr button{width:20px;height:20px;display:flex;color:#646D79}.bcard.brst .pr svg{width:20px;height:20px}
 .bcard .bt button.s{background:#FFEDD8;color:#FF640A}
+/* ───── 누름·올림·초점 반응. 색은 팀 Button(Size=S) · Chip / 빠른 답장 컴포넌트의 Hover·Pressed 값 ───── */
+.bcard .bt button,.brest .gob,.brc button,.b3rc button,.bchips button,.bcard .pr button,.bcard .tx h5 button{transition:background-color .12s,transform .08s,box-shadow .12s}
+.bcard .bt button:hover,.brest .gob:hover,.brc button:hover,.b3rc button:hover{background:#F1F3F5}
+.bcard .bt button:active,.brest .gob:active,.brc button:active,.b3rc button:active{background:#E5E8EC}
+.bcard .bt button.s:hover{background:#FFE3C4}.bcard .bt button.s:active{background:#FFCFA5}
+.bcard .bt button.p:hover{background:linear-gradient(#FF8A26,#FF7A0D)}.bcard .bt button.p:active{background:linear-gradient(#FF7418,#FF640A)}
+.bchips button:hover{background:#F2F2F2}.bchips button:active{background:#E0E0E0}
+.bcard .bt button:active,.brest .gob:active,.bchips button:active,.brc button:active,.b3rc button:active{transform:scale(.97)}
+.bcard .pr button,.bcard .tx h5 button{border-radius:6px}
+.bcard .pr button:hover,.bcard .tx h5 button:hover{color:#222831}
+.bw button:focus-visible,.bw [role=button]:focus-visible,.brest button:focus-visible,.bdoor button:focus-visible{outline:3px solid #FF8B24;outline-offset:2px}
+.bwg.s1.again{cursor:pointer}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -2429,7 +2441,7 @@ document.addEventListener('pointerup', brzEnd); document.addEventListener('point
 function bWidgetHTML(){
   const b = S.b;
   if (b.hidden || b.ov === 'chat') return '';
-  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}" id="bwg" data-act="bwOpen" role="button" tabindex="0" aria-label="작은 나 위젯"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk')}" alt="">
+  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}${b.mode === 'sleep' && !b.ov ? ' again' : ''}" id="bwg" data-act="bwOpen" role="button" tabindex="0" aria-label="작은 나 위젯"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk')}" alt="">
       ${b.ov==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : ''}
       <button class="bx x" data-act="bwHide" aria-label="위젯 숨기기">${BIC.x}</button></div>${bRz(1)}`;
   if (b.stage === 2){
@@ -2569,6 +2581,10 @@ function renderBRest(opts={}){
   tick(); every(200, tick);
 }
 
+/* Esc: 맨 위에 떠 있는 것부터 하나씩 닫는다(문 화면 → 드롭다운 → 카드·채팅) */
+addEventListener('keydown', e => { if (e.key !== 'Escape' || !q('.bw') || !S.b) return; const b = S.b, el = document.body;
+  if (q('#bDoor')) bAct('bDoorX', el); else if (b.dd){ b.dd = null; bDraw(); } else if (b.ov === 'chat') bAct('bChatX', el); else if (b.ov && b.ov !== 'typing') bAct('bCardX', el); else return; e.preventDefault(); });
+
 /* ───────── 누름 동작 ───────── */
 function bAct(a, el){
   if (a[0] !== 'b') return false;
@@ -2579,7 +2595,7 @@ function bAct(a, el){
     case 'bFreq': b.freq = v; renderHomeB(true); break;
     case 'bLongTg': b.long = !b.long; renderHomeB(true); break;
     case 'bStart': if (b.day != null) show('bWork'); break;
-    case 'bwOpen': if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } break;   // 크기는 모서리를 끌어서만 바뀜. 말을 거는 중일 때만 눌러서 제안을 연다
+    case 'bwOpen': if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } else if (b.mode === 'sleep' && !b.ov){ b.ov = 'sleep'; bDraw(); } break;   // 크기는 모서리를 끌어서만 바뀜. 말을 거는 중일 때만 눌러서 제안을 연다
         case 'bwClose': case 'bChatX': b.hidden = true; b.stage = 1; b.ov = null; b.dd = null; b.sug = false; b.mood = 'normal'; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;   // X는 어디서나 위젯을 없앰
     case 'bwHide': b.hidden = true; b.ov = null; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;
     case 'bwShow': b.hidden = !b.hidden; if (b.hidden) b.ov = null; bDraw(); break;   // 누를 때마다 위젯을 숨기고 다시 엶
@@ -2599,7 +2615,7 @@ function bAct(a, el){
     case 'bChip': b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); break;
     case 'bSend': { const i = q('#bIn'); if (i) bSay(i.value); break; }
     case 'bChatBig': bMorph(() => { b.ov = null; b.stage = 2; b.tab = 'me'; b.dd = null; bDraw(); return true; }); break;   // 옆 칸 아이콘: 2단계 '작은 나' 탭으로
-    case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;   /* 쉬는 중 카드를 닫아도 시간은 계속 흐름 */
+    case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); hint('작은 나를 누르면 쉬는 시간을 다시 볼 수 있어요', 2400); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;   /* 쉬는 중 카드를 닫아도 시간은 계속 흐름 */
     case 'bRcEye': b.hideTime = !b.hideTime; bDraw(); break;
     case 'bDoorX': bDoorClose(); b.mood = 'normal'; bDraw(); break;
     case 'bRec': { const i = +el.dataset.i; b.rec = i; el.parentNode.querySelectorAll('button').forEach((n,j) => n.classList.toggle('on', j === i)); q('#bCircI').src = BI(BRECS[i][1]); break; }
