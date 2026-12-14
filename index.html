@@ -1373,6 +1373,12 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .hb button:focus-visible,.hb [role=button]:focus-visible{outline:3px solid #FF8B24;outline-offset:2px}
 /* 비활성 버튼: 팀 Button 컴포넌트의 Disabled 값 */
 .db:disabled,.db:disabled:hover{background:#E5E8EC;color:#A7ADB8;cursor:default;transform:none;filter:none;box-shadow:none}
+/* 위젯 할 일 이름 입력 */
+.btask>span[data-act]{cursor:text;flex:1;min-width:0}
+.btask .bti{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;color:inherit;padding:0;caret-color:#FF8B24}
+.btask .bti::placeholder{color:#A7ADB8}
+.btask:has(.bti){box-shadow:0 0 0 1.5px #FF8B24}
+.bacc .tl .btask:has(.bti){box-shadow:inset 0 -1.5px 0 #FF8B24}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.webp" alt="" aria-hidden="true">
@@ -2408,7 +2414,7 @@ function renderBW(mode, opts={}){
 function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
 const bFreqDD = id => { const b = S.b; return `<div class="bdd ${b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}" aria-haspopup="listbox">${b.freq}${BIC.down}</button>${b.dd===id ? `<div class="bmenu" role="listbox">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bwFreq" data-v="${f}">${f}${b.freq===f?BIC.check:''}</button>`).join('')}</div>` : ''}</div>`; };
 const bRestCards = () => Object.entries(BSHORT).map(([k,v]) => `<button data-act="bRestGo" data-v="${k}"><b>${v.name}</b><small>${v.secs}초</small>${v.rec?'<em>추천</em>':''}<img src="${BI(k==='breath'?'meditate':v.img)}" alt=""></button>`).join('') + `<button data-act="bRestGo" data-v="long"><b>10분 쉬기</b><small>10분</small><img src="${BI('leave')}" alt=""></button>`;
-const bTasks = (pre) => S.todo.map((t,i) => { const id = pre+i; return `<div class="btask ${t.st==='done'?'done':''}"><span>${esc(t.t) || '할 일'}</span><div class="bdd ${t.st==='doing'?'or':''} ${S.b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}">${BST[t.st]}${S.b.dd===id?BIC.up:BIC.down}</button>${S.b.dd===id ? `<div class="bmenu">${Object.entries(BST).map(([k,l]) => `<button class="${t.st===k?'on':''}" data-act="bwSt" data-i="${i}" data-v="${k}">${l}${t.st===k?BIC.check:''}</button>`).join('')}</div>` : ''}</div></div>`; }).join('');
+const bTasks = (pre) => S.todo.map((t,i) => { const id = pre+i; return `<div class="btask ${t.st==='done'?'done':''}">${S.b.edit===i ? `<input class="bti" data-i="${i}" value="${esc(t.t)}" maxlength="30" placeholder="할 일을 적어 주세요" aria-label="할 일">` : `<span data-act="bwEdit" data-i="${i}" title="눌러서 고치기">${esc(t.t) || '할 일'}</span>`}<div class="bdd ${t.st==='doing'?'or':''} ${S.b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}">${BST[t.st]}${S.b.dd===id?BIC.up:BIC.down}</button>${S.b.dd===id ? `<div class="bmenu">${Object.entries(BST).map(([k,l]) => `<button class="${t.st===k?'on':''}" data-act="bwSt" data-i="${i}" data-v="${k}">${l}${t.st===k?BIC.check:''}</button>`).join('')}</div>` : ''}</div></div>`; }).join('');
 const bFlow = () => [[BIC.bars,'작업 속도','20분 전보다 느려졌어요','−18%'],[BIC.heart,'몸 신호','심박 변이가 평소보다 낮아요','낮음'],[BIC.clock,'연속 작업','평소보다 길게 이어지는 중','1시간<br>52분']];
 function bChatHTML(){ const b = S.b; return `<div class="bchat" id="bChat">${b.chat.map(([w,t]) => w==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : w==='why' ? `<div class="why">${BIC.chart}${esc(t)}</div>` : `<p class="${w}">${esc(t)}</p>`).join('')}</div>
   <div class="bin"><div class="bchips">${b.chips === 'ask' ? '<button data-act="bAskLater">나중에 쉴게</button><button data-act="bTen">10분 쉬자</button>' : b.chips ? ['이거만 끝나고','30분 뒤에'].map(c => `<button data-act="bChip" data-v="${c}">${c}</button>`).join('') : ''}</div>
@@ -2504,12 +2510,25 @@ function bOvHTML(){
   }
   return '';
 }
+/* 위젯 할 일 이름 고치기: Enter나 바깥을 누르면 끝. 새로 만든 줄을 비워 두면 지우고, 있던 줄을 비우면 원래 이름으로 */
+function bEditWire(){
+  const b = S.b, inp = q('#bWg .bti'); if (!inp){ if (b.edit != null) b.edit = null; return; }
+  const i = +inp.dataset.i, t = S.todo[i], before = t.t; let done = false;
+  const end = keep => { if (done) return; done = true; if (b.edit !== i) return;
+    t.t = keep ? inp.value.trim() : before; b.edit = null;
+    if (!t.t){ if (t.fresh) S.todo.splice(i, 1); else t.t = before; } delete t.fresh;
+    later(keep === 'blur' ? 120 : 0, () => { if (q('#bWg') && S.b.edit == null) bDraw(); }); };
+  inp.addEventListener('keydown', e => { if (e.isComposing) return; if (e.key === 'Enter'){ e.preventDefault(); end(true); } else if (e.key === 'Escape'){ e.stopPropagation(); end(false); } });
+  inp.addEventListener('blur', () => end('blur'));
+  inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+}
 function bDraw(){
   const wg = q('#bWg'); if (!wg) return; const b = S.b;
   const key = b.hidden ? 'h' : String(b.stage), ov = q('#bOv'), okey = String(b.ov);
   wg.classList.toggle('still', wg.dataset.k === key); wg.dataset.k = key;
   ov.classList.toggle('still', ov.dataset.k === okey); ov.dataset.k = okey;
   wg.innerHTML = bWidgetHTML(); ov.innerHTML = bOvHTML();
+  bEditWire();
   $mbSlot.hidden = false; $mbSlot.classList.remove('resting');   // 메뉴 막대의 작은 나: 평소엔 달리고, 지치면 빨갛게 누움(원래 아이콘). 누르면 위젯을 숨기고 다시 엶
   $mbSlot.classList.toggle('hard', b.mood === 'tired'); $mbSlot.dataset.pose = b.mood === 'tired' ? 'lie' : 'walk'; $mbSlot.classList.toggle('on', !b.hidden);
   q('.bw').classList.toggle('chatnew', b.chat.length !== b.chatN); b.chatN = b.chat.length;   // 새 말이 붙을 때만 말풍선이 떠오름
@@ -2623,7 +2642,8 @@ function bAct(a, el){
     case 'bwLong': b.long = !b.long; bDraw(); break;
     case 'bwAcc': b.acc = v; b.dd = null; bDraw(); break;
     case 'bwSt': S.todo[+el.dataset.i].st = v; b.dd = null; bDraw(); break;
-    case 'bwAdd': S.todo.push({t:'새 할 일', st:'todo'}); bDraw(); break;
+    case 'bwAdd': if (S.todo.length < 9){ S.todo.push({t:'', st:'todo', fresh:true}); b.edit = S.todo.length-1; b.dd = null; bDraw(); } break;   /* 위젯에서도 바로 이름을 적음(업무 시작하기와 같은 9개 한도) */
+    case 'bwEdit': b.edit = +el.dataset.i; b.dd = null; bDraw(); break;
     case 'bwEnd': show('home'); break;
     case 'bRestGo': if (v === 'long' || v === 'custom'){ bDoor(v === 'custom' ? b.mins : 10); } else { if (b.short) bShortEnd(false); later(b.short ? 450 : 0, () => bShort(v)); b.stage = 1; bDraw(); } break;
     case 'bLater': b.chat.push(['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게']); b.ov = 'chat'; b.sug = true; b.mood = 'normal'; bBot('언제 쉴까?', () => { b.chips = true; }); break;
