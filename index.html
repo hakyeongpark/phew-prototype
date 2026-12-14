@@ -1339,6 +1339,18 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bmain .btask{margin-bottom:6px}
 .bmain .bhd + .btask{margin-top:-5px}
 .bsr.eyes .top,.bsr.stretch .top{top:10px}   /* 피그마: 눈 감기·기지개는 남은 시간이 10 아래 */
+/* ───── 12/15 피그마 변경분: 긴 쉼 제안의 근거 줄(4210:14258), 쉬는 중 카드(4203:31244) ───── */
+.why{display:flex;align-items:center;gap:8px;height:18px;font-size:12px;line-height:17px;font-weight:600;color:#4C5561}
+.why svg{width:18px;height:18px;flex:none;color:#646D79}
+.bcard .tx .why{margin-top:16px}
+.bcard .tx p:has(+ .why){line-height:20px;font-weight:600}
+.b3r .bchat .why{display:none}
+.bcard.brst .tx h5{margin:0;letter-spacing:-.005em}.bcard.brst .tx h5 button{color:#646D79}
+.bcard.brst .pb{margin-top:16px;height:9px;border-radius:4.4px;background:#FFEDD8;overflow:hidden}
+.bcard.brst .pb i{display:block;height:100%;border-radius:4.4px;background:#FF8B24}
+.bcard.brst .pr{margin-top:8px;height:21px;display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px;letter-spacing:-.02em;color:#323A44;font-variant-numeric:tabular-nums}
+.bcard.brst .pr button{width:20px;height:20px;display:flex;color:#646D79}.bcard.brst .pr svg{width:20px;height:20px}
+.bcard .bt button.s{background:#FFEDD8;color:#FF640A}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -2293,6 +2305,9 @@ const BIC = {
   heart: bsvg('<path d="M12 20s-7.5-4.6-7.5-10.200A4.2 4.2 0 0 1 12 7.300a4.2 4.2 0 0 1 7.5 2.500C19.5 15.4 12 20 12 20Z"/><path d="M8 12h2l1.2-2 1.8 4 1.2-2H16"/>'),
   clock: bsvg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/>'),
   send: bsvg('<path d="M12 18V7M7 11.500l5-5 5 5"/>', 2.2),
+  chart: '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 2.25v13.5h13.5"/><path d="M13.5 12.75v-6M9.75 12.75v-9M6 12.75V10.5"/></svg>',
+  eye: bsvg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/>', 2),
+  eyeOff: bsvg('<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20C5 20 1 12 1 12a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24M1 1l22 22"/>', 2),
   side: bsvg('<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M9.5 5v14"/>'),
   sound: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9.500h3l4.5-4v13l-4.5-4H4z"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.500a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   cloud: '<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M5 13a4 4 0 0 1-.600-7.950A5.5 5.5 0 0 1 15 4.500a4.250 4.250 0 0 1 2.5 8.500Z"/></svg>',
@@ -2358,16 +2373,17 @@ function renderBW(mode, opts={}){
   if (mode === 'breath' || mode === 'eyes' || mode === 'stretch') later(1400, () => bShort(mode));
   else if (mode === 'long'){ later(1500, () => { b.mood = 'tired'; bDraw(); }); later(3200, () => { if (b.stage === 1 && !b.ov){ b.ov = 'typing'; bDraw(); } }); later(5200, () => { if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } }); }
   else if (mode === 'door') bDoor(10);
-  else if (mode === 'sleep'){ b.ov = 'sleep'; bDraw(); }
+  else if (mode === 'sleep'){ b.restT0 = Date.now(); b.ov = 'sleep'; bDraw();
+    every(200, () => { const el = bRestEl(), tot = (b.restMin||10)*60, bar = q('#bRcBar'), t = q('#bRcT'); if (bar) bar.style.width = (el/tot*100)+'%'; if (t && !b.hideTime) t.textContent = bRestTxt(el); if (el >= tot) show('bBack'); }); }
   else if (mode === 'back'){ b.ov = 'back'; bDraw(); }
   else if (mode === 'w1') hint('위젯 왼쪽 아래 모서리를 바깥으로 끌면 커지고, 안쪽으로 끌면 작아져요', 4200);
 }
-function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
+function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
 const bFreqDD = id => { const b = S.b; return `<div class="bdd ${b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}" aria-haspopup="listbox">${b.freq}${BIC.down}</button>${b.dd===id ? `<div class="bmenu" role="listbox">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bwFreq" data-v="${f}">${f}${b.freq===f?BIC.check:''}</button>`).join('')}</div>` : ''}</div>`; };
 const bRestCards = () => Object.entries(BSHORT).map(([k,v]) => `<button data-act="bRestGo" data-v="${k}"><b>${v.name}</b><small>${v.secs}초</small>${v.rec?'<em>추천</em>':''}<img src="${BI(k==='breath'?'meditate':v.img)}" alt=""></button>`).join('') + `<button data-act="bRestGo" data-v="long"><b>10분 쉬기</b><small>10분</small><img src="${BI('leave')}" alt=""></button>`;
 const bTasks = (pre) => S.todo.map((t,i) => { const id = pre+i; return `<div class="btask ${t.st==='done'?'done':''}"><span>${esc(t.t) || '할 일'}</span><div class="bdd ${t.st==='doing'?'or':''} ${S.b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}">${BST[t.st]}${S.b.dd===id?BIC.up:BIC.down}</button>${S.b.dd===id ? `<div class="bmenu">${Object.entries(BST).map(([k,l]) => `<button class="${t.st===k?'on':''}" data-act="bwSt" data-i="${i}" data-v="${k}">${l}${t.st===k?BIC.check:''}</button>`).join('')}</div>` : ''}</div></div>`; }).join('');
 const bFlow = () => [[BIC.bars,'작업 속도','20분 전보다 느려졌어요','−18%'],[BIC.heart,'몸 신호','심박 변이가 평소보다 낮아요','낮음'],[BIC.clock,'연속 작업','평소보다 길게 이어지는 중','1시간<br>52분']];
-function bChatHTML(){ const b = S.b; return `<div class="bchat" id="bChat">${b.chat.map(([w,t]) => w==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : `<p class="${w}">${esc(t)}</p>`).join('')}</div>
+function bChatHTML(){ const b = S.b; return `<div class="bchat" id="bChat">${b.chat.map(([w,t]) => w==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : w==='why' ? `<div class="why">${BIC.chart}${esc(t)}</div>` : `<p class="${w}">${esc(t)}</p>`).join('')}</div>
   <div class="bin"><div class="bchips">${b.chips === 'ask' ? '<button data-act="bAskLater">나중에 쉴게</button><button data-act="bTen">10분 쉬자</button>' : b.chips ? ['이거만 끝나고','30분 뒤에'].map(c => `<button data-act="bChip" data-v="${c}">${c}</button>`).join('') : ''}</div>
   <div class="bfield" id="bField"><input id="bIn" placeholder="작은 나에게 말하기" maxlength="60" aria-label="작은 나에게 말하기"><button data-act="bSend" aria-label="보내기">${BIC.send}</button></div></div>`; }
 /* 왼쪽 아래 모서리 손잡이: 바깥(왼쪽 아래)으로 끌면 한 단계씩 커지고 안쪽으로 끌면 작아진다. 누르는 것만으로는 바뀌지 않는다 */
@@ -2395,7 +2411,7 @@ function bMorph(step){
 function bStep(up){ const b = S.b; b.dd = null;
   if (b.stage === 1){
     if (b.ov === 'typing'){ if (!up) return false; b.ov = 'card'; }
-    else if (b.ov === 'card'){ if (up){ if (!b.chat.length){ b.chat = [['bot',BSUG]]; b.chips = 'ask'; } b.ov = 'chat'; b.sug = true; } else b.ov = 'typing'; }
+    else if (b.ov === 'card'){ if (up){ if (!b.chat.length){ b.chat = [['bot',BSUG],['why','연속 작업 3시간째']]; b.chips = 'ask'; } b.ov = 'chat'; b.sug = true; } else b.ov = 'typing'; }
     else if (b.ov === 'chat'){ if (up){ b.ov = null; b.stage = 2; b.tab = 'me'; } else if (b.chips === 'ask'){ b.ov = 'card'; b.chat = []; b.chips = false; } else b.ov = null; }   // 대화가 오간 뒤엔 캐릭터만 남게 줄어듦
     else if (b.ov) return false;
     else { if (!up) return false; if (b.sug && b.chat.length) b.ov = 'chat'; else b.stage = 2; }   // 나눈 대화가 있으면 채팅부터 다시 열림
@@ -2444,12 +2460,17 @@ function bWidgetHTML(){
       <section class="bacc ${b.acc==='todo'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="todo" aria-expanded="${b.acc==='todo'}"><h3>오늘의 할 일</h3>${b.acc==='todo'?BIC.down:BIC.up}</button>${b.acc==='todo' ? `<div class="body"><div class="tl">${bTasks('t3')}</div></div>` : ''}</section>
     </div></div>${bRz(3)}`;
 }
+/* 쉬는 시간: 문으로 보낸 순간부터 흐르고, 화면을 어둡게 해도 이어진다. 시연에서는 전체를 20초쯤으로 줄여 보여 줌 */
+const BREST_DEMO = 20;
+function bRestEl(){ const b = S.b, tot = (b.restMin||10)*60; return b.restT0 ? Math.min(tot, (Date.now()-b.restT0)/1000*tot/BREST_DEMO) : 0; }
+const bRestTxt = s => { const u = Math.floor(s), m = Math.floor(u/60); return (m ? m+'분 ' : '') + (u%60) + '초동안 쉬는 중'; };
 function bOvHTML(){
   const b = S.b; if (b.stage !== 1 && b.ov !== 'chat') return '';
   const hx = `<button data-act="bCardX" aria-label="닫기">${BIC.x}</button>`;
   switch (b.ov){
-    case 'card': return `<div class="bcard"><div class="tx"><p>잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.</p></div><div class="bt"><button class="sh" data-act="bLater">나중에 쉴게</button><button class="p" data-act="bTen">10분 쉬자</button></div><i class="brz in"></i></div>`;
-    case 'sleep': return `<div class="bcard"><div class="tx"><h5>화면도 같이 재울까?${hx}</h5><p>쉬는 동안 화면을 어둡게 가려요.</p></div><div class="bt"><button class="p" data-act="bSleep">재워 줘</button></div></div>`;
+    case 'card': return `<div class="bcard"><div class="tx"><p>잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.</p><div class="why">${BIC.chart}연속 작업 3시간째</div></div><div class="bt"><button class="sh" data-act="bLater">나중에 쉴게</button><button class="p" data-act="bTen">10분 쉬자</button></div><i class="brz in"></i></div>`;
+    case 'sleep': { const el = bRestEl(), tot = (b.restMin||10)*60;   /* 쉬는 중 카드(4203:31244). 눈 아이콘은 쉰 시간을 가림 */
+      return `<div class="bcard brst"><div class="tx"><h5>지금은 쉬는 중이야${hx}</h5><div class="pb"><i id="bRcBar" style="width:${el/tot*100}%"></i></div><div class="pr"><span id="bRcT">${b.hideTime ? '쉬는 중' : bRestTxt(el)}</span><button data-act="bRcEye" aria-pressed="${!!b.hideTime}" aria-label="쉰 시간 숨기기">${b.hideTime ? BIC.eyeOff : BIC.eye}</button></div></div><div class="bt"><button data-act="bWorkGo">일하러 가기</button><button class="s" data-act="bSleep">화면 어둡게 하기</button></div></div>`; }
     case 'back': return `<div class="bcard"><div class="tx"><h5>${b.restMin||10}분이 다 됐어!${hx}</h5><label>다음 할일</label><p>${esc(S.nextTask || '상세페이지 시안 정리')}</p></div><div class="bt"><button data-act="bMore">조금 더 쉬기</button><button class="p" data-act="bBackGo">시작하기</button></div></div>`;
     case 'more': return `<div class="bcard"><div class="tx"><h5>얼마나 더 쉴 거야?${hx}</h5><div class="sl"><output id="bMoreO" style="left:calc(9px + (100% - 18px) * ${(b.more-1)/29})">${b.more}분</output><input class="brg" id="bMoreR" type="range" min="1" max="30" value="${b.more}" style="--p:${(b.more-1)/29*100}%" aria-label="더 쉴 시간(분)"></div></div><div class="bt"><button data-act="bMoreBack">뒤로 가기</button><button class="p" data-act="bMoreGo" id="bMoreB">${b.more}분 쉬기</button></div></div>`;
     case 'chat': return `<div class="bcp"><div class="bcph"><button class="bx" data-act="bChatBig" aria-label="크게 열기">${BIC.side}</button><span class="who"><img src="${BI('pray')}" alt="">${bName()}</span><button class="bx" data-act="bChatX" aria-label="닫기">${BIC.x}</button></div>${bChatHTML()}</div><i class="brz rc"></i>`;
@@ -2538,12 +2559,12 @@ function bDoorClose(){ ['#bDim','#bDoor'].forEach(s => { const n = q(s); if (n) 
 /* ───────── 쉬는 중(화면을 재운 상태). 시연에서는 10분을 15초쯤으로 줄여 보여 줌 ───────── */
 function renderBRest(opts={}){
   const b = bInit(); const mins = opts.mins || b.restMin || 10; b.restMin = mins; if (b.hideTime == null) b.hideTime = false;
-  const total = mins*60, speed = total/15;
+  const total = mins*60, speed = total/BREST_DEMO;
   html(`<div class="brest ${b.hideTime?'hide':''}" id="bRest"><img class="me" src="${BI('meditate')}" alt=""><div class="lb">쉬는 중</div><div class="tm" id="bTm"></div><span class="snd">${BIC.sound}</span>
     <div class="bar"><i id="bBar"></i></div>
     <button class="opt" data-act="bHideTg"><b>쉬는 동안 시간 숨기기${bTg(b.hideTime,'bHideTg')}</b><small>쉬는 시간이 끝나면 워치로 알려드려요.</small></button>
     <button class="gob" data-act="bWorkGo">일하러 가기</button></div>`);
-  const t0 = Date.now();
+  const t0 = opts.cont && b.restT0 ? b.restT0 : (b.restT0 = Date.now());   /* 쉬는 중 카드에서 넘어왔으면 그 시간에서 이어 감 */
   const tick = () => { const el = Math.min(total, (Date.now()-t0)/1000*speed), up = Math.floor(el); const tm = q('#bTm'); if (!tm) return; tm.textContent = Math.floor(up/60)+':'+String(up%60).padStart(2,'0');   /* 쉰 시간이 0:00부터 늘어남 */ q('#bBar').style.width = (el/total*100)+'%'; if (el >= total) show('bBack'); };
   tick(); every(200, tick);
 }
@@ -2572,16 +2593,17 @@ function bAct(a, el){
     case 'bwAdd': S.todo.push({t:'새 할 일', st:'todo'}); bDraw(); break;
     case 'bwEnd': show('home'); break;
     case 'bRestGo': if (v === 'long' || v === 'custom'){ bDoor(v === 'custom' ? b.mins : 10); } else { if (b.short) bShortEnd(false); later(b.short ? 450 : 0, () => bShort(v)); b.stage = 1; bDraw(); } break;
-    case 'bLater': b.chat.push(['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['me','나중에 쉴게']); b.ov = 'chat'; b.sug = true; b.mood = 'normal'; bBot('언제 쉴까?', () => { b.chips = true; }); break;
+    case 'bLater': b.chat.push(['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게']); b.ov = 'chat'; b.sug = true; b.mood = 'normal'; bBot('언제 쉴까?', () => { b.chips = true; }); break;
     case 'bTen': bDoor(10); break;
     case 'bAskLater': b.chat.push(['me','나중에 쉴게']); b.chips = false; bBot('언제 쉴까?', () => { b.chips = true; }); break;
     case 'bChip': b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); break;
     case 'bSend': { const i = q('#bIn'); if (i) bSay(i.value); break; }
     case 'bChatBig': bMorph(() => { b.ov = null; b.stage = 2; b.tab = 'me'; b.dd = null; bDraw(); return true; }); break;   // 옆 칸 아이콘: 2단계 '작은 나' 탭으로
-    case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); later(4000, () => { if (current === 'bSleep' && !b.ov && b.stage === 1){ b.ov = 'back'; bDraw(); } }); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;
+    case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;   /* 쉬는 중 카드를 닫아도 시간은 계속 흐름 */
+    case 'bRcEye': b.hideTime = !b.hideTime; bDraw(); break;
     case 'bDoorX': bDoorClose(); b.mood = 'normal'; bDraw(); break;
     case 'bRec': { const i = +el.dataset.i; b.rec = i; el.parentNode.querySelectorAll('button').forEach((n,j) => n.classList.toggle('on', j === i)); q('#bCircI').src = BI(BRECS[i][1]); break; }
-    case 'bSleep': show('bRest'); break;
+    case 'bSleep': show('bRest', {cont:true}); break;
     case 'bHideTg': b.hideTime = !b.hideTime; q('#bRest').classList.toggle('hide', b.hideTime); q('#bRest .btg').classList.toggle('on', b.hideTime); break;
     case 'bWorkGo': show('bWork'); break;
     case 'bMore': b.ov = 'more'; bDraw(); break;
@@ -2639,7 +2661,7 @@ const TABS = [
   {label:'1. 온보딩', start:'splash1', screens:['splash1','splash2','splash3','splash4','obPhoto','obGen','customize','name','settings','notify'], subs:[]},
   {label:'2. 업무 시작하기', start:'home', screens:['home','bWork'], subs:[]},
   {label:'3. 짧은 쉼', start:'bBreath', screens:['bBreath','bEyes','bStretch'], subs:[['bBreath','심호흡'],['bEyes','눈 감기'],['bStretch','기지개 켜기']]},
-  {label:'4. 긴 쉼', start:'bLong', screens:['bLong','bDoor','bSleep','bRest','bBack'], subs:[['bLong','제안'],['bDoor','문으로 보내기'],['bRest','쉬는 중'],['bBack','돌아오기']]},
+  {label:'4. 긴 쉼', start:'bLong', screens:['bLong','bDoor','bSleep','bRest','bBack'], subs:[['bLong','제안'],['bDoor','문으로 보내기'],['bSleep','쉬는 중'],['bRest','화면 어둡게'],['bBack','돌아오기']]},
   {label:'5. 위젯', start:'bW1', screens:['bW1','bW2','bW3'], subs:[['bW1','1단계'],['bW2','2단계'],['bW3','3단계']]},
 ];
 let activeTab = 0;
