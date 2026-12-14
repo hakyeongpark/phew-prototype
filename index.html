@@ -375,7 +375,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;background:rgba(34,40,49,.92);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;animation:fadein .25s ease both;z-index:20;white-space:nowrap}
 
 /* ── Work screen ── */
-.work{width:1440px;height:900px;background:#535353 url('assets/work_bg.png') 0 0/1450px 864px no-repeat}
+.work{width:1440px;height:900px;background:#535353 url('assets/work_bg.webp') 0 0/1450px 864px no-repeat}
 /* 위젯: 메뉴 막대 슬롯을 누르면 예전(v1) 자리, 화면 오른쪽 위에 뜨고 '−'를 누르기 전까지 그대로 있음 */
 .widget{position:absolute;right:30px;top:17px;min-width:128px;width:max-content;height:56px;border-radius:13px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.66));backdrop-filter:blur(18px);box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.7);display:flex;align-items:center;gap:2px;padding:0 26px 0 6px;cursor:pointer;z-index:5;transform-origin:50% 0;animation:drop .3s cubic-bezier(.2,1.2,.4,1) both}
 @keyframes drop{from{opacity:0;transform:translateY(-10px) scale(.94)}to{opacity:1;transform:none}}
@@ -1045,7 +1045,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 @keyframes bfade{from{opacity:0}to{opacity:1}}
 
 /* 업무 화면 + 위젯 */
-.bw{position:relative;width:1440px;height:900px;background:#535353 url('assets/work_bg.png') 0 0/1450px 864px no-repeat;overflow:hidden;color:#222831;font-size:14px}
+.bw{position:relative;width:1440px;height:900px;background:#535353 url('assets/work_bg.webp') 0 0/1450px 864px no-repeat;overflow:hidden;color:#222831;font-size:14px}
 .bw button{font:inherit}
 .bwg{position:absolute;z-index:6}
 .bwg.s1{right:25px;top:12px;width:200px;height:200px;border-radius:24px;cursor:pointer;animation:bfade .25s}
@@ -1375,10 +1375,10 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .db:disabled,.db:disabled:hover{background:#E5E8EC;color:#A7ADB8;cursor:default;transform:none;filter:none;box-shadow:none}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
-<main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
+<main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.webp" alt="" aria-hidden="true">
   <div class="display" id="display"><div class="os" id="os"><div class="mb" id="mb"></div><div class="area"><div class="desk" id="desk"></div><div class="slot" id="slot"><div id="screen"></div></div></div></div></div>
   <div class="notch" aria-hidden="true"></div></div></div></main>
-<div class="watch off" id="watch" aria-hidden="true"><img src="assets/watch.png" alt=""><div class="wscreen" id="wscreen"></div></div>
+<div class="watch off" id="watch" aria-hidden="true"><img src="assets/watch.webp" alt=""><div class="wscreen" id="wscreen"></div></div>
 <div class="hint" id="hint" role="status"></div>
 <script>
 (function(){
@@ -1392,7 +1392,7 @@ const $desk = document.getElementById('desk');
 const $watch = document.getElementById('watch');
 const $wscreen = document.getElementById('wscreen');
 const $hint = document.getElementById('hint');
-const A = n => 'assets/' + n + '.png';
+const A = n => 'assets/' + n + '.webp';
 
 /* ───────── icons ───────── */
 const I = {
@@ -1518,8 +1518,8 @@ function hint(msg, ms=2600){ $hint.textContent = msg; $hint.classList.add('on');
 function toast(msg, where){ const t = document.createElement('div'); t.className='toast'; t.textContent = msg; (where||$screen).appendChild(t); setTimeout(()=>t.remove(), 2200); }
 
 /* ───────── 작은 나 캐릭터: 온보딩에서 고른 파츠로 조립 (팀 파일 w13 '커스터마이징 옵션' 3104:50480 · 기본 캐릭터 3121:12968) ─────────
-   assets/me2/*.png는 모두 같은 크기(576×840, 피그마 조합 프레임 288×420의 두 배)·같은 기준점이라 겹치기만 하면 됨. 썸네일은 assets/me/t*.png */
-const ME = n => 'assets/me2/' + n + '.png';
+   assets/me2/*.webp는 모두 같은 크기(576×840, 피그마 조합 프레임 288×420의 두 배)·같은 기준점이라 겹치기만 하면 됨. 썸네일은 assets/me/t*.webp */
+const ME = n => 'assets/me2/' + n + '.webp';
 function charHTML(scale=1, extraStyle=''){
   // 아래에서 위로 쌓는 순서: 몸 → 신발 → 하의 → 상의 → 겉옷 → 눈 → 안경 → 머리 → 소품
   const L = ['assets/me2/base.svg'];   // 몸은 바탕이 비치도록 벡터 그림을 씀
@@ -1534,10 +1534,15 @@ function homeAvatar(size, profile=false){
   return `<div class="avatar" style="width:${size}px;height:${size}px"><div style="position:absolute;left:${size/2-146*k}px;top:${top}px">${charHTML(k)}</div></div>`; }
 
 /* ───────── splash (팀 파일 w13 · Ready for dev) ───────── */
-const OB = n => 'assets/ob/' + n + '.png';
+const OB = n => 'assets/ob/' + n + '.webp';
 /* 처음 넘길 때 빈 화면이 잠깐 보이지 않도록 미리 받아 둠 */
-const OB2 = n => 'assets/ob2/' + n + '.png';
-['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); }); ['h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.png'; });
+const OB2 = n => 'assets/ob2/' + n + '.webp';
+['sp1','sp2','sp3','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); });
+/* 첫 화면이 뜬 뒤 한가할 때 나머지 그림을 미리 받아 풀어 둔다. 화면을 넘길 때 그림이 늦게 뜨거나 끊기지 않게 */
+addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
+  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk'].map(n => 'assets/b/' + n + '.webp')];
+  const next = () => { const u = list.shift(); if (!u) return; const im = new Image(); im.decoding = 'async'; im.src = u; const go = () => idle(next); (im.decode ? im.decode() : Promise.resolve()).then(go, go); };
+  idle(next); }); ['h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.webp'; });
 const SPLASH = {
   1:'우리 모두는 내면에<br>솔직한 나를 데리고 있어요.',
   2:'힘든 업무로 지치고 힘들었던 나의 내면을<br>작은 나를 통해서 직접 만나보세요.',
@@ -2314,7 +2319,7 @@ function renderBreath2(){
 /* ═════════ B안 (팀 피그마 'UI(최신만 여기 둘것)' · 최신본 4152:12763) ═════════
    홈(하루 고르기 3상태) · 업무 화면의 위젯(1 · 2 · 3단계) · 짧은 쉼 · 긴 쉼(제안 → 문 → 쉬는 중 → 복귀).
    위젯은 업무 화면 어디서나 같은 것이 떠 있어서, 짧은 쉼 · 긴 쉼 흐름 중에도 눌러서 펼쳐 볼 수 있다. */
-const BI = n => 'assets/b/' + n + '.png';
+const BI = n => 'assets/b/' + n + '.webp';
 const bsvg = (d, w=1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const BIC = {
   x: bsvg('<path d="M6 6l12 12M18 6L6 18"/>'), down: bsvg('<path d="M6 9l6 6 6-6"/>'), up: bsvg('<path d="M6 15l6-6 6 6"/>'), right: bsvg('<path d="M9 6l6 6-6 6"/>'),
@@ -2509,6 +2514,7 @@ function bDraw(){
   $mbSlot.classList.toggle('hard', b.mood === 'tired'); $mbSlot.dataset.pose = b.mood === 'tired' ? 'lie' : 'walk'; $mbSlot.classList.toggle('on', !b.hidden);
   q('.bw').classList.toggle('chatnew', b.chat.length !== b.chatN); b.chatN = b.chat.length;   // 새 말이 붙을 때만 말풍선이 떠오름
   const c = q('#bChat'); if (c) c.scrollTop = c.scrollHeight;
+  if (/^bW[123]$/.test(current)) document.querySelectorAll('.sub').forEach(n => { const on = n.dataset.sub === 'bW' + b.stage; n.classList.toggle('on', on); });   /* 끌어서 크기를 바꾸면 위쪽 단계 표시도 따라감 */
   const inp = q('#bIn'); if (inp){ inp.addEventListener('input', () => q('#bField').classList.toggle('has', !!inp.value.trim())); inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) bSay(inp.value); }); }
   const mn = q('#bMin'); if (mn) mn.addEventListener('input', () => { b.mins = +mn.value; mn.style.setProperty('--p', (b.mins-1)/29*100+'%'); q('#bMinL').textContent = b.mins+'분'; q('#bMinB').textContent = b.mins+'분 쉬자'; });
   const mr = q('#bMoreR'); if (mr) mr.addEventListener('input', () => { b.more = +mr.value; mr.style.setProperty('--p', (b.more-1)/29*100+'%'); const o = q('#bMoreO'); o.textContent = b.more+'분'; o.style.left = `calc(9px + (100% - 18px) * ${(b.more-1)/29})`; q('#bMoreB').textContent = b.more+'분 쉬기'; });
