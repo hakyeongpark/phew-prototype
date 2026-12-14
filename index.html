@@ -1371,6 +1371,8 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .hb .fq button:not(.on):hover{background:#F9FAFB}
 .brest .opt:hover{background:#2B323C}.bacch:hover h3{color:#FF640A}
 .hb button:focus-visible,.hb [role=button]:focus-visible{outline:3px solid #FF8B24;outline-offset:2px}
+/* 비활성 버튼: 팀 Button 컴포넌트의 Disabled 값 */
+.db:disabled,.db:disabled:hover{background:#E5E8EC;color:#A7ADB8;cursor:default;transform:none;filter:none;box-shadow:none}
 </style>
 <header class="appbar"><nav class="tabs" id="tabs" aria-label="기능 흐름"></nav><div class="subs" id="subs"></div><button class="restart" data-act="restart"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>처음부터</span></button></header>
 <main class="viewport" id="viewport"><div class="lap-wrap" id="lapWrap"><div class="laptop" id="laptop"><img src="assets/laptop_lid.png" alt="" aria-hidden="true">
@@ -1608,11 +1610,11 @@ function renderName(){
     <div class="obp">${obStepper(1,1)}
       <h1 class="t32 at">앞으로 뭐라고 부를까요?</h1>
       <label class="oin"><span style="position:absolute;width:1px;height:1px;overflow:hidden">작은 나의 이름</span><input id="nameInput" maxlength="10" placeholder="이름을 입력해주세요" value="${esc(S.name)}"></label>
-      <div class="ofoot" style="top:672px"><button class="db l quat flat" style="width:160px" data-act="go" data-to="customize">이전</button><button class="db l pri" style="width:160px" data-act="go" data-to="settings">다음</button></div>
+      <div class="ofoot" style="top:672px"><button class="db l quat flat" style="width:160px" data-act="go" data-to="customize">이전</button><button class="db l pri" style="width:160px" id="nameNext" data-act="go" data-to="settings" ${S.name.trim() ? '' : 'disabled'}>다음</button></div>
     </div></div>`);
   const inp = q('#nameInput');
-  inp.addEventListener('input', ()=>{ S.name = inp.value; });
-  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') show('settings'); });
+  inp.addEventListener('input', ()=>{ S.name = inp.value; q('#nameNext').disabled = !inp.value.trim(); });   /* 이름을 적어야 넘어감 */
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter' && !e.isComposing && inp.value.trim()) show('settings'); });
   later(300, ()=> inp.focus());
 }
 /* 휴식 제안 설정 (팀 파일 3032:65282 · 온보딩 마지막) */
@@ -2697,7 +2699,10 @@ function markTab(){
   const subs = TABS[activeTab].subs;
   document.getElementById('subs').innerHTML = subs.map(([scr,l])=>`<button class="sub ${scr===current?'on':''}" data-sub="${scr}">${l}</button>`).join('');
 }
-function startTab(i, screen){ activeTab = i; restStartAt = 0; const keepLook = {ob:{...S.ob}, name:S.name, t:S.t.slice(), notify:{...S.notify}}; fresh(); if (i>0) Object.assign(S, keepLook); show(screen || TABS[i].start); }
+/* 탭을 바꿔도 꾸민 모습 · 이름과, 고른 하루 · 휴식 설정 · 할 일은 이어진다(위젯 크기나 대화 같은 그때그때의 상태는 새로 시작). '처음부터'는 설정까지 비운다 */
+function startTab(i, screen, hard){ activeTab = i; restStartAt = 0; const keepLook = {ob:{...S.ob}, name:S.name, t:S.t.slice(), notify:{...S.notify}};
+  const b0 = S.b, keepSet = !hard && i > 0 && b0 ? {day:b0.day, freq:b0.freq, long:b0.long, hideTime:b0.hideTime} : null, todo = !hard && i > 0 && S.todo ? S.todo.map(t => ({...t})) : null;
+  fresh(); if (i>0) Object.assign(S, keepLook); if (todo) S.todo = todo; if (keepSet) Object.assign(bInit(), keepSet); show(screen || TABS[i].start); }
 
 /* ═════════ 예전 화면이 기대는 것들 ═════════
    1차 UT용 코드(참여자 과제 창 · 진행자 도구 · 기록 · 관리자 화면 · 앱 모드)는 발표용에서 걷어 냈다.
@@ -2769,7 +2774,7 @@ document.addEventListener('click', e=>{
       utLog('submit', dl ? '결과물 제출 · 마감 블록 ' + mmss(UT.dlEl()) : '모든 업무 제출 · 업무 블록 ' + mmss(UT.el())); twRefresh(false);
       if (dl){ if (UT.did.breath && !UT.breathing) later(1500, () => utEnd('결과물 제출')); else { UT.endAfterBreath = true; if (!UT.did.breath) utBreath('제출 전에 아직 안 뜸'); } }   // 숨 고르기를 거친 뒤 끝난다
       break; }
-    case 'restart': startTab(activeTab); break;
+    case 'restart': startTab(activeTab, null, true); break;
     case 'go_workIdle': show('workIdle'); break;
     case 'replay': if (!q('#layer .rpcard')) q('#layer').innerHTML = `<div class="lcard rpcard" role="dialog" aria-label="다시 보기"><div class="say">방금 쉬었어요.<br>처음부터 다시 볼까요?</div><div class="row"><button class="db m outl" data-act="replayNo">닫기</button><button class="db m point" data-act="replayGo">다시 보기</button></div></div>`; break;
     case 'replayNo': q('#layer').innerHTML = ''; break;
