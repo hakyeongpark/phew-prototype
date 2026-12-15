@@ -1240,7 +1240,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .brest .lb{position:absolute;left:0;right:0;top:383px;text-align:center;font-size:18px;line-height:27px;font-weight:600;color:#A7ADB8}
 .brest .tm{position:absolute;left:0;right:0;top:418px;text-align:center;font-size:48px;line-height:65px;font-weight:700;font-variant-numeric:tabular-nums;transition:opacity .25s}
 .brest.hide .tm{opacity:0}
-.brest .snd{position:absolute;left:708px;top:503px;width:24px;height:24px;color:#fff}
+.brest .snd{position:absolute;left:708px;top:503px;width:24px;height:24px;color:#fff;background:none;border:0;padding:0;cursor:pointer}
 .brest .bar{position:absolute;left:470px;top:547px;width:501px;height:9px;border-radius:4px;background:#FFEDD8;overflow:hidden}
 .brest .bar i{display:block;height:100%;border-radius:4px;background:#FF8B24;width:0}
 .brest .opt{position:absolute;left:470px;top:598px;width:501px;height:84px;border-radius:12px;background:#222831;padding:12px 24px;text-align:left;display:block}
@@ -2607,11 +2607,13 @@ function bDoorClose(){ ['#bDim','#bDoor'].forEach(s => { const n = q(s); if (n) 
 /* ───────── 쉬는 중(화면을 재운 상태). 시연에서는 10분을 15초쯤으로 줄여 보여 줌 ───────── */
 function renderBRest(opts={}){
   const b = bInit(); const mins = opts.mins || b.restMin || 10; b.restMin = mins; if (b.hideTime == null) b.hideTime = false;
+  S.sound = S.sound !== false;   /* 빗소리는 기본으로 켜짐. 화면을 벗어나면 show()가 끔 */
   const total = mins*60, speed = total/BREST_DEMO;
-  html(`<div class="brest ${b.hideTime?'hide':''}" id="bRest"><img class="me" src="${BI('meditate')}" alt=""><div class="lb">쉬는 중</div><div class="tm" id="bTm"></div><span class="snd">${BIC.sound}</span>
+  html(`<div class="brest ${b.hideTime?'hide':''}" id="bRest"><img class="me" src="${BI('meditate')}" alt=""><div class="lb">쉬는 중</div><div class="tm" id="bTm"></div><button class="snd" id="snd" data-act="sound" aria-pressed="${S.sound}" aria-label="빗소리 켜고 끄기">${S.sound?SND_ON:SND_OFF}</button>
     <div class="bar"><i id="bBar"></i></div>
     <button class="opt" data-act="bHideTg"><b>쉬는 동안 시간 숨기기${bTg(b.hideTime,'bHideTg')}</b><small>쉬는 시간이 끝나면 워치로 알려드려요.</small></button>
     <button class="gob" data-act="bWorkGo">일하러 가기</button></div>`);
+  if (S.sound && !startNoise()){ S.sound = false; q('#snd').innerHTML = SND_OFF; }
   const t0 = opts.cont && b.restT0 ? b.restT0 : (b.restT0 = Date.now());   /* 쉬는 중 카드에서 넘어왔으면 그 시간에서 이어 감 */
   const tick = () => { const el = Math.min(total, (Date.now()-t0)/1000*speed), up = Math.floor(el); const tm = q('#bTm'); if (!tm) return; tm.textContent = Math.floor(up/60)+':'+String(up%60).padStart(2,'0');   /* 쉰 시간이 0:00부터 늘어남 */ q('#bBar').style.width = (el/total*100)+'%'; if (el >= total) show('bBack'); };
   tick(); every(200, tick);
