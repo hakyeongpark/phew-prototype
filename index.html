@@ -1273,6 +1273,9 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bdoor .sit{position:absolute;left:282px;top:123px;width:237px;height:237px;border-radius:50%;background:rgba(255,139,36,.08);animation:bfade .3s}
 .bdoor .sit::before{content:"";position:absolute;left:38px;top:38px;width:160px;height:160px;border-radius:50%;background:rgba(255,139,36,.2)}
 .bdoor .sit img{position:absolute;left:19px;top:0;width:198px;height:251px;object-fit:contain}
+.bdoor .lv{position:absolute;left:290px;top:104px;width:390px;height:262px;max-width:none}
+.bdoor .sit.out{animation:bfade .3s,lvOut .6s ease 1.5s forwards}@keyframes lvOut{to{opacity:0}}
+.bdoor.gone,.bdim.gone{opacity:0;transition:opacity .3s}
 .bdoor.end .sit{top:40px;animation:none}.bdoor.end h5{top:306px}
 #screen:has(#bDoor) #bWg{visibility:hidden}
 
@@ -2535,7 +2538,7 @@ function renderBW(mode, opts={}){
   else if (mode === 'sleep'){ if (!(opts.cont && b.restT0)) b.restT0 = Date.now();   /* 화면을 다시 밝혔을 땐 쉬던 시간에서 이어 감 */ b.ov = 'sleep'; bDraw();
     every(200, () => { const el = bRestEl(), tot = (b.restMin||10)*60, bar = q('#bRcBar'), t = q('#bRcT'); if (bar) bar.style.width = (el/tot*100)+'%'; if (t && !b.hideTime) t.textContent = bRestTxt(el); if (el >= tot) show('bBack'); }); }
   else if (mode === 'back'){ b.ov = 'back'; b.backSrc = mvSrc('back_intro'); bDraw();
-    later(2300, () => { const im = new Image(), go = () => { if (b.mode !== 'back') return; b.backSrc = im.src; bDraw(); }; im.src = mvSrc('back_motion'); im.decode().then(go, go); }); }
+    later(2650, () => { const im = new Image(), go = () => { if (b.mode !== 'back') return; b.backSrc = im.src; bDraw(); }; im.src = mvSrc('back_motion'); im.decode().then(go, go); }); }
   else if (mode === 'w1') hint('작은 나를 끌면 자리를 옮기고, 아래 아이콘을 누르면 위젯이 커져요', 4600);
 }
 function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
@@ -2619,7 +2622,7 @@ document.addEventListener('click', e => { if (Date.now()-BWC < 200){ e.stopPropa
 const brzEnd = () => { if (!BRZ) return; BRZ = null; document.body.classList.remove('brzing'); };
 document.addEventListener('pointerup', brzEnd); document.addEventListener('pointercancel', brzEnd);
 /* 위젯 1단계의 작은 나: 쉬는 중엔 누워서 자고, 긴 쉼 제안에서는 달리다 지친 뒤(tired_intro, 한 번) 숨을 몰아쉼(tired_motion, 반복) */
-const MV = {}; addEventListener('load', () => { mvLoad('tired_intro'); mvLoad('tired_motion'); mvLoad('back_intro'); mvLoad('back_motion'); });
+const MV = {}; addEventListener('load', () => { mvLoad('tired_intro'); mvLoad('tired_motion'); mvLoad('back_intro'); mvLoad('back_motion'); mvLoad('leave_motion'); });
 function mvLoad(n){ return MV[n] || (MV[n] = fetch(BI(n)).then(r => r.ok ? r.blob() : Promise.reject()).catch(() => { MV[n] = null; return null; }).then(v => { if (v) MV[n].blob = v; return v; })); }
 function mvSrc(n){ const m = MV[n]; return m && m.blob ? URL.createObjectURL(m.blob) : BI(n) + '?t=' + Date.now(); }   // 주소를 새로 만들어야 처음 장면부터 다시 재생됨
 function bChImg(){
@@ -2789,7 +2792,9 @@ function bDoor(mins){
     <button class="go" id="bDoorGo">${b.restMin}분 쉬기</button></div>`);
   const dr0 = q('#bDoorR'), goB = q('#bDoorGo'), box = q('#bDoor');
   dr0.addEventListener('input', () => { b.restMin = +dr0.value; const k = (b.restMin-1)/29; dr0.style.setProperty('--p', k*100+'%'); const o = q('#bDoorO'); o.textContent = b.restMin+'분'; o.style.left = `calc(9.5px + (100% - 19px) * ${k})`; goB.textContent = b.restMin+'분 쉬기'; });
-  const go = () => { const v = q('#bTask').value.trim(); if (v) S.nextTask = v; box.innerHTML = `<div class="sit"><img src="${BI('sit')}" alt="쉬러 가는 작은 나"></div>`; later(1100, () => show('bSleep')); };
+  const go = () => { const v = q('#bTask').value.trim(); if (v) S.nextTask = v; const im = new Image(); im.alt = '쉬러 가는 작은 나'; im.className = 'lv'; im.decoding = 'sync'; im.src = mvSrc('leave_motion');   // 앉아 있다 일어나 문을 열고 나감(5.4초, 한 번)
+    const run = () => { if (!box.isConnected) return; box.innerHTML = '<div class="sit out"></div>'; box.appendChild(im); later(5700, () => { box.classList.add('gone'); const d = q('#bDim'); if (d) d.classList.add('gone'); }); later(6000, () => show('bSleep')); };
+    goB.disabled = true; im.decode().then(run, () => { if (box.isConnected) box.innerHTML = `<div class="sit"><img src="${BI('sit')}" alt="쉬러 가는 작은 나"></div>`; later(1100, () => show('bSleep')); }); };
   goB.addEventListener('click', go);
   q('#bTask').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); go(); } });
 }
