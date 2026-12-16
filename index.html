@@ -1008,6 +1008,12 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .hb .say{position:absolute;left:497px;top:167px;width:200px;min-height:68px;border-radius:16px;background:rgba(255,255,255,.4);border:1px solid #F1F3F5;padding:12px 20px 12px 24px;font-size:14px;line-height:21px;display:flex;align-items:center}
 .hb h1{position:absolute;left:40px;top:386px;margin:0;font-size:24px;line-height:34px;font-weight:600}
 .hb .sub{position:absolute;left:40px;top:424px;margin:0;padding:0;height:auto;border:0;background:none;font-size:16px;line-height:24px;font-weight:400;color:#4C5561}
+.hb .me{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brc2{position:relative;width:288px;height:420px;transform-origin:50% 100%}.brc2>div{position:absolute;inset:0}
+.brc2 .pl{clip-path:inset(329px -60px -20px -60px)}.brc2 .pt{clip-path:inset(197px -60px 90px -60px);transform-origin:50% 330px;animation:brT 3.6s ease-in-out var(--bd,0s) infinite}.brc2 .ph{clip-path:inset(-60px -60px 222px -60px);animation:brH 3.6s ease-in-out var(--bd,0s) infinite}
+@keyframes brT{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.05)}}@keyframes brH{0%,100%{transform:translateY(0)}45%{transform:translateY(-6.6px)}}
+.brc2.sway{animation:brS 1.8s ease-in-out}
+@keyframes brS{0%,100%{transform:none}12%{transform:skewX(9deg) rotate(-2deg)}32%{transform:skewX(-9deg) rotate(2deg)}52%{transform:skewX(8deg) rotate(-2deg)}72%{transform:skewX(-6deg) rotate(1.5deg)}88%{transform:skewX(2deg)}}
 .hb .days{position:absolute;left:40px;top:472px;height:144px;display:flex;gap:16px;align-items:center}
 .hb .day{width:145px;height:124px;border-radius:20px;background:#fff;box-shadow:0 2px 12px rgba(33,41,48,.04);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:8px;transition:height .18s,filter .18s,box-shadow .18s}
 .hb .day img{height:72px;width:auto;transition:filter .18s}
@@ -1307,7 +1313,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .ncards{top:285px}
 .ncard{height:360px}
 .ncard img{left:0;top:102px;width:auto;height:258px}
-.hb.still,.hb.still *{animation:none!important}
+.hb.still,.hb.still *:not(.brc2,.brc2 *){animation:none!important}
 /* 위젯 크기 손잡이 · 다시 그릴 때 깜빡이지 않게 */
 .brz{position:absolute;z-index:7;width:32px;height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M3.5 3.5V6A22.5 22.5 0 0 0 26 28.5h2.5' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;opacity:0;transition:opacity .15s;cursor:nesw-resize;touch-action:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
 .brz::after{content:"";position:absolute;left:-16px;top:-8px;right:-8px;bottom:-16px}
@@ -1592,6 +1598,8 @@ const SHOE_TOP = {s_sneakers:[717,180,258,316,394], s_canvas:[717,185,259,316,39
 function legClip(){ const it = PARTS.shoes.items[S.ob.shoes], c = it && SHOE_TOP[it[1]]; if (!c) return '';
   const [T,l1,r1,l2,r2] = c, Y = T-70, d = 20, m = (r1+l2)/2;
   return 'clip-path:polygon(' + [[0,0],[576,0],[576,Y],[r2+d,Y],[r2,T],[r2,840],[l2,840],[l2,T],[Math.max(l2-d,m),Y],[Math.min(r1+d,m),Y],[r1,T],[r1,840],[l1,840],[l1,T],[l1-d,Y],[0,Y]].map(([x,y]) => (x/5.76).toFixed(2)+'% '+(y/8.4).toFixed(2)+'%').join(',') + ')'; }
+/* 숨 쉬는 작은 나: 같은 캐릭터를 다리 · 몸통 · 머리로 나눠 겹치고, 몸통은 골반에서부터 늘리고 머리는 그만큼 들어 올림(꾸민 모습 그대로) */
+function breathHTML(scale=1){ const c = charHTML(1), h = c.replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true"'); return `<div style="transform:scale(${scale});transform-origin:0 0;width:288px;height:420px"><div class="brc2" style="--bd:-${Math.round(performance.now()%3600)}ms"><div class="pl">${h}</div><div class="pt">${h}</div><div class="ph">${c}</div></div></div>`; }
 function charHTML(scale=1, extraStyle=''){
   // 아래에서 위로 쌓는 순서: 몸 → 신발 → 하의 → 상의 → 겉옷 → 눈 → 안경 → 머리 → 소품
   const L = ['assets/me2/base.svg'];   // 몸은 바탕이 비치도록 벡터 그림을 씀
@@ -1612,7 +1620,7 @@ const OB2 = n => 'assets/ob2/' + n + '.webp';
 ['sp1','sp2','sp3c','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); });
 /* 첫 화면이 뜬 뒤 한가할 때 나머지 그림을 미리 받아 풀어 둔다. 화면을 넘길 때 그림이 늦게 뜨거나 끊기지 않게 */
 addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
-  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk','walk_motion','sitclosed_motion','stretch_motion','lie_motion'].map(n => 'assets/b/' + n + '.webp')];
+  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk','walk_motion','sitclosed_motion','stretch_motion','lie_motion','sprint_motion'].map(n => 'assets/b/' + n + '.webp')];
   const next = () => { const u = list.shift(); if (!u) return; const im = new Image(); im.decoding = 'async'; im.src = u; const go = () => idle(next); (im.decode ? im.decode() : Promise.resolve()).then(go, go); };
   idle(next); }); ['h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.webp'; });
 const SPLASH = {
@@ -2415,11 +2423,11 @@ const BIC = {
 };
 /* 하루별 기본값. 말풍선(say)은 피그마 '프로토타입 수정사항 2차'(4601:93698)의 문구 그대로, 횟수 · 긴 휴식은 다섯 가지가 겹치지 않게 바쁜 날일수록 적게 권하도록 정한 것 */
 const BDAYS = [
-  {n:'전력질주하는 하루', img:'sprint', freq:'1번', long:false, say:'많이 바쁘구나! 중간중간 숨 돌릴 수 있게 도와줄게.', tip:'집중이 끊기지 않게 꺼두는 걸 추천해요'},
-  {n:'뛰어다니는 하루', img:'walk', freq:'2번', long:false, say:'오늘도 화이팅! 내가 옆에서 도와줄게.', tip:'오늘은 바쁜 날이니 꺼두는 걸 추천해요'},
+  {n:'전력질주하는 하루', img:'sprint', motion:'sprint_motion', freq:'1번', long:false, say:'많이 바쁘구나! 중간중간 숨 돌릴 수 있게 도와줄게.', tip:'집중이 끊기지 않게 꺼두는 걸 추천해요'},
+  {n:'뛰어다니는 하루', img:'walk', motion:'walk_motion', freq:'2번', long:false, say:'오늘도 화이팅! 내가 옆에서 도와줄게.', tip:'오늘은 바쁜 날이니 꺼두는 걸 추천해요'},
   {n:'바쁘게 걷는 하루', img:'stroll', freq:'3번', long:true, say:'적당히 바쁜 날이네. 틈 날 때마다 잠깐씩 쉬어가자.', tip:'틈이 날 때 한 번은 길게 쉬는 걸 추천해요'},
   {n:'천천히 걷는 하루', img:'slow', freq:'5번', long:true, say:'숨 돌릴 틈에 잘 쉴 수 있게 도와줄게.', tip:'여유가 있으니 켜두는 걸 추천해요'},
-  {n:'여유로운 하루', img:'sitclosed', freq:'필요할 때마다', long:true, say:'오늘은 스트레칭도 하고 잘 쉬면서 일해보자!', tip:'느긋하게 푹 쉬기 좋은 날이에요'},
+  {n:'여유로운 하루', img:'sitclosed', motion:'sitclosed_motion', freq:'필요할 때마다', long:true, say:'오늘은 스트레칭도 하고 잘 쉬면서 일해보자!', tip:'느긋하게 푹 쉬기 좋은 날이에요'},
 ];
 const BFREQ = ['1번','2번','3번','5번','필요할 때마다'];
 const BSHORT = {
@@ -2443,11 +2451,11 @@ function renderHomeB(still){   // still: 펼친 채로 값만 바꿀 때 — 다
   const fqTxt = b.freq === '필요할 때마다' ? '필요할 때마다 권해요' : `1시간에 ${b.freq} 권해요`;
   html(`<div class="hm3 hb ${d?'picked':''} ${still?'still':''}"><img class="win" src="${A('h2/window')}" alt="">
     <div class="dt">${homeDate()}</div>
-    <div class="me">${charHTML(230/420)}</div>
+    <div class="me" data-act="bSway">${breathHTML(230/420)}</div>
     <div class="nm">${bName()}</div>
     <div class="say">${d ? d.say : '좋아! 오늘도 잘 쉬고, 열심히 일하자!'}</div>
     <h1>오늘은 어떤 하루가 될 것 같나요?</h1><p class="sub">휴식을 권하는 횟수를 조정할게요</p>
-    <div class="days" role="radiogroup" aria-label="오늘은 어떤 하루">${BDAYS.map((x,i) => `<button class="day ${b.day===i?'on':''}" style="--tint:${BTINT[i]}" role="radio" aria-checked="${b.day===i}" data-act="bDay" data-v="${i}"><img src="${BI(x.img)}" alt=""><span>${x.n}</span></button>`).join('')}</div>
+    <div class="days" role="radiogroup" aria-label="오늘은 어떤 하루">${BDAYS.map((x,i) => `<button class="day ${b.day===i?'on':''}" style="--tint:${BTINT[i]}" role="radio" aria-checked="${b.day===i}" data-act="bDay" data-v="${i}"><img src="${BI(b.day===i && x.motion || x.img)}" alt=""><span>${x.n}</span></button>`).join('')}</div>
     ${!d ? `<div class="strip hintb">하루를 고르면 휴식을 얼마나 권할지 여기에 보여요</div>`
       : `<button class="strip sum" data-act="bSet" aria-expanded="false" aria-label="세부 설정 열기"><span class="chips"><span>${fqTxt}</span><span>${b.long ? '10분 이상의 휴식을 제안해요' : '긴 휴식은 제안하지 않아요'}</span></span><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M5 19.6V23h3.4l10-10-3.4-3.4-10 10Zm17.7-10.9a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-1.7 1.7 3.4 3.4 1.7-1.7Z"/></svg></button>`}
     ${d && b.open ? `<div class="panel">
@@ -2768,6 +2776,7 @@ function bAct(a, el){
   switch (a){
     case 'bDay': { const i = +v; if (b.day === i){ b.day = null; b.open = false; b.freq = '2번'; b.long = false; renderHomeB(); break; }   /* 고른 카드를 한 번 더 누르면 선택이 풀리고 기본값으로 돌아감 */
       b.day = i; b.freq = BDAYS[i].freq; b.long = BDAYS[i].long; renderHomeB(b.open); break; }
+    case 'bSway': { const m = q('.hb .me .brc2'); if (m){ m.classList.remove('sway'); void m.offsetWidth; m.classList.add('sway'); } break; }   /* 이스터 에그: 작은 나를 누르면 좌우로 흔듦 */
     case 'bSet': b.open = !b.open; renderHomeB(); break;
     case 'bFreq': b.freq = v; renderHomeB(true); break;
     case 'bLongTg': b.long = !b.long; renderHomeB(true); break;
