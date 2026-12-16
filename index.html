@@ -1056,6 +1056,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bwg.s1 .glass::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 90% 105%,rgba(255,150,60,.55),transparent 62%)}
 .bwg.s1:hover .glass{background:rgba(255,255,255,.2)}
 .bwg.s1 .ch{position:absolute;left:37px;top:0;width:126px;height:201px;object-fit:contain;pointer-events:none;animation:bbob 3.2s ease-in-out infinite}
+.bwg.s1.normal .ch{animation:none}   /* 달리는 그림(walk_motion)이 스스로 움직임 */
 .bwg.s1.tired .glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .bwg.s1.tired .glass::after{background:radial-gradient(70% 60% at 80% 80%,rgba(255,150,60,.5),transparent 70%)}
 .bwg.s1.tired .ch{left:9px;top:3px;width:174px;height:192px;animation-duration:4.6s}
@@ -1216,8 +1217,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bsr .clip img{position:absolute;left:8px;top:33px;width:144px;height:192px;object-fit:contain;object-position:top}
 .bsr.eyes .clip img{left:29px;top:23px;width:101px;height:134px;transform:scaleX(-1)}
 .bsr.eyes .ring,.bsr.stretch .ring{display:none}
-.bsr.stretch .clip{overflow:visible}.bsr.stretch .clip img{left:30px;top:22px;width:100px;height:135px;animation:bstr 3s ease-in-out infinite}
-@keyframes bstr{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-5px) scaleY(1.03)}}
+.bsr.stretch .clip{overflow:visible}.bsr.stretch .clip img{left:24px;top:22px;width:112px;height:127px}   /* 움직이는 그림(stretch_motion)이라 CSS 움직임은 뺌 */
 .bsr .say{position:absolute;left:0;bottom:0;width:240px;height:78px;border-radius:9999px;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
 .bsr .say b{font-size:16px;line-height:23px;font-weight:600}.bsr .say small{font-size:14px;line-height:21px;opacity:.8;margin-top:2px}
 /* 문 모달 */
@@ -1609,7 +1609,7 @@ const OB2 = n => 'assets/ob2/' + n + '.webp';
 ['sp1','sp2','sp3c','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); });
 /* 첫 화면이 뜬 뒤 한가할 때 나머지 그림을 미리 받아 풀어 둔다. 화면을 넘길 때 그림이 늦게 뜨거나 끊기지 않게 */
 addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
-  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk'].map(n => 'assets/b/' + n + '.webp')];
+  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk','walk_motion','sitclosed_motion','stretch_motion'].map(n => 'assets/b/' + n + '.webp')];
   const next = () => { const u = list.shift(); if (!u) return; const im = new Image(); im.decoding = 'async'; im.src = u; const go = () => idle(next); (im.decode ? im.decode() : Promise.resolve()).then(go, go); };
   idle(next); }); ['h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.webp'; });
 const SPLASH = {
@@ -2421,8 +2421,8 @@ const BDAYS = [
 const BFREQ = ['1번','2번','3번','5번','필요할 때마다'];
 const BSHORT = {
   breath:{name:'심호흡하기', secs:30, img:'pray', say:'화면을 따라서 심호흡해봐!'},
-  eyes:{name:'눈 감기', secs:20, img:'sitclosed', say:'같이 눈 감아보자!'},
-  stretch:{name:'기지개', secs:20, img:'stretch', say:'쭉~ 같이 기지개 피자!'},
+  eyes:{name:'눈 감기', secs:20, img:'sitclosed', motion:'sitclosed_motion', say:'같이 눈 감아보자!'},
+  stretch:{name:'기지개', secs:20, img:'stretch', motion:'stretch_motion', say:'쭉~ 같이 기지개 피자!'},
 };
 const BST = {todo:'시작 전', doing:'진행 중', done:'완료'};
 function bInit(){
@@ -2559,7 +2559,7 @@ function bWidgetHTML(){
   const b = S.b;
   if (b.hidden || b.ov === 'chat' || b.short) return '';   // 짧은 쉼 중에는 위젯이 뜨지 않음(작은 나가 오른쪽 아래로 내려와 있음)
   const tap = b.ov === 'typing' || !b.ov && (b.mode === 'sleep' || b.sug && b.chat.length);   // 누를 게 있을 때만: 말을 거는 중, 쉬는 중, 나눈 대화가 있을 때
-  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}${b.mode === 'sleep' && !b.ov ? ' again' : ''}${b.ov === 'typing' ? ' typ' : ''}${tap ? ' tap' : ''}" id="bwg"${tap ? ' data-act="bwOpen" role="button" tabindex="0"' : ''} aria-label="작은 나 위젯" style="--ik:${b.ov ? 1 : (b.ik||1)}"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk')}" alt="">
+  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}${b.mode === 'sleep' && !b.ov ? ' again' : ''}${b.ov === 'typing' ? ' typ' : ''}${tap ? ' tap' : ''}" id="bwg"${tap ? ' data-act="bwOpen" role="button" tabindex="0"' : ''} aria-label="작은 나 위젯" style="--ik:${b.ov ? 1 : (b.ik||1)}"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk_motion')}" alt="">
       ${b.ov==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : ''}
       <button class="bx x" data-act="bwHide" aria-label="위젯 숨기기">${BIC.x}</button></div>${b.ov ? '' : `<i class="brz r1" title="끌어서 크기 바꾸기" style="right:${3+200*(b.ik||1)}px;top:${200*(b.ik||1)-10}px"></i>${bSz(1).replace('class="bsz z1"', `class="bsz z1" style="${bZ1()}"`)}`}`;
   if (b.stage === 2){
@@ -2677,7 +2677,7 @@ function bShort(kind){
   const b = S.b, k = BSHORT[kind], host = q('#bSr'); if (!host || !k) return;
   b.short = kind; b.stage = 1; b.ov = null; b.dd = null; bDraw();
   host.innerHTML = `<div class="bsr ${kind}" id="bsr" title="더블 클릭해서 끄기"><div class="top"><span class="dots">${'<i></i>'.repeat(5)}</span><span class="left" id="bLeft">0초</span></div>
-    <div class="ring"></div><div class="clip"><img src="${BI(k.img)}" alt=""></div><div class="say"><b>${k.say}</b><small>더블 클릭해서 끄기</small></div></div>`;
+    <div class="ring"></div><div class="clip"><img src="${BI(k.motion || k.img)}" alt=""></div><div class="say"><b>${k.say}</b><small>더블 클릭해서 끄기</small></div></div>`;
   const fx = kind === 'stretch' ? [[260,8,197,.7,0],[470,6,150,.55,.35],[690,10,220,.8,.15],[910,6,174,.55,.5],[1120,8,139,.6,.25]].map(([x,w,h,a,d]) => `<i style="left:${x}px;width:${w}px;height:${h}px;--a:${a};animation-delay:${d}s;animation-fill-mode:backwards"></i>`).join('') : '';   /* 기지개: 위로 올라가는 빛 */
   $mb.querySelectorAll('.mbfx').forEach(n => n.remove()); $mb.insertAdjacentHTML('beforeend', '<div class="mbfx"><div class="bfx"></div></div>');
   [q('#bVig'), $mb.querySelector('.bfx')].forEach(n => { n.className = 'bfx '+kind; n.innerHTML = fx; n.offsetWidth; n.classList.add('on'); });
