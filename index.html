@@ -1302,7 +1302,12 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .sp2 .spg.bl{mix-blend-mode:darken}   /* 첫 화면 그림은 바탕이 칠해져 있어 위쪽 빛 번짐이 비치게 겹침 */
 /* 스플래시 3 (4152:13887): 기지개 켜는 작은 나 + 말풍선 */
 .sp2 .sp3g{position:absolute;left:168px;top:62px;width:305px;height:241px}
-.sp2 .sp3g img{position:absolute;left:66.4px;top:0;width:173.5px;height:171.5px}
+.sp2 .sp3g img{position:absolute;left:38.1px;top:5.5px;width:230px;max-width:none;height:171.5px}
+.sp2 .sp2m{position:absolute;left:220px;top:44px;width:210px;height:280px}
+.sp2 .sp1r{position:absolute;left:0;top:75px;width:640px;height:249.5px;mix-blend-mode:darken}
+.sp1r .one{position:absolute;top:0;height:249.5px;overflow:hidden}.sp1r .one>div{position:absolute;inset:0}.sp1r .one img{position:absolute;left:var(--l);top:10px;width:640px;max-width:none;height:239.5px}
+.sp1r .pl{clip-path:inset(199px 0 0 0)}.sp1r .pt{clip-path:inset(131px 0 49.500px 0);transform-origin:50% 200px;animation:spT var(--d) ease-in-out var(--s) infinite}.sp1r .ph{clip-path:inset(0 0 117.500px 0);animation:spH var(--d) ease-in-out var(--s) infinite}
+@keyframes spT{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.055)}}@keyframes spH{0%,100%{transform:translateY(0)}45%{transform:translateY(-3.8px)}}
 .sp2 .sp3g .sb{position:absolute;left:0;top:171.5px;width:305px;height:69.7px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20.33px;line-height:1.45;font-weight:600;color:#323A44}
 .ost2 .otabs{display:flex;align-items:flex-start;gap:24px}
 .ost2 button{margin:0;border:0;border-radius:0;background:none;font-family:inherit;white-space:nowrap;cursor:pointer}
@@ -1654,7 +1659,7 @@ function homeAvatar(size, profile=false){
 const OB = n => 'assets/ob/' + n + '.webp';
 /* 처음 넘길 때 빈 화면이 잠깐 보이지 않도록 미리 받아 둠 */
 const OB2 = n => 'assets/ob2/' + n + '.webp';
-['sp1','sp2','sp3c','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); });
+['sp1','sp2_motion','sp3_motion','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); });
 /* 첫 화면이 뜬 뒤 한가할 때 나머지 그림을 미리 받아 풀어 둔다. 화면을 넘길 때 그림이 늦게 뜨거나 끊기지 않게 */
 addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
   const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk','walk_motion','sitclosed_motion','stretch_motion','lie_motion','sprint_motion','stroll_motion','slow_motion'].map(n => 'assets/b/' + n + '.webp')];
@@ -1666,12 +1671,15 @@ const SPLASH = {
   3:'일하는 내 곁을 지켜주고,<br>휴식이 필요할 때는 조심스럽게 제안해요.',
   4:'일만 하느라 지쳐버린 나,<br>오늘부터는 일뿐만 아니라<br>나의 내면까지 소중히 대해보세요.',
 };
+/* 첫 화면의 다섯 명: 한 장짜리 그림을 사람마다 세로로 나누고, 각자 다른 빠르기로 숨 쉼. [왼쪽, 오른쪽, 한 번 숨 쉬는 시간(초), 시작 시점] */
+const SP1 = [[0,103,3.4,.6],[103,247,4.3,2.9],[247,395,3,1.4],[395,540,3.8,.2],[540,640,4.7,3.3]];
+function sp1HTML(){ const im = `<img src="${OB2('sp1')}" alt="">`; return `<div class="sp1r fadein">${SP1.map(([l,r,d,s]) => `<div class="one" style="left:${l}px;width:${r-l}px;--l:${-l}px;--d:${d}s;--s:${-s}s"><div class="pl">${im}</div><div class="pt">${im}</div><div class="ph">${im}</div></div>`).join('')}</div>`; }
 function renderSplash(n){
   const btns = n===1 ? `<button class="db l sec" style="width:130px" data-act="splash" data-n="2">다음으로</button>`
     : n<4 ? `<button class="db l quat" data-act="splash" data-n="${n-1}">이전</button><button class="db l sec" data-act="splash" data-n="${n+1}">다음으로</button>`
     : `<button class="db l point" style="width:320px" data-act="go" data-to="obPhoto">시작하기</button>`;
   html(`<div class="sp2">
-    <div class="spbg"></div>${n===3 ? `<div class="sp3g fadein"><img src="${OB2('sp3c')}" alt=""><div class="sb">기지개 켜자</div></div>` : `<img class="spg fadein${n===1?' bl':''}" style="top:${{1:85,2:44,4:46}[n]}px" src="${OB2('sp'+n)}" alt="">`}
+    <div class="spbg"></div>${n===1 ? sp1HTML() : n===2 ? `<img class="sp2m fadein" src="${OB2('sp2_motion')}" alt="">` : n===3 ? `<div class="sp3g fadein"><img src="${OB2('sp3_motion')}" alt=""><div class="sb">기지개 켜자</div></div>` : `<img class="spg fadein" style="top:46px" src="${OB2('sp4')}" alt="">`}
     ${n<4?`<div class="pg">${[1,2,3].map(i=>`<i class="${i===n?'on':''}" data-act="splash" data-n="${i}" role="button" aria-label="${i}번째 화면"></i>`).join('')}</div>`:''}
     <h2 class="sp-t" style="top:${n<4?404:366}px">${SPLASH[n]}</h2>
     <div class="sp-b">${btns}</div></div>`);
