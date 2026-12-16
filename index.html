@@ -2504,13 +2504,13 @@ document.addEventListener('pointermove', e => { if (!BRZ) return; const d = ((BR
     I.wg.style.setProperty('--ik', b.ik); I.h.style.right = (3+200*b.ik)+'px'; I.h.style.top = (200*b.ik-10)+'px'; return; }
   if (Math.abs(d) < 34 || Date.now() < BMT) return; const up = d > 0;
   /* 채팅은 작게 ↔ 크게만 오감. 캐릭터 ↔ 위젯 단계는 손잡이로 바뀌지 않음 */
-  const ok = b.stage === 1 ? (b.ov === 'chat' && up) : b.stage === 2 ? (b.tab === 'me' ? (!up && b.chat.length > 0) : up) : !up;
+  const ok = b.stage === 1 ? (b.ov === 'chat' && up) : b.stage === 2 && b.tab === 'me' && !up && b.chat.length > 0;   /* 2 · 3단계 크기는 크기 탭으로만 바뀜 */
   if (ok && bMorph(() => bStep(up))) BRZ.moved = true; BRZ.x = e.clientX; BRZ.y = e.clientY; });
 const brzEnd = () => { if (!BRZ) return; BRZ = null; document.body.classList.remove('brzing'); };
 document.addEventListener('pointerup', brzEnd); document.addEventListener('pointercancel', brzEnd);
 function bWidgetHTML(){
   const b = S.b;
-  if (b.hidden || b.ov === 'chat') return '';
+  if (b.hidden || b.ov === 'chat' || b.short) return '';   // 짧은 쉼 중에는 위젯이 뜨지 않음(작은 나가 오른쪽 아래로 내려와 있음)
   if (b.stage === 1) return `<div class="bwg s1 ${b.mood}${b.mode === 'sleep' && !b.ov ? ' again' : ''}" id="bwg" data-act="bwOpen" role="button" tabindex="0" aria-label="작은 나 위젯" style="--ik:${b.ov ? 1 : (b.ik||1)}"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk')}" alt="">
       ${b.ov==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : ''}
       <button class="bx x" data-act="bwHide" aria-label="위젯 숨기기">${BIC.x}</button></div>${b.ov ? '' : `<i class="brz r1" title="끌어서 크기 바꾸기" style="right:${3+200*(b.ik||1)}px;top:${200*(b.ik||1)-10}px"></i>`}`;
@@ -2530,7 +2530,7 @@ function bWidgetHTML(){
     else main = `<div class="bhd"><h3>오늘의 트래킹</h3><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>
       <div class="bsumc"><img src="${BI('walk')}" alt=""><b>건강한 달리기</b><dl><div><dt>작업중</dt><dd>52분째</dd></div><div><dt>마지막 쉼</dt><dd>36분 전</dd></div></dl></div>
       <div class="bflh">최근 흐름<span>더보기${BIC.right}</span></div>${bFlow().map(([ic,t,s,v]) => `<div class="bfl">${ic}<div><b>${t}</b><small>${s}</small></div><em>${v}</em></div>`).join('')}`;
-    return `<div class="bwg s2" id="bwg"><nav class="bside" aria-label="위젯 메뉴">${tabs.map(([k,l,ic]) => `<button class="${b.tab===k?'on':''}" data-act="bwTab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}<button class="end" data-act="bwEnd"><span>${BIC.power}</span>일과 끝</button></nav><div class="bmain ${b.tab==='me'?'mechat':''}">${main}</div></div>${bRz(2)}${bSz(2)}`;
+    return `<div class="bwg s2" id="bwg"><nav class="bside" aria-label="위젯 메뉴">${tabs.map(([k,l,ic]) => `<button class="${b.tab===k?'on':''}" data-act="bwTab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}<button class="end" data-act="bwEnd"><span>${BIC.power}</span>일과 끝</button></nav><div class="bmain ${b.tab==='me'?'mechat':''}">${main}</div></div>${b.tab==='me' ? bRz(2) : ''}${bSz(2)}`;
   }
   const last = b.chat.length ? b.chat[b.chat.length-1][1] : '';
   return `<div class="bwg s3" id="bwg"><div class="b3l">
@@ -2540,7 +2540,7 @@ function bWidgetHTML(){
     </div><div class="b3r">
       <section class="bacc ${b.acc==='chat'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="chat" aria-expanded="${b.acc==='chat'}"><div><h3>작은 나와 채팅</h3>${b.acc!=='chat' && last ? `<small><span>${esc(last.split('\n')[0])}</span><i>방금</i><em>1</em></small>` : ''}</div>${b.acc==='chat'?BIC.down:BIC.up}</button>${b.acc==='chat' ? `<div class="body">${bChatHTML()}</div>` : ''}</section>
       <section class="bacc ${b.acc==='todo'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="todo" aria-expanded="${b.acc==='todo'}"><h3>오늘의 할 일</h3>${b.acc==='todo'?BIC.down:BIC.up}</button>${b.acc==='todo' ? `<div class="body"><div class="tl">${bTasks('t3')}</div></div><div class="btools"><button data-act="bwAdd" aria-label="할 일 추가">${BIC.plus}</button><button class="${b.del?'on':''}" data-act="bwTrash" aria-pressed="${!!b.del}" aria-label="할 일 지우기">${BIC.trash}</button></div>` : ''}</section>
-    </div></div>${bRz(3)}${bSz(3)}`;
+    </div></div>${bSz(3)}`;
 }
 /* 쉬는 시간: 문으로 보낸 순간부터 흐르고, 화면을 가려도 이어진다. 시연에서는 전체를 20초쯤으로 줄여 보여 줌 */
 const BREST_DEMO = 20;
@@ -2621,7 +2621,7 @@ function bShort(kind){
   q('#bsr').addEventListener('dblclick', () => bShortEnd(false));
 }
 function bShortEnd(done){
-  const b = S.b, el = q('#bsr'); if (!el) return; clearInterval(b.shortT); b.short = null;
+  const b = S.b, el = q('#bsr'); if (!el) return; clearInterval(b.shortT); b.short = null; bDraw();
   el.classList.add('out'); q('#bVig').classList.remove('on'); setTimeout(() => { if (el.parentNode) el.remove(); }, 420);
   if (done) hint('휴식이 끝났어요', 1800);
 }
