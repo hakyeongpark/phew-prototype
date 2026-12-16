@@ -1056,6 +1056,8 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bwg.s1 .glass::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 90% 105%,rgba(255,150,60,.55),transparent 62%)}
 .bwg.s1:hover .glass{background:rgba(255,255,255,.2)}
 .bwg.s1 .ch{position:absolute;left:37px;top:0;width:126px;height:201px;object-fit:contain;pointer-events:none;animation:bbob 3.2s ease-in-out infinite}
+.bwg.s1 .ch.mv{left:0;top:-20px;width:200px;height:220px;animation:none}   /* 지치는 움직임: 머리가 들릴 자리로 위 20 여유 */
+.bwg.s1 .ch.lie{left:-25px;top:12px;width:250px;max-width:none;height:152px;animation:none}   /* 쉬는 중: 카드 윗변에 누움 */
 .bwg.s1.normal .ch{animation:none}   /* 달리는 그림(walk_motion)이 스스로 움직임 */
 .bwg.s1.tired .glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .bwg.s1.tired .glass::after{background:radial-gradient(70% 60% at 80% 80%,rgba(255,150,60,.5),transparent 70%)}
@@ -1609,7 +1611,7 @@ const OB2 = n => 'assets/ob2/' + n + '.webp';
 ['sp1','sp2','sp3c','sp4','gen'].forEach(n => { const im = new Image(); im.src = OB2(n); });
 /* 첫 화면이 뜬 뒤 한가할 때 나머지 그림을 미리 받아 풀어 둔다. 화면을 넘길 때 그림이 늦게 뜨거나 끊기지 않게 */
 addEventListener('load', () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 600));
-  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk','walk_motion','sitclosed_motion','stretch_motion'].map(n => 'assets/b/' + n + '.webp')];
+  const list = ['assets/work_bg.webp', ...['walk','tired','pray','stroll','slow','sprint','sitclosed','sit','stretch','bend','sigh','diary','door','leave','meditate','tiredwalk','walk_motion','sitclosed_motion','stretch_motion','lie_motion'].map(n => 'assets/b/' + n + '.webp')];
   const next = () => { const u = list.shift(); if (!u) return; const im = new Image(); im.decoding = 'async'; im.src = u; const go = () => idle(next); (im.decode ? im.decode() : Promise.resolve()).then(go, go); };
   idle(next); }); ['h_center','h_wavy','e_calm','g_round','t_tee','p_chinos','s_sneakers'].forEach(n => { const im = new Image(); im.src = 'assets/me2/'+n+'.webp'; });
 const SPLASH = {
@@ -2464,11 +2466,16 @@ function renderHomeB(still){   // still: 펼친 채로 값만 바꿀 때 — 다
 function renderBW(mode, opts={}){
   const b = bInit(); b.mode = mode; b.ov = null; b.short = null; b.dd = null; b.chips = false; b.del = false;
   if (!opts.keep){ b.stage = mode === 'w2' ? 2 : mode === 'w3' ? 3 : 1; b.mood = 'normal'; b.hidden = false; }
+  b.intro = mode === 'long' && b.stage === 1 && b.mood !== 'tired' ? mvSrc('tired_intro') : null; b.tiredSrc = null;
   if (b.stage === 3) bSeedChat();
   html(`<div class="bw"><div class="bfx" id="bVig"></div><div id="bSr"></div><div id="bWg"></div><div id="bOv"></div><div id="bTop"></div></div>`);
   bDraw();
   if (mode === 'breath' || mode === 'eyes' || mode === 'stretch') later(1400, () => bShort(mode));
-  else if (mode === 'long'){ later(1500, () => { b.mood = 'tired'; bDraw(); }); later(3200, () => { if (b.stage === 1 && !b.ov) bMorph(() => { b.ov = 'typing'; bDraw(); return true; }); }); later(5200, () => { if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } }); }
+  else if (mode === 'long'){   /* 3.8초: 달리기 → 멈춤 → 지침. 그 뒤로는 숨만 몰아쉼 */
+    later(2300, () => { b.mood = 'tired'; bDraw(); });
+    later(3850, () => { const im = new Image(), go = () => { if (b.mode !== 'long') return; b.intro = null; b.tiredSrc = im.src; bDraw(); }; im.src = mvSrc('tired_motion'); im.decode().then(go, go); });
+    later(6000, () => { if (b.stage === 1 && !b.ov) bMorph(() => { b.ov = 'typing'; bDraw(); return true; }); });
+    later(8000, () => { if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } }); }
   else if (mode === 'door') bDoor(10);
   else if (mode === 'sleep'){ if (!(opts.cont && b.restT0)) b.restT0 = Date.now();   /* 화면을 다시 밝혔을 땐 쉬던 시간에서 이어 감 */ b.ov = 'sleep'; bDraw();
     every(200, () => { const el = bRestEl(), tot = (b.restMin||10)*60, bar = q('#bRcBar'), t = q('#bRcT'); if (bar) bar.style.width = (el/tot*100)+'%'; if (t && !b.hideTime) t.textContent = bRestTxt(el); if (el >= tot) show('bBack'); }); }
@@ -2555,11 +2562,22 @@ document.addEventListener('pointerup', bwdEnd); document.addEventListener('point
 document.addEventListener('click', e => { if (Date.now()-BWC < 200){ e.stopPropagation(); e.preventDefault(); } BWC = 0; }, true);
 const brzEnd = () => { if (!BRZ) return; BRZ = null; document.body.classList.remove('brzing'); };
 document.addEventListener('pointerup', brzEnd); document.addEventListener('pointercancel', brzEnd);
+/* 위젯 1단계의 작은 나: 쉬는 중엔 누워서 자고, 긴 쉼 제안에서는 달리다 지친 뒤(tired_intro, 한 번) 숨을 몰아쉼(tired_motion, 반복) */
+const MV = {}; addEventListener('load', () => { mvLoad('tired_intro'); mvLoad('tired_motion'); });
+function mvLoad(n){ return MV[n] || (MV[n] = fetch(BI(n)).then(r => r.ok ? r.blob() : Promise.reject()).catch(() => { MV[n] = null; return null; }).then(v => { if (v) MV[n].blob = v; return v; })); }
+function mvSrc(n){ const m = MV[n]; return m && m.blob ? URL.createObjectURL(m.blob) : BI(n) + '?t=' + Date.now(); }   // 주소를 새로 만들어야 처음 장면부터 다시 재생됨
+function bChImg(){
+  const b = S.b;
+  if (b.mode === 'sleep') return `<img class="ch lie" src="${BI('lie_motion')}" data-mv="lie" alt="">`;
+  if (b.intro) return `<img class="ch mv" src="${b.intro}" data-mv="intro" decoding="sync" alt="">`;
+  if (b.mood === 'tired') return `<img class="ch mv" src="${b.tiredSrc || BI('tired_motion')}" data-mv="tired" decoding="sync" alt="">`;
+  return `<img class="ch" src="${BI('walk_motion')}" data-mv="walk" alt="">`;
+}
 function bWidgetHTML(){
   const b = S.b;
   if (b.hidden || b.ov === 'chat' || b.short) return '';   // 짧은 쉼 중에는 위젯이 뜨지 않음(작은 나가 오른쪽 아래로 내려와 있음)
   const tap = b.ov === 'typing' || !b.ov && (b.mode === 'sleep' || b.sug && b.chat.length);   // 누를 게 있을 때만: 말을 거는 중, 쉬는 중, 나눈 대화가 있을 때
-  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}${b.mode === 'sleep' && !b.ov ? ' again' : ''}${b.ov === 'typing' ? ' typ' : ''}${tap ? ' tap' : ''}" id="bwg"${tap ? ' data-act="bwOpen" role="button" tabindex="0"' : ''} aria-label="작은 나 위젯" style="--ik:${b.ov ? 1 : (b.ik||1)}"><div class="glass"></div><img class="ch" src="${BI(b.mood==='tired'?'tired':'walk_motion')}" alt="">
+  if (b.stage === 1) return `<div class="bwg s1 ${b.mood}${b.mode === 'sleep' && !b.ov ? ' again' : ''}${b.ov === 'typing' ? ' typ' : ''}${tap ? ' tap' : ''}" id="bwg"${tap ? ' data-act="bwOpen" role="button" tabindex="0"' : ''} aria-label="작은 나 위젯" style="--ik:${b.ov ? 1 : (b.ik||1)}"><div class="glass"></div>${bChImg()}
       ${b.ov==='typing' ? '<div class="tdots"><i></i><i></i><i></i></div>' : ''}
       <button class="bx x" data-act="bwHide" aria-label="위젯 숨기기">${BIC.x}</button></div>${b.ov ? '' : `<i class="brz r1" title="끌어서 크기 바꾸기" style="right:${3+200*(b.ik||1)}px;top:${200*(b.ik||1)-10}px"></i>${bSz(1).replace('class="bsz z1"', `class="bsz z1" style="${bZ1()}"`)}`}`;
   if (b.stage === 2){
@@ -2621,7 +2639,9 @@ function bDraw(){
   const key = b.hidden ? 'h' : String(b.stage), ov = q('#bOv'), okey = String(b.ov);
   wg.classList.toggle('still', wg.dataset.k === key); wg.dataset.k = key;
   ov.classList.toggle('still', ov.dataset.k === okey); ov.dataset.k = okey;
+  const keep = wg.querySelector('.ch[data-mv]');
   wg.innerHTML = bWidgetHTML(); ov.innerHTML = bOvHTML();
+  const ch = wg.querySelector('.ch[data-mv]'); if (keep && ch && keep.dataset.mv === ch.dataset.mv && keep.src === ch.src) ch.replaceWith(keep);   // 다시 그려도 움직임이 처음으로 돌아가지 않게
   const mnu = q('#bWg .btask .bmenu'), box = mnu && mnu.closest('.tl, .bmain'); if (box && mnu.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom - 4) mnu.classList.add('up');
   bPlace(); bEditWire();
   $mbSlot.hidden = false; $mbSlot.classList.remove('resting');   // 메뉴 막대의 작은 나: 평소엔 달리고, 지치면 빨갛게 누움(원래 아이콘). 누르면 위젯을 숨기고 다시 엶
