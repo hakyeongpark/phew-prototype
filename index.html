@@ -1058,6 +1058,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bwg.s1 .ch{position:absolute;left:37px;top:0;width:126px;height:201px;object-fit:contain;pointer-events:none;animation:bbob 3.2s ease-in-out infinite}
 .bwg.s1 .ch.mv,.bwg.s1.tired .ch.mv{left:0;top:-20px;width:200px;height:220px;animation:none}   /* 지치는 움직임: 머리가 들릴 자리로 위 20 여유 */
 .bwg.s1 .ch.lie{left:-25px;top:12px;width:250px;max-width:none;height:152px;animation:none}   /* 쉬는 중: 카드 윗변에 누움 */
+.bwg.s1 .ch.dr,.bwg.s1.tired .ch.dr{left:0;top:-18px;width:200px;height:175px;animation:none}   /* 돌아오기: 카드 윗변에 선 문 */
 .bwg.s1.normal .ch{animation:none}   /* 달리는 그림(walk_motion)이 스스로 움직임 */
 .bwg.s1.tired .glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .bwg.s1.tired .glass::after{background:radial-gradient(70% 60% at 80% 80%,rgba(255,150,60,.5),transparent 70%)}
@@ -2479,7 +2480,8 @@ function renderBW(mode, opts={}){
   else if (mode === 'door') bDoor(10);
   else if (mode === 'sleep'){ if (!(opts.cont && b.restT0)) b.restT0 = Date.now();   /* 화면을 다시 밝혔을 땐 쉬던 시간에서 이어 감 */ b.ov = 'sleep'; bDraw();
     every(200, () => { const el = bRestEl(), tot = (b.restMin||10)*60, bar = q('#bRcBar'), t = q('#bRcT'); if (bar) bar.style.width = (el/tot*100)+'%'; if (t && !b.hideTime) t.textContent = bRestTxt(el); if (el >= tot) show('bBack'); }); }
-  else if (mode === 'back'){ b.ov = 'back'; bDraw(); }
+  else if (mode === 'back'){ b.ov = 'back'; b.backSrc = mvSrc('back_intro'); bDraw();
+    later(2300, () => { const im = new Image(), go = () => { if (b.mode !== 'back') return; b.backSrc = im.src; bDraw(); }; im.src = mvSrc('back_motion'); im.decode().then(go, go); }); }
   else if (mode === 'w1') hint('작은 나를 끌면 자리를 옮기고, 아래 아이콘을 누르면 위젯이 커져요', 4600);
 }
 function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
@@ -2563,12 +2565,13 @@ document.addEventListener('click', e => { if (Date.now()-BWC < 200){ e.stopPropa
 const brzEnd = () => { if (!BRZ) return; BRZ = null; document.body.classList.remove('brzing'); };
 document.addEventListener('pointerup', brzEnd); document.addEventListener('pointercancel', brzEnd);
 /* 위젯 1단계의 작은 나: 쉬는 중엔 누워서 자고, 긴 쉼 제안에서는 달리다 지친 뒤(tired_intro, 한 번) 숨을 몰아쉼(tired_motion, 반복) */
-const MV = {}; addEventListener('load', () => { mvLoad('tired_intro'); mvLoad('tired_motion'); });
+const MV = {}; addEventListener('load', () => { mvLoad('tired_intro'); mvLoad('tired_motion'); mvLoad('back_intro'); mvLoad('back_motion'); });
 function mvLoad(n){ return MV[n] || (MV[n] = fetch(BI(n)).then(r => r.ok ? r.blob() : Promise.reject()).catch(() => { MV[n] = null; return null; }).then(v => { if (v) MV[n].blob = v; return v; })); }
 function mvSrc(n){ const m = MV[n]; return m && m.blob ? URL.createObjectURL(m.blob) : BI(n) + '?t=' + Date.now(); }   // 주소를 새로 만들어야 처음 장면부터 다시 재생됨
 function bChImg(){
   const b = S.b;
   if (b.mode === 'sleep') return `<img class="ch lie" src="${BI('lie_motion')}" data-mv="lie" alt="">`;
+  if (b.mode === 'back' && (b.ov === 'back' || b.ov === 'more')) return `<img class="ch dr" src="${b.backSrc || BI('back_motion')}" data-mv="back" decoding="sync" alt="">`;   // 쉬는 시간이 끝남: 문을 열고 나와(back_intro, 한 번) 손잡이를 잡고 서 있음(back_motion, 반복)
   if (b.intro) return `<img class="ch mv" src="${b.intro}" data-mv="intro" decoding="sync" alt="">`;
   if (b.mood === 'tired') return `<img class="ch mv" src="${b.tiredSrc || BI('tired_motion')}" data-mv="tired" decoding="sync" alt="">`;
   return `<img class="ch" src="${BI('walk_motion')}" data-mv="walk" alt="">`;
