@@ -1035,7 +1035,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .hb .prow small{display:block;font-size:13px;line-height:20px;color:#636E78;margin-top:2px}
 .hb .pline{position:absolute;left:206px;top:92px;width:563px;height:1px;background:#CDD2D9}
 .hb .fq{display:flex;gap:6px}
-.hb .fq button{height:34px;border-radius:999px;background:#fff;padding:0 14px;font-size:14px;color:#636E78}
+.hb .fq button{height:34px;white-space:nowrap;flex:none;border-radius:999px;background:#fff;padding:0 14px;font-size:14px;color:#636E78}
 .hb .fq button.on{background:#FF8C24;color:#fff;font-weight:700}
 .hb .startb{position:absolute;left:40px;top:704px;width:789px;height:56px;border-radius:16px;background:#FF8B24;color:#fff;font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
 .hb .startb svg{position:static;width:20px;height:20px}.hb .day,.hb .day:hover,.hb .day.on{border-color:transparent}.hb .startb:hover{background:#F47C12}
@@ -1708,7 +1708,7 @@ const NOTIFY = [['desk','지금 사용중인 화면','기기 연결 없이 데�
 function nCard(i){
   const [k,t,d,img] = NOTIFY[i], on = S.notify[k];
   return `<div class="ncard ${on?'on':''}" data-act="nToggle" data-i="${i}"><div class="nt"><div class="t">${t}</div><div class="d">${d}</div></div>
-    <button class="tg ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${t}"><i></i></button><img src="${OB2(img)}" alt="" style="left:${i===2?13:0}px"></div>`;
+    <button class="tg ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${t}"><i></i></button><img src="${OB2(img)}" alt=""></div>`;
 }
 function renderNotify(){
   html(`<div class="obw">
@@ -2401,13 +2401,13 @@ const BIC = {
   sound: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9.500h3l4.5-4v13l-4.5-4H4z"/><path d="M14.5 9a4 4 0 0 1 0 6M17 6.500a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   cloud: '<svg viewBox="0 0 22 14" aria-hidden="true"><path d="M5 13a4 4 0 0 1-.600-7.950A5.5 5.5 0 0 1 15 4.500a4.250 4.250 0 0 1 2.5 8.500Z"/></svg>',
 };
-/* 하루별 기본값. 피그마에 값이 있는 것은 '바쁘게 걷는 하루'(1번)뿐이고, 나머지는 같은 규칙으로 채운 것 */
+/* 하루별 기본값. 말풍선(say)은 피그마 '프로토타입 수정사항 2차'(4601:93698)의 문구 그대로, 횟수 · 긴 휴식은 다섯 가지가 겹치지 않게 바쁜 날일수록 적게 권하도록 정한 것 */
 const BDAYS = [
-  {n:'전력질주하는 하루', img:'sprint', freq:'1번', long:false},
-  {n:'뛰어다니는 하루', img:'walk', freq:'1번', long:false},
-  {n:'바쁘게 걷는 하루', img:'stroll', freq:'1번', long:true, say:'적당히 바쁜 날이네. 틈 날 때마다 잠깐씩 쉬어 가자.'},
-  {n:'천천히 걷는 하루', img:'slow', freq:'2번', long:true},
-  {n:'여유로운 하루', img:'sitclosed', freq:'3번', long:true},
+  {n:'전력질주하는 하루', img:'sprint', freq:'1번', long:false, say:'많이 바쁘구나! 중간중간 숨 돌릴 수 있게 도와줄게.', tip:'집중이 끊기지 않게 꺼두는 걸 추천해요'},
+  {n:'뛰어다니는 하루', img:'walk', freq:'2번', long:false, say:'오늘도 화이팅! 내가 옆에서 도와줄게.', tip:'오늘은 바쁜 날이니 꺼두는 걸 추천해요'},
+  {n:'바쁘게 걷는 하루', img:'stroll', freq:'3번', long:true, say:'적당히 바쁜 날이네. 틈 날 때마다 잠깐씩 쉬어가자.', tip:'틈이 날 때 한 번은 길게 쉬는 걸 추천해요'},
+  {n:'천천히 걷는 하루', img:'slow', freq:'5번', long:true, say:'숨 돌릴 틈에 잘 쉴 수 있게 도와줄게.', tip:'여유가 있으니 켜두는 걸 추천해요'},
+  {n:'여유로운 하루', img:'sitclosed', freq:'필요할 때마다', long:true, say:'오늘은 스트레칭도 하고 잘 쉬면서 일해보자!', tip:'느긋하게 푹 쉬기 좋은 날이에요'},
 ];
 const BFREQ = ['1번','2번','3번','5번','필요할 때마다'];
 const BSHORT = {
@@ -2433,17 +2433,17 @@ function renderHomeB(still){   // still: 펼친 채로 값만 바꿀 때 — 다
     <div class="dt">${homeDate()}</div>
     <div class="me">${charHTML(230/420)}</div>
     <div class="nm">${bName()}</div>
-    <div class="say">${d && d.say ? d.say : '좋아! 오늘도 잘 쉬고, 열심히 일하자!'}</div>
+    <div class="say">${d ? d.say : '좋아! 오늘도 잘 쉬고, 열심히 일하자!'}</div>
     <h1>오늘은 어떤 하루가 될 것 같나요?</h1><p class="sub">휴식을 권하는 횟수를 조정할게요</p>
     <div class="days" role="radiogroup" aria-label="오늘은 어떤 하루">${BDAYS.map((x,i) => `<button class="day ${b.day===i?'on':''}" style="--tint:${BTINT[i]}" role="radio" aria-checked="${b.day===i}" data-act="bDay" data-v="${i}"><img src="${BI(x.img)}" alt=""><span>${x.n}</span></button>`).join('')}</div>
     ${!d ? `<div class="strip hintb">하루를 고르면 휴식을 얼마나 권할지 여기에 보여요</div>`
       : `<button class="strip sum" data-act="bSet" aria-expanded="false" aria-label="세부 설정 열기"><span class="chips"><span>${fqTxt}</span><span>${b.long ? '10분 이상의 휴식을 제안해요' : '긴 휴식은 제안하지 않아요'}</span></span><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M5 19.6V23h3.4l10-10-3.4-3.4-10 10Zm17.7-10.9a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-1.7 1.7 3.4 3.4 1.7-1.7Z"/></svg></button>`}
     ${d && b.open ? `<div class="panel">
         <button class="stt" data-act="bSet" aria-expanded="true">세부 설정${BIC.down}</button>
-        <div class="prow" style="top:26px"><div><b>1시간에 권하는 횟수</b><small>‘${d.n}’는 ${d.freq}이 기본이에요</small></div>
+        <div class="prow" style="top:26px"><div><b>1시간에 권하는 횟수</b><small>${d.freq === '필요할 때마다' ? '횟수를 정해 두지 않는 게 기본이에요' : `‘${d.n}’는 ${d.freq}이 기본이에요`}</small></div>
           <div class="fq">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bFreq" data-v="${f}">${f}</button>`).join('')}</div></div>
         <i class="pline"></i>
-        <div class="prow" style="top:112px"><div><b>10분 이상의 긴 휴식 제안</b><small>${BDAYS.indexOf(d) > 2 ? '10분 이상의 긴 휴식을 제안해요' : '오늘은 바쁜 날이니 꺼두는 걸 추천해요'}</small></div>${bTg(b.long,'bLongTg')}</div>
+        <div class="prow" style="top:112px"><div><b>10분 이상의 긴 휴식 제안</b><small>${d.tip}</small></div>${bTg(b.long,'bLongTg')}</div>
       </div>` : ''}
     <button class="startb" data-act="bStart" ${d?'':'disabled'}><span>할 일 시작하기</span>${BIC.arrow}</button>
     <aside class="todo"><h2>오늘 할 일</h2><div class="tlist" id="tdList"></div><button class="tadd" data-act="tdAdd" aria-label="할 일 추가">${HI.plus}</button></aside>
@@ -2700,7 +2700,8 @@ function bAct(a, el){
   if (a[0] !== 'b') return false;
   const b = S.b || bInit(), v = el.dataset.v;
   switch (a){
-    case 'bDay': { const i = +v; b.day = i; b.freq = BDAYS[i].freq; b.long = BDAYS[i].long; renderHomeB(b.open); break; }
+    case 'bDay': { const i = +v; if (b.day === i){ b.day = null; b.open = false; b.freq = '2번'; b.long = false; renderHomeB(); break; }   /* 고른 카드를 한 번 더 누르면 선택이 풀리고 기본값으로 돌아감 */
+      b.day = i; b.freq = BDAYS[i].freq; b.long = BDAYS[i].long; renderHomeB(b.open); break; }
     case 'bSet': b.open = !b.open; renderHomeB(); break;
     case 'bFreq': b.freq = v; renderHomeB(true); break;
     case 'bLongTg': b.long = !b.long; renderHomeB(true); break;
