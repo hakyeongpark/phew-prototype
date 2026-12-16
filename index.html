@@ -3031,7 +3031,7 @@ document.addEventListener('click', e=>{
         const head = n => /a_(band|beanie|bucket|cap|headset)$/.test(PARTS[k].items[n][1]), cur = [].concat(S.ob[k]).filter(n => n >= 0);
         S.ob[k] = v < 0 ? [] : cur.includes(v) ? cur.filter(n => n !== v) : cur.filter(n => !(head(v) && head(n))).concat(v).sort((a,b) => a-b);
       } else S.ob[k] = v;
-      renderCustomize(); if (v >= 0 && [].concat(S.ob[k]).includes(v)) meMove('coy', Math.random() < .5 ? 1 : -1); break; }   // 새로 입으면 살랑
+      renderCustomize(); break; }   // 입힐 때는 숨만 쉬고, 몸짓은 눌렀을 때만(mePoke)
     case 'mePoke': mePoke(el, e); break;
     case 'obClearName': S.name=''; renderName(); break;
     case 'toggle': { const i=+el.dataset.i; S.t[i]=!S.t[i]; el.outerHTML = setCard(i); break; }
