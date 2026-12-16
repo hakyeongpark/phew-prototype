@@ -166,8 +166,8 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .obw-card{position:absolute;left:16px;top:16px;width:1248px;height:768px;border-radius:32px;background:#fff}
 .t32{margin:0;font-size:32px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:#222831}
 .d16{margin:24px 0 0;font-size:16px;line-height:1.6;color:#646D79}
-.ph-copy{position:absolute;left:308px;top:241px;width:664px;text-align:center}
-.ph-btns{position:absolute;left:480px;top:467px;display:flex;flex-direction:column;gap:8px}
+.ph-copy{position:absolute;left:308px;top:243px;width:664px;text-align:center}
+.ph-btns{position:absolute;left:480px;top:465px;display:flex;flex-direction:column;gap:8px}
 .ph-btns .db{width:320px}
 .obl{position:absolute;left:16px;top:16px;width:480px;height:768px;border-radius:32px;overflow:hidden;background:#fff}
 .obl > img{width:480px;height:768px}
@@ -212,7 +212,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .opt .th{position:absolute;left:24px;top:13px;width:74px;height:74px;display:flex;align-items:center;justify-content:center}
 .opt .th img{max-width:74px;max-height:74px;mix-blend-mode:multiply}
 .opt .th.none{color:#A7ADB8}
-.opt .ol{position:absolute;left:0;right:0;top:102px;font-size:12px;font-weight:600;line-height:17px;color:#646D79;text-align:center}
+.opt .ol{position:absolute;left:0;right:0;top:103px;font-size:12px;font-weight:600;line-height:17px;color:#646D79;text-align:center}
 .opt.on .ol{color:#F8760C}
 .opt .pb{position:absolute;left:7px;top:7px;height:22px;padding:0 8px;border-radius:11px;background:#FFF6EC;color:#F8760C;font-size:11px;font-weight:700;display:flex;align-items:center}
 .opt .ck{position:absolute;right:7px;top:7px;width:20px;height:20px;border-radius:10px;background:#F8760C;color:#fff;display:flex;align-items:center;justify-content:center}
@@ -1003,7 +1003,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .hb .dt{position:absolute;left:40px;top:40px;font-size:20px;line-height:30px;font-weight:600}
 .hb .me{position:absolute;left:316px;top:72px;width:157px;height:230px;object-fit:contain;pointer-events:none}
 .hb .nm{position:absolute;left:505px;top:139px;font-size:16px;line-height:20px;font-weight:600;color:#FF640A}
-.hb .say{position:absolute;left:497px;top:167px;width:200px;min-height:68px;border-radius:16px;background:rgba(255,255,255,.4);border:1px solid #F1F3F5;padding:12px 24px;font-size:14px;line-height:21px;display:flex;align-items:center}
+.hb .say{position:absolute;left:497px;top:167px;width:200px;min-height:68px;border-radius:16px;background:rgba(255,255,255,.4);border:1px solid #F1F3F5;padding:12px 20px 12px 24px;font-size:14px;line-height:21px;display:flex;align-items:center}
 .hb h1{position:absolute;left:40px;top:386px;margin:0;font-size:24px;line-height:34px;font-weight:600}
 .hb .sub{position:absolute;left:40px;top:424px;margin:0;padding:0;height:auto;border:0;background:none;font-size:16px;line-height:24px;font-weight:400;color:#4C5561}
 .hb .days{position:absolute;left:40px;top:472px;height:144px;display:flex;gap:16px;align-items:center}
@@ -1100,7 +1100,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .brc button:hover{background:#F1F3F5}
 .brc b{display:block;font-size:14px;line-height:21px;font-weight:700}
 .brc small{display:block;font-size:12px;line-height:18px;color:#646D79}
-.brc img{position:absolute;right:1px;top:12px;width:80px;height:106px;object-fit:contain;object-position:top}
+.brc img{position:absolute;right:1px;top:12px;width:68px;height:90px;object-fit:contain;object-position:top}   /* 제목(최대 73px)과 겹치지 않게 80→68 */
 .brc b,.brc small,.b3rc b,.b3rc small{position:relative;z-index:1}
 .btl{display:flex;justify-content:space-between;font-size:13px;line-height:16px;font-weight:600;margin-bottom:8px}
 .btl span{color:#FF640A}
@@ -1130,11 +1130,12 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 /* 3단계 */
 .bwg.s3{left:270px;top:113px;width:900px;height:603px;border-radius:24px;background:#F9FAFB;padding:16px;display:flex;gap:8px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:bpop .22s ease-out;overflow:hidden}
 .b3l{width:560px;flex:none;display:flex;flex-direction:column;gap:8px}
-.b3sum{position:relative;height:160px;flex:none}
+.b3sum{position:relative;height:168px;flex:none}
 .b3sum::before{content:"";position:absolute;left:-40px;top:-40px;width:300px;height:230px;background:radial-gradient(closest-side,rgba(255,170,100,.55),transparent)}
 .b3sum img{position:absolute;left:38px;top:24px;width:75px;height:120px;object-fit:contain}
-.b3sum b{position:absolute;left:160px;top:34px;font-size:24px;line-height:34px;font-weight:600}
-.b3sum dl{position:absolute;left:160px;top:84px;margin:0;display:flex;gap:16px}
+.b3sum b{position:absolute;left:160px;top:50px;font-size:24px;line-height:34px;font-weight:600}
+.b3sum dl{position:absolute;left:160px;top:92px;margin:0;display:flex;gap:24px}
+.b3sum dl div{display:flex;align-items:center;gap:8px}
 .b3sum dt{font-size:13px;line-height:20px;color:#646D79}.b3sum dd{margin:0;font-size:18px;line-height:27px}
 .b3c{border-radius:16px;background:#fff;padding:24px;position:relative}
 .b3c .ch3{display:flex;justify-content:space-between;align-items:center;height:27px;margin-bottom:24px}
@@ -1152,9 +1153,10 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .b3rc button{position:relative;height:100px;border-radius:12px;background:#F9FAFB;padding:12px;text-align:left;overflow:hidden;display:block}
 .b3rc button:hover{background:#F1F3F5}
 .b3rc b{display:block;font-size:14px;line-height:21px;font-weight:700}.b3rc small{display:block;font-size:12px;line-height:18px;color:#646D79}
-.b3rc img{position:absolute;right:1px;top:12px;width:80px;height:106px;object-fit:contain;object-position:top}
+.b3rc img{position:absolute;right:1px;top:28px;width:80px;height:106px;object-fit:contain;object-position:top}   /* 카드가 좁아(122px) 제목 줄 아래로 내림 */
 .bset b span,.b3opts .lt{font-weight:400}
 .b3r{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.b3x{height:40px;flex:none;display:flex;justify-content:flex-end}
 .bacc{border-radius:16px;background:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .bacc.open{flex:1}
 .bacch{height:75px;flex:none;padding:0 24px;display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left}
@@ -1189,7 +1191,7 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bcard .bt button.sh{flex:none;padding:0 16px}
 .bcard .sl{position:relative;padding:34px 0 6px}
 .bcard .sl output{position:absolute;top:0;transform:translateX(-50%);height:26px;padding:0 8px;border-radius:8px;background:#222831;color:#fff;font-size:13px;line-height:26px;font-weight:600;white-space:nowrap}
-.bcp{position:absolute;right:25px;top:12px;width:270px;height:310px;border-radius:16px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:7;display:flex;flex-direction:column;animation:bpop .22s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden}
+.bcp{position:absolute;right:25px;top:12px;width:270px;height:338px;border-radius:16px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:7;display:flex;flex-direction:column;animation:bpop .22s ease-out;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden}
 .bcph{height:64px;flex:none;padding:0 12px;display:flex;align-items:center;gap:8px}
 .bcph .who{height:36px;border-radius:999px;background:rgba(241,243,245,.5);padding:0 12px 0 6px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;box-shadow:0 0 4px rgba(0,0,0,.06)}
 .bcph .who img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#FFE3C7}
@@ -1216,33 +1218,25 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .bsr .say b{font-size:16px;line-height:23px;font-weight:600}.bsr .say small{font-size:14px;line-height:21px;opacity:.8;margin-top:2px}
 /* 문 모달 */
 .bdim{position:absolute;inset:0;background:rgba(0,0,0,.25);z-index:8;animation:bfade .2s}
-.bdoor{position:absolute;left:320px;top:49px;width:800px;height:801px;border-radius:48px;background:radial-gradient(60% 20% at 50% 100%,rgba(255,240,224,.9),rgba(255,240,224,0)),linear-gradient(#FFF1E2 0,#F9FAFB 38%);box-shadow:inset 0 0 64px rgba(255,255,255,.8),0 24px 70px rgba(0,0,0,.35);z-index:9;animation:bpop .25s ease-out}
+.bdoor{position:absolute;left:320px;top:209px;width:800px;height:482px;border-radius:48px;background:radial-gradient(60% 30% at 50% 100%,rgba(255,240,224,.9),rgba(255,240,224,0)),#F9FAFB;box-shadow:inset 0 0 64px rgba(255,255,255,.8),0 24px 70px rgba(0,0,0,.35);z-index:9;animation:bpop .25s ease-out}
 .bdoor .cx{position:absolute;right:68px;top:50px;width:32px;height:32px;color:#4C5561}.bdoor .cx svg{width:32px;height:32px}
-.bdoor .circ{position:absolute;left:68px;top:86px;width:240px;height:240px;border-radius:50%;background:rgba(255,139,36,.08);touch-action:none;cursor:grab;z-index:2}
-.bdoor .circ::before{content:"";position:absolute;left:39px;top:39px;width:162px;height:162px;border-radius:50%;background:rgba(255,139,36,.2)}
-.bdoor .circ img{position:absolute;left:7px;top:21px;width:227px;height:231px;object-fit:contain;pointer-events:none}
-.bdoor .circ.drag{cursor:grabbing;transition:none}.bdoor .circ.drag::before,.bdoor .circ.drag{background:none}
-.bdoor .circ.snap{transition:transform .3s}
-.bdoor .circ.in{transition:transform .45s ease-in,opacity .45s;opacity:0}
-.bdoor .chip{position:absolute;left:338px;top:170px;height:56px;border-radius:999px;background:#FFEDD8;padding:8px 24px;font-size:14px;line-height:20px;font-weight:600;color:#FF640A;text-align:center}
-.bdoor .arr{position:absolute;left:310px;top:240px;width:180px;height:16px}
-.bdoor .dr{position:absolute;left:544px;top:86px;width:136px;height:240px;transition:transform .2s;transform-origin:50% 100%}
-.bdoor .dr img{position:absolute;left:-96px;top:-32px;width:234px;height:312px;max-width:none;pointer-events:none}   /* 그림 안 여백을 빼고 문이 136×240 칸을 채우게 */
-.bdoor .dr.over{transform:scale(1.07)}
-.bdoor .task{position:absolute;left:68px;top:695px;width:664px;height:56px;box-sizing:border-box;border-radius:12px;background:#fff;border:1px solid #CDD2D9;outline:0;padding:0 20px;font:inherit;font-size:16px;color:#222831}
-.bdoor .task::placeholder{color:#646D79}
-.bdoor h6{position:absolute;left:68px;top:508px;margin:0;font-size:16px;line-height:23px;font-weight:500;color:#323A44}
-.bdoor h5{position:absolute;left:68px;top:374px;width:664px;margin:0;text-align:center;font-size:24px;line-height:34px;font-weight:600;color:#323A44}
-.bdoor .dsl{position:absolute;left:68px;top:420px;width:664px;height:62px}
-.bdoor .dsl output{position:absolute;top:5px;transform:translateX(-50%);min-width:38px;height:27px;box-sizing:border-box;padding:0 6px;border-radius:4px;background:#fff;color:#4C5561;font-size:14px;line-height:27px;font-weight:500;text-align:center;white-space:nowrap;box-shadow:0 2px 8px rgba(33,41,48,.1)}
+.bdoor h5{position:absolute;left:68px;top:106px;width:664px;margin:0;text-align:center;font-size:28px;line-height:38px;font-weight:600;color:#323A44}
+.bdoor .dsl{position:absolute;left:68px;top:172px;width:664px;height:62px}
+.bdoor .dsl output{position:absolute;top:5px;transform:translateX(-50%);min-width:38px;height:27px;box-sizing:border-box;padding:0 6px;border-radius:4px;background:#fff;color:#667085;font-size:14px;line-height:27px;font-weight:600;text-align:center;white-space:nowrap;box-shadow:0 4px 14px rgba(16,24,40,.1),0 1px 4px rgba(16,24,40,.08)}
 .bdoor .dsl output::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
 .bdoor .dsl .brg{position:absolute;left:0;top:42px;height:19px}
-.bdoor .dsl .brg::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#FF8B24 var(--p,30%),#F9FAFB var(--p,30%))}
+.bdoor .dsl .brg::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#FF8B24 var(--p,30%),#fff var(--p,30%))}
 .bdoor .dsl .brg::-webkit-slider-thumb{width:19px;height:19px;box-sizing:border-box;background:#FF8B24;border:3.8px solid #fff;box-shadow:0 1px 4px rgba(33,41,48,.2);margin-top:-5.5px}
-.bdoor .recs{position:absolute;left:68px;top:547px;display:flex;gap:12px}
-.bdoor .recs div{position:relative;width:157px;height:124px;border-radius:20px;background:rgba(255,255,255,.3);font-size:14px;line-height:20px;font-weight:600;color:#4C5561;text-align:center}
-.bdoor .recs span{position:absolute;left:0;right:0;top:92px}
-.bdoor .recs img{position:absolute;left:49px;top:11px;width:59px;height:75px;object-fit:contain}
+.bdoor .task{position:absolute;left:68px;top:292px;width:664px;height:56px;box-sizing:border-box;border-radius:12px;background:#fff;border:1px solid transparent;outline:0;padding:0 20px;font:inherit;font-size:16px;color:#222831}
+.bdoor .task:focus{border-color:#FF8B24}
+.bdoor .task::placeholder{color:#646D79}
+.bdoor .go{position:absolute;left:68px;top:376px;width:664px;height:56px;border-radius:14px;background:#FF8B24;color:#fff;font-size:18px;line-height:27px;font-weight:700}
+.bdoor .go:hover{background:#F8760C}
+/* 쉬기 누른 직후(4589:58277): 앉은 작은 나만 잠깐 보여 주고 쉬는 중으로 넘어감 */
+.bdoor .sit{position:absolute;left:282px;top:123px;width:237px;height:237px;border-radius:50%;background:rgba(255,139,36,.08);animation:bfade .3s}
+.bdoor .sit::before{content:"";position:absolute;left:38px;top:38px;width:160px;height:160px;border-radius:50%;background:rgba(255,139,36,.2)}
+.bdoor .sit img{position:absolute;left:19px;top:0;width:198px;height:251px;object-fit:contain}
+#screen:has(#bDoor) #bWg{visibility:hidden}
 
 /* 쉬는 중 */
 .brest{position:relative;width:1440px;height:900px;background:#12171D;color:#fff;animation:bfade .5s}
@@ -1258,9 +1252,11 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .brest .opt{position:absolute;left:470px;top:598px;width:501px;height:84px;border-radius:12px;background:#222831;padding:12px 24px;text-align:left;display:block}
 .brest .opt b{display:flex;justify-content:space-between;align-items:center;font-size:18px;line-height:28px;font-weight:500;color:#CDD2D9}
 .brest .opt small{display:block;margin-top:8px;font-size:16px;line-height:24px;color:#646D79}
-.brest .gob{position:absolute;left:470px;top:705px;width:146px;height:48px;border-radius:12px;background:#F9FAFB;color:#222831;font-size:16px;font-weight:700}
-.brest .lit{position:absolute;left:632px;top:705px;width:339px;height:48px;border-radius:12px;background:#FFEDD8;color:#FF640A;font-size:16px;font-weight:700;transition:background-color .12s,transform .08s}
-.brest .lit:hover{background:#FFE3C4}.brest .lit:active{background:#FFCFA5;transform:scale(.97)}
+.brest .gob{position:absolute;left:621px;top:705px;width:200px;height:48px;border-radius:12px;background:#F9FAFB;color:#222831;font-size:16px;font-weight:700}
+/* 오른쪽 위 X(긴 15 4544:56518): 화면만 다시 밝힘. 쉬는 시간은 카드에서 이어짐 */
+.brest .lit{position:absolute;left:1352px;top:42px;width:48px;height:48px;border-radius:50%;background:rgba(241,243,245,.1);color:#fff;display:grid;place-items:center;transition:background-color .12s,transform .08s}
+.brest .lit svg{width:32px;height:32px}
+.brest .lit:hover{background:rgba(241,243,245,.2)}.brest .lit:active{transform:scale(.95)}
 
 /* ───── 온보딩 B안 (팀 파일 최신본 4152:12965 ~ 14216) ───── */
 .sp2 .spbg{position:absolute;left:0;top:0;width:640px;height:300px;background:radial-gradient(ellipse 300px 250px at 80% -8%,#FFE5CE,rgba(255,229,206,0) 100%),radial-gradient(ellipse 400px 320px at 36% -10%,#FFFBD2,rgba(255,251,210,0) 100%)}
@@ -1271,32 +1267,34 @@ body[data-appmode="work"] .tw{left:var(--twx,0px);top:0;width:var(--tww,100vw);h
 .sp2 .sp3g .sb{position:absolute;left:0;top:171.5px;width:305px;height:69.7px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:20.33px;line-height:1.45;font-weight:600;color:#323A44}
 .ost2 .otabs{display:flex;align-items:flex-start;gap:24px}
 .ost2 button{margin:0;border:0;border-radius:0;background:none;font-family:inherit;white-space:nowrap;cursor:pointer}
-.ost2 .otabs button{box-sizing:border-box;height:31px;padding:0 4px;font-size:18px;font-weight:700;line-height:27px;color:#646D79;border-bottom:2px solid #CDD2D9}
-.ost2 .otabs button.cur{color:#FF640A;border-bottom-color:#FF8B24}
+.ost2 .otabs button{box-sizing:border-box;height:30px;padding:0 4px;font-size:20px;font-weight:600;line-height:30px;color:#646D79}
+.ost2 .otabs button.cur{color:#222831}
 .ost2 .otabs button.dim{opacity:.4}
 .ost2 .otabs button.dim:hover{opacity:.7}
 .ost2 .osub{margin-top:10px;display:flex;gap:16px}
-.ost2 .osub button{padding:4px 2px;font-size:14px;font-weight:700;line-height:21px;color:#8A929D}
+.ost2 .osub button{height:37px;padding:8px 12px;border-radius:12px;font-size:14px;font-weight:700;line-height:21px;color:#8A929D}
 .ost2 .osub button:hover{color:#4C5561}
-.ost2 .osub button.cur{color:#222831}
+.ost2 .osub button.cur{background:#FFEDD8;color:#FF640A}
+.obw > .abs .ost2 .osub{margin-top:12px}
 .obp .ost2{position:absolute;left:48px;top:24px}
-.obp .t32.at{top:142px}
-.obp .t32.gen{top:344px}
+.obp .t32.at{top:149px}
+.obp .t32.gen{top:348px}
 .obp .opts{top:293px}
 /* 캐릭터 만들기: 머리가 13칸(3줄)이라 피그마 4152:13686 좌표대로 위로 당김 */
-.obp.cz .t32.at{top:108px}
-.obp.cz .oseg{top:193px}
-.obp.cz .opts{top:261px;row-gap:11.5px}
-.obp .oin{top:253px;border-color:#CDD2D9}
-.oseg{position:absolute;left:48px;top:225px;box-sizing:border-box;width:672px;height:48px;padding:4px;border-radius:14px;background:#EEF0F3;display:flex;gap:4px}
-.oseg button{flex:1;border:0;border-radius:10px;background:none;font-size:16px;font-weight:700;color:#646D79;transition:background .15s,color .15s}
-.oseg button.on{background:#fff;color:#FF640A;box-shadow:0 1px 2px rgba(34,40,49,.06)}
-.opt .th img{mix-blend-mode:normal;max-width:70px;max-height:70px}
+.obp.cz .t32.at{top:117px}
+.obp.cz .oseg{top:200px}
+.obp.cz .opts{top:269px;row-gap:11px}
+.obp .oin{top:260px;border-color:#CDD2D9}
+.oseg{position:absolute;left:48px;top:225px;box-sizing:border-box;width:672px;height:49px;padding:4px;border-bottom:1px solid #CDD2D9;display:flex;justify-content:space-between}
+.oseg button{flex:none;width:80px;height:40px;border:0;border-radius:10px;background:none;font-size:16px;font-weight:700;line-height:24px;color:#646D79;transition:color .15s}
+.oseg button:hover{color:#4C5561}
+.oseg button.on{color:#FF640A}
+.opt .th img{mix-blend-mode:normal;max-width:64px;max-height:66px}
 .opt.on .ol{color:#646D79}
 .obreset{position:absolute;right:26px;top:24px;height:39px;padding:0 14px 0 12px;border-radius:999px;border:1px solid #E5E8EC;background:#fff;color:#4C5561;font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
 .obreset:hover{border-color:#CDD2D9}
-.scards{top:305px}
-.ncards{top:276px}
+.scards{top:314px}
+.ncards{top:285px}
 .ncard{height:360px}
 .ncard img{left:0;top:102px;width:auto;height:258px}
 .hb.still,.hb.still *{animation:none!important}
@@ -1314,6 +1312,11 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bmain.mechat .bhd.bcph{height:40px;padding:0;margin:12px 16px 8px;flex:none}
 .bmain.mechat .bchat{padding:0 20px 8px}
 .bmain.mechat .bfield input{font-size:12px;line-height:18px}
+/* 채팅에서 옆 칸 아이콘으로 펼친 창: 투명 채팅(270) 왼쪽에 탭 칸 56이 붙은 326×352. 아이콘은 같은 자리에 남아 탭을 다시 닫음 */
+.bwg.s2.cchat{width:326px;height:352px}
+.bwg.s2.cchat .bside{width:56px;padding:16px 4px 6px;gap:20px}
+.bwg.s2.cchat .bside .end{margin-top:-20px}
+.bwg.s2.cchat .bmain.mechat .bhd.bcph{margin:12px 12px 8px;justify-content:flex-start;gap:8px}
 /* 채팅 말풍선은 새로 붙을 때만 떠오름 */
 .bchat p{animation:none}
 .bw.chatnew .bchat p:last-of-type{animation:bpop .2s}
@@ -1331,7 +1334,7 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bsumc dt{font-size:12px;font-weight:600}.bsumc dd{font-weight:600}
 .bflh{height:25px;margin-bottom:6px}.bflh span{font-weight:600}
 .bfl{margin-bottom:6px}.bfl em{font-size:12px}
-.b3sum dt{font-size:14px}.b3sum dd{font-weight:600}
+.b3sum dt{font-size:14px;line-height:21px}.b3sum dd{font-weight:600;color:#4C5561}
 .b3c .ch3 .more{font-size:12px;font-weight:600}
 .b3fl{margin:0 -24px}
 .b3fl>div,.b3fl>div:first-child{padding-left:24px}
@@ -1353,8 +1356,12 @@ body.brzing{cursor:nesw-resize;user-select:none;-webkit-user-select:none}
 .bcard .tx{padding-bottom:20px}
 .bcard .tx label{margin-top:16px}
 .bcard .tx label + p{margin-top:4px;font-weight:500}
-.bcard .sl{padding:54px 0 25px}
-.bcard .sl output{top:23px;font-size:12px}
+.bcard .sl{padding:58px 0 19px}
+.bcard .sl output{top:21px;min-width:38px;height:24px;box-sizing:border-box;padding:0 6px;border-radius:4px;background:#fff;color:#667085;font-size:12px;line-height:24px;text-align:center;box-shadow:0 4px 14px rgba(16,24,40,.1),0 1px 4px rgba(16,24,40,.08)}
+.bcard .sl output::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+.bcard .sl .brg{height:19px}
+.bcard .sl .brg::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#FF8B24 var(--p,30%),#F9FAFB var(--p,30%))}
+.bcard .sl .brg::-webkit-slider-thumb{width:19px;height:19px;box-sizing:border-box;background:#FF8B24;border:3.8px solid #fff;box-shadow:0 1px 4px rgba(33,41,48,.2);margin-top:-5.5px}
 .bchat{padding-bottom:12px}
 .bmain .btask{margin-bottom:6px}
 .bmain .bhd + .btask{margin-top:-5px}
@@ -1457,7 +1464,7 @@ const ic = (n, s=20, sw=1.8, extra='') => `<svg class="ico" style="width:${s}px;
 
 /* ───────── state ───────── */
 /* 사진으로 만든 첫 모습: 가운데 가르마 · 반쯤 뜬 눈 · 동그란 안경 · 크림 티셔츠 · 오트 치노 · 크림 스니커즈 */
-const OB_DEF = {hair:6, eye:0, glass:0, top:0, jacket:-1, pants:0, shoes:0, acc:-1};
+const OB_DEF = {hair:6, eye:8, glass:0, top:1, jacket:-1, pants:0, shoes:0, acc:[6,7]};   // 피그마 예시 캐릭터(4152:13686): 카라 맨투맨 · 헤드셋 · 목도리.   // 소품은 여러 개를 함께 걸칠 수 있어 목록으로 둠
 /* 홈 할 일(프리랜서 하루). 이름이 빈 칸('')은 '업무 NN'으로 보임 */
 const HOME_TASKS = {
   calm:[['카페 브랜드 로고 시안 2차 수정',120],['클라이언트 화상 미팅',60],['',90],['견적서·계약서 정리',60]],
@@ -1568,7 +1575,7 @@ function legClip(){ const it = PARTS.shoes.items[S.ob.shoes], c = it && SHOE_TOP
 function charHTML(scale=1, extraStyle=''){
   // 아래에서 위로 쌓는 순서: 몸 → 신발 → 하의 → 상의 → 겉옷 → 눈 → 안경 → 머리 → 소품
   const L = ['assets/me2/base.svg'];   // 몸은 바탕이 비치도록 벡터 그림을 씀
-  for (const k of ['shoes','pants','top','jacket','eye','glass','hair','acc']) { const it = PARTS[k].items[S.ob[k]]; if (it) L.push(ME(it[1])); }
+  for (const k of ['shoes','pants','top','jacket','eye','glass','hair','acc']) for (const v of [].concat(S.ob[k])) { const it = PARTS[k].items[v]; if (it) L.push(ME(it[1])); }
   return `<div class="char2" role="img" aria-label="작은 나 캐릭터" style="transform:scale(${scale});transform-origin:0 0;${extraStyle}">${L.map((src,i)=>`<img src="${src}" alt=""${i ? '' : ` style="${legClip()}"`}>`).join('')}</div>`;
 }
 /* 얼굴을 크게 당겨 동그라미에 담은 프로필(예전 홈 프로필과 같은 비율: 눈이 아래쪽 70%쯤) */
@@ -1627,18 +1634,18 @@ function renderObGen(){
 }
 const PARTS = {
   hair:{label:'머리', none:true, photo:6, items:[['긴 생머리','h_long'],['긴 웨이브','h_waves'],['프렌치 단발','h_bob'],['반묶음','h_halfup'],['높은 포니테일','h_pony'],['양갈래 땋은 머리','h_braids'],['가운데 가르마','h_center'],['웨이브 숏컷','h_wavy'],['사이드 픽시','h_pixie'],['탑 번','h_topknot'],['양쪽 번','h_buns'],['몽글 컬','h_curls']]},
-  eye:{label:'눈', none:false, photo:0, items:[['반쯤 뜬 눈','e_calm'],['감은 눈','e_closed']]},
+  eye:{label:'눈', none:false, photo:0, items:[['반쯤 뜬 눈','e_calm'],['감은 눈','e_closed'],['점 눈','e_dot'],['일자 눈','e_flat'],['속눈썹 눈','e_lash'],['웃는 눈','e_smile'],['꼭 감은 눈','e_squeeze'],['동그란 눈','e_round'],['처진 눈','e_droop']]},
   glass:{label:'안경', none:true, photo:0, items:[['동그란 안경','g_round']]},
-  top:{label:'상의', none:false, photo:0, items:[['차콜 맨투맨','t_charcoal'],['크림 티셔츠','t_tee'],['블루 맨투맨','t_sweat'],['래글런 티셔츠','t_raglan'],['세이지 셔츠','t_collar'],['라벤더 후드','t_hoodie'],['캐러멜 조끼','t_vest']]},
+  top:{label:'상의', none:false, photo:0, items:[['차콜 맨투맨','t_charcoal'],['카라 맨투맨','t_collarsweat'],['크림 티셔츠','t_tee'],['블루 맨투맨','t_sweat'],['래글런 티셔츠','t_raglan'],['세이지 셔츠','t_collar'],['라벤더 후드','t_hoodie'],['캐러멜 조끼','t_vest']]},
   jacket:{label:'겉옷', none:true, photo:-2, items:[['네이비 셔츠 재킷','j_shacket'],['모브 가디건','j_cardigan'],['올리브 숏 코트','j_shortcoat'],['오트 롱 코트','j_longcoat'],['세이지 바람막이','j_rain'],['라일락 점퍼','j_bomber']]},
   pants:{label:'하의', none:false, photo:0, items:[['오트 치노','p_chinos'],['청바지','p_denim'],['올리브 바지','p_olive'],['조거 팬츠','p_joggers'],['로즈 반바지','p_shorts'],['아이보리 와이드','p_wide']]},
   shoes:{label:'신발', none:false, photo:0, items:[['크림 스니커즈','s_sneakers'],['네이비 캔버스','s_canvas'],['로즈 스트랩','s_strap'],['월넛 로퍼','s_loafer'],['허니 첼시 부츠','s_chelsea'],['세이지 러닝화','s_runner']]},
-  acc:{label:'소품', none:true, photo:-2, items:[['라일락 머리띠','a_band'],['로즈 리본','a_bow'],['블루 비니','a_beanie'],['세이지 버킷햇','a_bucket'],['캐러멜 캡','a_cap'],['크로스백','a_bag']]},
+  acc:{label:'소품', none:true, photo:-2, items:[['라일락 머리띠','a_band'],['로즈 리본','a_bow'],['블루 비니','a_beanie'],['세이지 버킷햇','a_bucket'],['캐러멜 캡','a_cap'],['크로스백','a_bag'],['헤드셋','a_headset'],['목도리','a_scarf']]},
 };
 const OB_RESET = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4"/><path d="M2.5 2.5v3h3"/></svg>';
 const NONE_ICO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M4.5 19.5 19.5 4.5"/></svg>';
 function optCard(k, i, name){
-  const P = PARTS[k], on = S.ob[k]===i;
+  const P = PARTS[k], v = S.ob[k], on = k==='acc' ? (i<0 ? ![].concat(v).some(n => n>=0) : [].concat(v).includes(i)) : v===i;
   return `<button class="opt ${on?'on':''}" data-act="obPick" data-k="${k}" data-v="${i}" aria-pressed="${on}">
     ${i<0?`<span class="th none">${NONE_ICO}</span>`:`<span class="th"><img src="${ME('t'+P.items[i][1])}" alt=""></span>`}
     <span class="ol">${name}</span>${on?`<span class="ck">${ic('check',12,3)}</span>`:''}</button>`;
@@ -1652,7 +1659,7 @@ function renderCustomize(){
       <h1 class="t32 at">나를 닮은 모습으로 직접 만들어 보세요.</h1>
       <div class="oseg">${Object.entries(PARTS).map(([kk,pp])=>`<button class="${kk===k?'on':''}" data-act="obTab" data-k="${kk}">${pp.label}</button>`).join('')}</div>
       <div class="opts">${cards}</div>
-      <div class="ofoot" style="top:680px"><button class="db m quat flat" data-act="go" data-to="obPhoto">${S.obManual?'사진으로 하기':'사진으로 만들기'}</button><button class="db m pri" data-act="go" data-to="name">${S.obManual?'다 만들었어요':'이대로 하기'}</button></div>
+      <div class="ofoot" style="top:688px"><button class="db m quat flat" data-act="go" data-to="obPhoto">${S.obManual?'사진으로 하기':'사진으로 만들기'}</button><button class="db m pri" data-act="go" data-to="name">${S.obManual?'다 만들었어요':'이대로 하기'}</button></div>
     </div></div>`);
 }
 function renderName(){
@@ -1697,7 +1704,7 @@ function nCard(i){
 function renderNotify(){
   html(`<div class="obw">
     <div class="abs" style="left:64px;top:40px">${obStepper(2,1)}</div>
-    <h1 class="t32 abs" style="left:64px;top:158px">자리를 비우고 쉴 때,<br>돌아올 시간은 어디로 알려드릴까요?</h1>
+    <h1 class="t32 abs" style="left:64px;top:167px">자리를 비우고 쉴 때,<br>돌아올 시간은 어디로 알려드릴까요?</h1>
     <div class="ncards">${NOTIFY.map((_,i)=>nCard(i)).join('')}</div>
     <div class="abs" style="left:884px;top:696px;display:flex;gap:12px"><button class="db m sec" data-act="go" data-to="settings">이전</button><button class="db m pri" data-act="go" data-to="home">다음</button></div>
   </div>`);
@@ -1705,7 +1712,7 @@ function renderNotify(){
 function renderSettings(){
   html(`<div class="obw">
     <div class="abs" style="left:64px;top:40px">${obStepper(2,0)}</div>
-    <div class="abs" style="left:64px;top:158px;width:1152px"><h1 class="t32">어떤 데이터로 휴식을 제안할까요?</h1>
+    <div class="abs" style="left:64px;top:167px;width:1152px"><h1 class="t32">어떤 데이터로 휴식을 제안할까요?</h1>
       <p class="d16" style="margin-top:16px;color:#4C5561">데이터를 찾지 못하면 일부 휴식 제안을 드릴 수 없어요.<br>처음에는 모든 데이터를 허용하는 것을 추천해요.</p></div>
     <div class="scards" id="scards">${SETTINGS.map((_,i)=>setCard(i)).join('')}</div>
     <div class="abs" style="left:1056px;top:696px"><button class="db m pri" data-act="go" data-to="notify">다음</button></div>
@@ -1731,7 +1738,7 @@ let homeKey = 'calm';
 const DAYS = ['전력질주하는 하루','뛰어다니는 하루','바쁘게 걷는 하루','천천히 걷는 하루','산책하는 하루'];
 const TODO0 = ['상세페이지 최종 파일 납품','11월 작업 세금계산서 발행','포트폴리오 작업 마무리','피드백 메일 답장'];
 const MOON_ICO = '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#FF8B24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12.6A8.3 8.3 0 1 1 9.4 3a6.5 6.5 0 0 0 9.6 9.6Z"/></svg>';
-function todoInit(){ if (!S.todo) S.todo = TODO0.map((t,i) => ({t, st: i ? 'todo' : 'doing'})); if (S.day == null) S.day = 2; if (S.focus == null) S.focus = false; }
+function todoInit(){ if (!S.todo) S.todo = TODO0.map((t,i) => ({t, st: i === 3 ? 'done' : i ? 'todo' : 'doing'})); if (S.day == null) S.day = 2; if (S.focus == null) S.focus = false; }
 function homeDate(){ const d = new Date(); return `${d.getMonth()+1}월 ${d.getDate()}일 (${'일월화수목금토'[d.getDay()]})`; }
 /* 홈(최종 UI · 팀 파일 13 / 홈 - 일반 모드): 어떤 하루인지 고르기 + 집중모드 + 할 일 목록. UT에서는 고른 값을 기록만 하고 개입 시각은 모두 같게 둔다 */
 function renderHome(key='calm'){
@@ -2399,7 +2406,6 @@ const BSHORT = {
   eyes:{name:'눈 감기', secs:20, img:'sitclosed', say:'같이 눈 감아보자!'},
   stretch:{name:'기지개', secs:30, img:'stretch', say:'쭉~ 같이 기지개 피자!'},
 };
-const BRECS = [['산책하기','slow'],['스트레칭하기','stretch'],['누워 있기','sit'],['멍때리기','sitclosed']];   // 추천만 보여 줌(누를 수 없음)
 const BST = {todo:'시작 전', doing:'진행 중', done:'완료'};
 function bInit(){
   todoInit();
@@ -2449,7 +2455,7 @@ function renderBW(mode, opts={}){
   else if (mode === 'sleep'){ if (!(opts.cont && b.restT0)) b.restT0 = Date.now();   /* 화면을 다시 밝혔을 땐 쉬던 시간에서 이어 감 */ b.ov = 'sleep'; bDraw();
     every(200, () => { const el = bRestEl(), tot = (b.restMin||10)*60, bar = q('#bRcBar'), t = q('#bRcT'); if (bar) bar.style.width = (el/tot*100)+'%'; if (t && !b.hideTime) t.textContent = bRestTxt(el); if (el >= tot) show('bBack'); }); }
   else if (mode === 'back'){ b.ov = 'back'; bDraw(); }
-  else if (mode === 'w1') hint('작은 나를 누르면 위젯이 열려요. 아래 크기 버튼이나 왼쪽 아래 모서리로도 크기를 바꿀 수 있어요', 4600);
+  else if (mode === 'w1') hint('작은 나를 누르면 위젯이 열려요. 왼쪽 아래 모서리를 끌면 작은 나 크기가 바뀌어요', 4600);
 }
 function bSeedChat(){ const b = S.b; if (!b.chat.length){ b.chat = [['bot','잠깐 쉬고 오는 건 어때?\n더 능률이 오를 수도 있어.'],['why','연속 작업 3시간째'],['me','나중에 쉴게'],['bot','언제 쉴까?']]; b.chips = true; } }
 const bFreqDD = id => { const b = S.b; return `<div class="bdd ${b.dd===id?'open':''}"><button data-act="bwDD" data-v="${id}" aria-haspopup="listbox">${b.freq}${BIC.down}</button>${b.dd===id ? `<div class="bmenu" role="listbox">${BFREQ.map(f => `<button class="${b.freq===f?'on':''}" data-act="bwFreq" data-v="${f}">${f}${b.freq===f?BIC.check:''}</button>`).join('')}</div>` : ''}</div>`; };
@@ -2517,7 +2523,7 @@ function bWidgetHTML(){
   if (b.stage === 2){
     const tabs = [['me','작은 나',BIC.user],['track','트래킹',BIC.bars],['rest','휴식',BIC.cup],['todo','할 일',BIC.list]];
     let main = '';
-    if (b.tab === 'me') main = `<div class="bhd bcph"><span class="who"><img src="${BI('pray')}" alt="">${bName()}</span><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>${bChatHTML()}`;
+    if (b.tab === 'me') main = `<div class="bhd bcph">${b.cmp ? `<button class="bx" data-act="bChatSmall" aria-label="탭 닫기">${BIC.side}</button>` : ''}<span class="who"><img src="${BI('pray')}" alt="">${bName()}</span><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>${bChatHTML()}`;
     else if (b.tab === 'rest') main = `<div class="bhd"><h3>휴식</h3><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>
       <div class="bset"><div><b>시간당 휴식 횟수</b><small>1시간동안 권하는 횟수에요</small></div>${bFreqDD('f2')}</div>
       <div class="bset"><div><b>쉬고 오기 <span>| 10분 이상 휴식</span></b><small>하던 일을 잠시 멈추고 쉬었다 돌아와요.</small></div>${bTg(b.long,'bwLong',true)}</div>
@@ -2530,16 +2536,17 @@ function bWidgetHTML(){
     else main = `<div class="bhd"><h3>오늘의 트래킹</h3><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>
       <div class="bsumc"><img src="${BI('walk')}" alt=""><b>건강한 달리기</b><dl><div><dt>작업중</dt><dd>52분째</dd></div><div><dt>마지막 쉼</dt><dd>36분 전</dd></div></dl></div>
       <div class="bflh">최근 흐름<span>더보기${BIC.right}</span></div>${bFlow().map(([ic,t,s,v]) => `<div class="bfl">${ic}<div><b>${t}</b><small>${s}</small></div><em>${v}</em></div>`).join('')}`;
-    return `<div class="bwg s2" id="bwg"><nav class="bside" aria-label="위젯 메뉴">${tabs.map(([k,l,ic]) => `<button class="${b.tab===k?'on':''}" data-act="bwTab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}<button class="end" data-act="bwEnd"><span>${BIC.power}</span>일과 끝</button></nav><div class="bmain ${b.tab==='me'?'mechat':''}">${main}</div></div>${b.tab==='me' ? bRz(2) : ''}${bSz(2)}`;
+    return `<div class="bwg s2${b.cmp && b.tab==='me' ? ' cchat' : ''}" id="bwg"><nav class="bside" aria-label="위젯 메뉴">${tabs.map(([k,l,ic]) => `<button class="${b.tab===k?'on':''}" data-act="bwTab" data-v="${k}"><span>${ic}</span>${l}</button>`).join('')}<button class="end" data-act="bwEnd"><span>${BIC.power}</span>일과 끝</button></nav><div class="bmain ${b.tab==='me'?'mechat':''}">${main}</div></div>${b.cmp && b.tab==='me' ? '' : (b.tab==='me' ? bRz(2) : '') + bSz(2)}`;
   }
   const last = b.chat.length ? b.chat[b.chat.length-1][1] : '';
   return `<div class="bwg s3" id="bwg"><div class="b3l">
-      <div class="b3sum"><img src="${BI('walk')}" alt=""><b>건강한 달리기</b><dl><div><dt>작업중</dt><dd>52분째</dd></div><div><dt>마지막 쉼</dt><dd>36분 전</dd></div></dl></div>
+      <div class="b3sum"><img src="${BI('walk')}" alt=""><b>건강하게 달리고 있어요.</b><dl><div><dt>작업중</dt><dd>52분째</dd></div><div><dt>마지막 쉼</dt><dd>36분 전</dd></div></dl></div>
       <div class="b3c"><div class="ch3"><h3>최근 흐름</h3><span class="more">더보기${BIC.right}</span></div><div class="b3fl">${[[BIC.bars,'작업 속도','20분 전보다 느려요','−18%'],[BIC.heart,'몸 신호','심박수가 낮아요','낮음'],[BIC.clock,'연속 작업','평소보다 길어요','1시간 52분']].map(([ic,t,s,v]) => `<div>${ic}<b>${t}</b><small>${s}</small><em>${v}</em></div>`).join('')}</div></div>
       <div class="b3c" style="flex:1"><div class="ch3"><h3>오늘의 휴식</h3><div class="b3opts">시간당 제안 횟수${bFreqDD('f3')}<i class="gap"></i><span>쉬고 오기 <span class="lt">| 10분 이상 휴식</span></span>${bTg(b.long,'bwLong',true)}</div></div><div class="b3rc">${bRestCards()}</div></div>
     </div><div class="b3r">
-      <section class="bacc ${b.acc==='chat'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="chat" aria-expanded="${b.acc==='chat'}"><div><h3>작은 나와 채팅</h3>${b.acc!=='chat' && last ? `<small><span>${esc(last.split('\n')[0])}</span><i>방금</i><em>1</em></small>` : ''}</div>${b.acc==='chat'?BIC.down:BIC.up}</button>${b.acc==='chat' ? `<div class="body">${bChatHTML()}</div>` : ''}</section>
-      <section class="bacc ${b.acc==='todo'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="todo" aria-expanded="${b.acc==='todo'}"><h3>오늘의 할 일</h3>${b.acc==='todo'?BIC.down:BIC.up}</button>${b.acc==='todo' ? `<div class="body"><div class="tl">${bTasks('t3')}</div></div><div class="btools"><button data-act="bwAdd" aria-label="할 일 추가">${BIC.plus}</button><button class="${b.del?'on':''}" data-act="bwTrash" aria-pressed="${!!b.del}" aria-label="할 일 지우기">${BIC.trash}</button></div>` : ''}</section>
+      <div class="b3x"><button class="bx" data-act="bwClose" aria-label="닫기">${BIC.x}</button></div>
+      <section class="bacc ${b.acc==='chat'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="chat" aria-expanded="${b.acc==='chat'}"><div><h3>작은 나와 채팅</h3>${b.acc!=='chat' && last ? `<small><span>${esc(last.split('\n')[0])}</span><i>방금</i><em>1</em></small>` : ''}</div>${BIC.down}</button>${b.acc==='chat' ? `<div class="body">${bChatHTML()}</div>` : ''}</section>
+      <section class="bacc ${b.acc==='todo'?'open':''}"><button class="bacch" data-act="bwAcc" data-v="todo" aria-expanded="${b.acc==='todo'}"><h3>오늘의 할 일</h3>${BIC.down}</button>${b.acc==='todo' ? `<div class="body"><div class="tl">${bTasks('t3')}</div></div><div class="btools"><button data-act="bwAdd" aria-label="할 일 추가">${BIC.plus}</button><button class="${b.del?'on':''}" data-act="bwTrash" aria-pressed="${!!b.del}" aria-label="할 일 지우기">${BIC.trash}</button></div>` : ''}</section>
     </div></div>${bSz(3)}`;
 }
 /* 쉬는 시간: 문으로 보낸 순간부터 흐르고, 화면을 가려도 이어진다. 시연에서는 전체를 20초쯤으로 줄여 보여 줌 */
@@ -2554,8 +2561,8 @@ function bOvHTML(){
     case 'sleep': { const el = bRestEl(), tot = (b.restMin||10)*60;   /* 쉬는 중 카드(4203:31244). 눈 아이콘은 쉰 시간을 가림 */
       return `<div class="bcard brst"><div class="tx"><h5>지금은 쉬는 중이야${hx}</h5><div class="pb"><i id="bRcBar" style="width:${el/tot*100}%"></i></div><div class="pr"><span id="bRcT">${b.hideTime ? '쉬는 중' : bRestTxt(el)}</span><button data-act="bRcEye" aria-pressed="${!!b.hideTime}" aria-label="쉰 시간 숨기기">${b.hideTime ? BIC.eyeOff : BIC.eye}</button></div></div><div class="bt"><button data-act="bWorkGo">일하러 가기</button><button class="s" data-act="bSleep">화면 가리기</button></div></div>`; }
     case 'back': return `<div class="bcard"><div class="tx"><h5>${b.restMin||10}분이 다 됐어!${hx}</h5><label>다음 할일</label><p>${esc(S.nextTask || '상세페이지 시안 정리')}</p></div><div class="bt"><button data-act="bMore">조금 더 쉬기</button><button class="p" data-act="bBackGo">시작하기</button></div></div>`;
-    case 'more': return `<div class="bcard"><div class="tx"><h5>얼마나 더 쉴 거야?${hx}</h5><div class="sl"><output id="bMoreO" style="left:calc(9px + (100% - 18px) * ${(b.more-1)/29})">${b.more}분</output><input class="brg" id="bMoreR" type="range" min="1" max="30" value="${b.more}" style="--p:${(b.more-1)/29*100}%" aria-label="더 쉴 시간(분)"></div></div><div class="bt"><button data-act="bMoreBack">뒤로 가기</button><button class="p" data-act="bMoreGo" id="bMoreB">${b.more}분 쉬기</button></div></div>`;
-    case 'chat': return `<div class="bcp"><div class="bcph"><button class="bx" data-act="bChatBig" aria-label="크게 열기">${BIC.side}</button><span class="who"><img src="${BI('pray')}" alt="">${bName()}</span><button class="bx" data-act="bChatX" aria-label="닫기">${BIC.x}</button></div>${bChatHTML()}</div><i class="brz rc"></i>`;
+    case 'more': return `<div class="bcard"><div class="tx"><h5>얼마나 더 쉴 거야?${hx}</h5><div class="sl"><output id="bMoreO" style="left:calc(9.5px + (100% - 19px) * ${(b.more-1)/29})">${b.more}분</output><input class="brg" id="bMoreR" type="range" min="1" max="30" value="${b.more}" style="--p:${(b.more-1)/29*100}%" aria-label="더 쉴 시간(분)"></div></div><div class="bt"><button data-act="bMoreBack">뒤로 가기</button><button class="p" data-act="bMoreGo" id="bMoreB">${b.more}분 쉬기</button></div></div>`;
+    case 'chat': return `<div class="bcp"><div class="bcph"><button class="bx" data-act="bChatBig" aria-label="크게 열기">${BIC.side}</button><span class="who"><img src="${BI('pray')}" alt="">${bName()}</span><button class="bx" data-act="bChatX" aria-label="닫기">${BIC.x}</button></div>${bChatHTML()}</div>`;
   }
   return '';
 }
@@ -2585,7 +2592,7 @@ function bDraw(){
   if (/^bW[123]$/.test(current)) document.querySelectorAll('.sub').forEach(n => { const on = n.dataset.sub === 'bW' + b.stage; n.classList.toggle('on', on); });   /* 끌어서 크기를 바꾸면 위쪽 단계 표시도 따라감 */
   const inp = q('#bIn'); if (inp){ inp.addEventListener('input', () => q('#bField').classList.toggle('has', !!inp.value.trim())); inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) bSay(inp.value); }); }
   const mn = q('#bMin'); if (mn) mn.addEventListener('input', () => { b.mins = +mn.value; mn.style.setProperty('--p', (b.mins-1)/29*100+'%'); q('#bMinL').textContent = b.mins+'분'; q('#bMinB').textContent = b.mins+'분 쉬자'; });
-  const mr = q('#bMoreR'); if (mr) mr.addEventListener('input', () => { b.more = +mr.value; mr.style.setProperty('--p', (b.more-1)/29*100+'%'); const o = q('#bMoreO'); o.textContent = b.more+'분'; o.style.left = `calc(9px + (100% - 18px) * ${(b.more-1)/29})`; q('#bMoreB').textContent = b.more+'분 쉬기'; });
+  const mr = q('#bMoreR'); if (mr) mr.addEventListener('input', () => { b.more = +mr.value; mr.style.setProperty('--p', (b.more-1)/29*100+'%'); const o = q('#bMoreO'); o.textContent = b.more+'분'; o.style.left = `calc(9.5px + (100% - 19px) * ${(b.more-1)/29})`; q('#bMoreB').textContent = b.more+'분 쉬기'; });
 }
 let bChatT = [];
 function bBot(text, after){ const b = S.b; b.chat.push(['typing','']); bDraw(); bChatT.push(later(900, () => { const i = b.chat.findIndex(m => m[0]==='typing'); if (i >= 0) b.chat.splice(i,1); b.chat.push(['bot',text]); if (after) after(); bDraw(); })); }
@@ -2626,33 +2633,21 @@ function bShortEnd(done){
   if (done) hint('휴식이 끝났어요', 1800);
 }
 
-/* ───────── 긴 쉼: 문 모달(작은 나를 문으로 끌어다 놓으면 쉬기 시작) ───────── */
+/* ───────── 긴 쉼: 쉴 시간 정하기(정돈안 B 4447:42121). 시간을 고르고 'N분 쉬기'를 누르면 쉬기 시작 ───────── */
 function bDoor(mins){
   const b = S.b; b.restMin = mins || 10; b.ov = null; b.stage = 1; b.dd = null; b.rec = null; bDraw();
   const top = q('#bTop');
   top.insertAdjacentHTML('beforeend', `<div class="bdim" id="bDim"></div><div class="bdoor" id="bDoor" role="dialog" aria-label="휴식 시작하기">
     <button class="cx" data-act="bDoorX" aria-label="닫기">${BIC.x}</button>
-    <div class="circ" id="bCirc" role="button" tabindex="0" aria-label="작은 나를 문으로 끌어다 놓기"><img id="bCircI" src="${BI('diary')}" alt=""></div>
-    <div class="chip">끌어다 놓고<br>휴식 시작하기</div>
-    <svg class="arr" viewBox="0 0 180 16" fill="none" stroke="#FF8B24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h168" stroke-dasharray="6 6"/><path d="M166 2l8 6-8 6"/></svg>
-    <div class="dr" id="bDr"><img src="${BI('door')}" alt="문"></div>
     <h5>얼마나 쉬고 올까요?</h5>
     <div class="dsl"><output id="bDoorO" style="left:calc(9.5px + (100% - 19px) * ${(b.restMin-1)/29})">${b.restMin}분</output><input class="brg" id="bDoorR" type="range" min="1" max="30" value="${b.restMin}" style="--p:${(b.restMin-1)/29*100}%" aria-label="쉴 시간(분)"></div>
-    <h6>이런 휴식을 추천해요.</h6>
-    <div class="recs">${BRECS.map(([l,im]) => `<div><img src="${BI(im)}" alt=""><span>${l}</span></div>`).join('')}</div>
-    <input class="task" id="bTask" placeholder="하고 있던 업무를 알려주세요 (선택)" maxlength="40" aria-label="하고 있던 업무"></div>`);
-  const dr0 = q('#bDoorR'); dr0.addEventListener('input', () => { b.restMin = +dr0.value; const k = (b.restMin-1)/29; dr0.style.setProperty('--p', k*100+'%'); const o = q('#bDoorO'); o.textContent = b.restMin+'분'; o.style.left = `calc(9.5px + (100% - 19px) * ${k})`; });
-  const c = q('#bCirc'), dr = q('#bDr'), box = q('#bDoor');
-  const go = () => { const v = q('#bTask').value.trim(); if (v) S.nextTask = v; c.classList.remove('drag'); c.classList.add('in'); const cr = c.getBoundingClientRect(), d = dr.getBoundingClientRect(), sc = box.getBoundingClientRect().width / 800; const cur = c.dataset.xy ? c.dataset.xy.split(',').map(Number) : [0,0]; c.style.transform = `translate(${cur[0] + (d.left + d.width/2 - cr.left - cr.width/2)/sc}px, ${cur[1] + (d.top + d.height/2 - cr.top - cr.height/2)/sc}px) scale(.3)`; later(520, () => show('bSleep')); };
-  c.addEventListener('pointerdown', e => {
-    e.preventDefault(); c.setPointerCapture(e.pointerId); c.classList.add('drag'); c.classList.remove('snap');
-    const sc = box.getBoundingClientRect().width / 800, x0 = e.clientX, y0 = e.clientY; let over = false;
-    const mv = ev => { const dx = (ev.clientX-x0)/sc, dy = (ev.clientY-y0)/sc; c.style.transform = `translate(${dx}px, ${dy}px)`; c.dataset.xy = dx+','+dy; const d = dr.getBoundingClientRect(); over = ev.clientX > d.left - 40 && ev.clientX < d.right + 40 && ev.clientY > d.top - 30 && ev.clientY < d.bottom + 30; dr.classList.toggle('over', over); };
-    const up = () => { c.removeEventListener('pointermove', mv); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); dr.classList.remove('over'); if (over) go(); else { c.classList.remove('drag'); c.classList.add('snap'); c.style.transform = ''; c.dataset.xy = ''; } };
-    c.addEventListener('pointermove', mv); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-  });
-  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
-  dr.addEventListener('click', go);
+    <input class="task" id="bTask" placeholder="하고 있던 업무를 알려주세요 (선택)" maxlength="40" aria-label="하고 있던 업무">
+    <button class="go" id="bDoorGo">${b.restMin}분 쉬기</button></div>`);
+  const dr0 = q('#bDoorR'), goB = q('#bDoorGo'), box = q('#bDoor');
+  dr0.addEventListener('input', () => { b.restMin = +dr0.value; const k = (b.restMin-1)/29; dr0.style.setProperty('--p', k*100+'%'); const o = q('#bDoorO'); o.textContent = b.restMin+'분'; o.style.left = `calc(9.5px + (100% - 19px) * ${k})`; goB.textContent = b.restMin+'분 쉬기'; });
+  const go = () => { const v = q('#bTask').value.trim(); if (v) S.nextTask = v; box.innerHTML = `<div class="sit"><img src="${BI('sit')}" alt="쉬러 가는 작은 나"></div>`; later(1100, () => show('bSleep')); };
+  goB.addEventListener('click', go);
+  q('#bTask').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing){ e.preventDefault(); go(); } });
 }
 function bDoorClose(){ ['#bDim','#bDoor'].forEach(s => { const n = q(s); if (n) n.remove(); }); }
 
@@ -2664,7 +2659,7 @@ function renderBRest(opts={}){
   html(`<div class="brest ${b.hideTime?'hide':''}" id="bRest"><img class="me" src="${BI('meditate')}" alt=""><div class="lb">쉬는 중</div><div class="tm" id="bTm"></div><button class="snd" id="snd" data-act="sound" aria-pressed="${S.sound}" aria-label="빗소리 켜고 끄기">${S.sound?SND_ON:SND_OFF}</button>
     <div class="bar"><i id="bBar"></i></div>
     <button class="opt" data-act="bHideTg"><b>쉬는 동안 시간 숨기기${bTg(b.hideTime,'bHideTg')}</b><small>쉬는 시간이 끝나면 워치로 알려드려요.</small></button>
-    <button class="gob" data-act="bWorkGo">일하러 가기</button><button class="lit" data-act="bLit">화면 밝게 하기</button></div>`);
+    <button class="gob" data-act="bWorkGo">다시 일하러 가기</button><button class="lit" data-act="bLit" aria-label="화면 다시 밝히기">${BIC.x}</button></div>`);
   if (S.sound && !startNoise()){ S.sound = false; q('#snd').innerHTML = SND_OFF; }
   const t0 = opts.cont && b.restT0 ? b.restT0 : (b.restT0 = Date.now());   /* 쉬는 중 카드에서 넘어왔으면 그 시간에서 이어 감 */
   const tick = () => { const el = Math.min(total, (Date.now()-t0)/1000*speed), up = Math.floor(el); const tm = q('#bTm'); if (!tm) return; tm.textContent = Math.floor(up/60)+':'+String(up%60).padStart(2,'0');   /* 쉰 시간이 0:00부터 늘어남 */ q('#bBar').style.width = (el/total*100)+'%'; if (el >= total) show('bBack'); };
@@ -2686,11 +2681,11 @@ function bAct(a, el){
     case 'bLongTg': b.long = !b.long; renderHomeB(true); break;
     case 'bStart': if (b.day != null) show('bWork'); break;
     case 'bwOpen': if (b.ov === 'typing'){ b.ov = 'card'; bDraw(); } else if (b.mode === 'sleep' && !b.ov){ b.ov = 'sleep'; bDraw(); } else if (!b.ov) bMorph(() => bStep(true)); break;   // 작은 나를 누르면 열림. 말을 거는 중엔 제안이, 쉬는 중엔 쉬는 시간이 먼저 뜬다
-    case 'bwSize': { const n = +v; if (n === b.stage) break; bMorph(() => { b.dd = null; b.del = false; if (n === 3){ if (b.tab === 'me') b.acc = 'chat'; bSeedChat(); } b.stage = n; bDraw(); return true; }); break; }   // 크기 탭: 고른 단계로 바로 바뀜
-        case 'bwClose': case 'bChatX': b.hidden = true; b.stage = 1; b.ov = null; b.dd = null; b.sug = false; b.mood = 'normal'; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;   // X는 어디서나 위젯을 없앰
+    case 'bwSize': { const n = +v; if (n === b.stage) break; bMorph(() => { b.dd = null; b.del = false; b.cmp = false; if (n === 3){ if (b.tab === 'me') b.acc = 'chat'; bSeedChat(); } b.stage = n; bDraw(); return true; }); break; }   // 크기 탭: 고른 단계로 바로 바뀜
+        case 'bwClose': case 'bChatX': b.cmp = false; b.hidden = true; b.stage = 1; b.ov = null; b.dd = null; b.sug = false; b.mood = 'normal'; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;   // X는 어디서나 위젯을 없앰
     case 'bwHide': b.hidden = true; b.ov = null; bDraw(); hint('메뉴 막대의 작은 나 아이콘을 누르면 다시 열려요', 2600); break;
     case 'bwShow': b.hidden = !b.hidden; if (b.hidden) b.ov = null; bDraw(); break;   // 누를 때마다 위젯을 숨기고 다시 엶
-    case 'bwTab': b.tab = v; b.dd = null; bDraw(); break;
+    case 'bwTab': if (b.cmp){ b.cmp = false; bMorph(() => { b.tab = v; b.dd = null; bDraw(); return true; }); break; } b.tab = v; b.dd = null; bDraw(); break;   // 채팅에서 펼친 작은 창은 다른 탭을 누르면 보통 크기로 커짐
     case 'bwBig': b.stage = 3; bSeedChat(); bDraw(); break;
     case 'bwDD': b.dd = b.dd === v ? null : v; bDraw(); break;
     case 'bwFreq': b.freq = v; b.dd = null; bDraw(); break;
@@ -2708,7 +2703,8 @@ function bAct(a, el){
     case 'bAskLater': b.chat.push(['me','나중에 쉴게']); b.chips = false; bBot('언제 쉴까?', () => { b.chips = true; }); break;
     case 'bChip': b.chat.push(['me',v]); b.chips = false; bBot('알겠어. 그때 다시 물어볼게.'); break;
     case 'bSend': { const i = q('#bIn'); if (i) bSay(i.value); break; }
-    case 'bChatBig': bMorph(() => { b.ov = null; b.stage = 2; b.tab = 'me'; b.dd = null; bDraw(); return true; }); break;   // 옆 칸 아이콘: 2단계 '작은 나' 탭으로
+    case 'bChatBig': bMorph(() => { b.ov = null; b.stage = 2; b.tab = 'me'; b.cmp = true; b.dd = null; bDraw(); return true; }); break;   // 옆 칸 아이콘: 흰 바탕 + 탭이 붙은 창으로 펼침(긴 휴식 제안 4211번대 4번째 모양)
+    case 'bChatSmall': bMorph(() => { b.cmp = false; b.stage = 1; b.ov = 'chat'; b.dd = null; bDraw(); return true; }); break;   // 같은 자리 아이콘: 탭을 다시 닫고 투명 채팅으로
     case 'bCardX': if (b.ov === 'sleep'){ b.ov = null; bDraw(); hint('작은 나를 누르면 쉬는 시간을 다시 볼 수 있어요', 2400); } else { b.ov = null; b.mood = 'normal'; bDraw(); } break;   /* 쉬는 중 카드를 닫아도 시간은 계속 흐름 */
     case 'bRcEye': b.hideTime = !b.hideTime; bDraw(); break;
     case 'bDoorX': bDoorClose(); b.mood = 'normal'; bDraw(); break;
@@ -2771,7 +2767,7 @@ const TABS = [
   {label:'1. 온보딩', start:'splash1', screens:['splash1','splash2','splash3','splash4','obPhoto','obGen','customize','name','settings','notify'], subs:[]},
   {label:'2. 업무 시작하기', start:'home', screens:['home','bWork'], subs:[]},
   {label:'3. 짧은 쉼', start:'bBreath', screens:['bBreath','bEyes','bStretch'], subs:[['bBreath','심호흡'],['bEyes','눈 감기'],['bStretch','기지개 켜기']]},
-  {label:'4. 긴 쉼', start:'bLong', screens:['bLong','bDoor','bSleep','bRest','bBack'], subs:[['bLong','제안'],['bDoor','문으로 보내기'],['bSleep','쉬는 중'],['bRest','화면 가리기'],['bBack','돌아오기']]},
+  {label:'4. 긴 쉼', start:'bLong', screens:['bLong','bDoor','bSleep','bRest','bBack'], subs:[['bLong','제안'],['bDoor','쉴 시간 정하기'],['bSleep','쉬는 중'],['bRest','화면 가리기'],['bBack','돌아오기']]},
   {label:'5. 위젯', start:'bW1', screens:['bW1','bW2','bW3'], subs:[['bW1','1단계'],['bW2','2단계'],['bW3','3단계']]},
 ];
 let activeTab = 0;
@@ -2868,7 +2864,12 @@ document.addEventListener('click', e=>{
     case 'splash': show('splash'+el.dataset.n); break;
     case 'obTab': S.ob.tab = el.dataset.k; renderCustomize(); break;
     case 'obReset': S.ob = {...OB_DEF, tab:S.ob.tab}; renderCustomize(); break;
-    case 'obPick': S.ob[el.dataset.k] = +el.dataset.v; renderCustomize(); break;
+    case 'obPick': { const k = el.dataset.k, v = +el.dataset.v;
+      if (k === 'acc') {   // 소품: 누를 때마다 걸쳤다 벗었다. 머리에 쓰는 것끼리는 하나만
+        const head = n => /a_(band|beanie|bucket|cap|headset)$/.test(PARTS[k].items[n][1]), cur = [].concat(S.ob[k]).filter(n => n >= 0);
+        S.ob[k] = v < 0 ? [] : cur.includes(v) ? cur.filter(n => n !== v) : cur.filter(n => !(head(v) && head(n))).concat(v).sort((a,b) => a-b);
+      } else S.ob[k] = v;
+      renderCustomize(); break; }
     case 'obClearName': S.name=''; renderName(); break;
     case 'toggle': { const i=+el.dataset.i; S.t[i]=!S.t[i]; el.outerHTML = setCard(i); break; }
     case 'sound': { S.sound = !S.sound; if (S.sound){ if (!startNoise()) S.sound = false; } else stopNoise(); el.innerHTML = S.sound?SND_ON:SND_OFF; el.setAttribute('aria-pressed', S.sound); break; }
